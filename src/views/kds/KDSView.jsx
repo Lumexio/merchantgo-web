@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { useI18n } from '../../locales/index.jsx';
 import { getSession } from '../../store/auth.js';
 
 export default function KDSView() {
+  const { t } = useI18n();
   const session = getSession();
   const [orders, setOrders] = useState([]);
   const [connected, setConnected] = useState(false);
@@ -47,8 +49,8 @@ export default function KDSView() {
   if (!session || session.plan === 'FREE') {
     return (
       <div className="glass-panel" style={{ textAlign: 'center', padding: '60px' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: '#ffc107' }}>KDS Unlocked on Paid Plans</h2>
-        <p style={{ color: 'var(--text-muted)' }}>The Kitchen Display System requires a Pro or Overlord active subscription.</p>
+        <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: '#ffc107' }}>{t.kds.lockedTitle}</h2>
+        <p style={{ color: 'var(--text-muted)' }}>{t.kds.lockedBody}</p>
       </div>
     );
   }
@@ -57,31 +59,31 @@ export default function KDSView() {
     <div style={{ padding: '0', display: 'flex', flexDirection: 'column', height: '100%' }}>
       {!connected && (
         <div style={{ background: '#ff4444', color: '#fff', padding: '16px', textAlign: 'center', fontWeight: 800, fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', zIndex: 100, position: 'relative' }}>
-          ⚠️ DISCONNECTED: Kitchen is flying blind. Check network.
+          {t.kds.disconnected}
         </div>
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', padding: '16px 24px 0 24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>Kitchen Display System</h2>
+        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.kds.title}</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', color: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}>
           <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}></div>
-          {connected ? 'LIVE RELAY ACTIVE' : 'CONNECTING...'}
+          {connected ? t.kds.live : t.kds.connecting}
         </div>
       </div>
 
       <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px', flex: 1 }}>
         {orders.length === 0 ? (
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', border: '2px dashed var(--border-glass)', borderRadius: '16px' }}>
-            <p>Waiting for incoming orders...</p>
+            <p>{t.kds.waiting}</p>
           </div>
         ) : (
           orders.map((order, idx) => (
             <div key={order.id || idx} style={{ minWidth: '280px', background: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: '12px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '16px', backgroundColor: 'rgba(255,107,0,0.15)', borderBottom: '1px solid var(--border-glass)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{order.table || 'Counter'}</span>
+                  <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{order.table || t.kds.counter}</span>
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{order.kds_received_at?.toLocaleTimeString()}</span>
                 </div>
-                <div style={{ fontSize: '0.9rem' }}>Server: <span style={{ color: 'var(--text-main)' }}>{order.waiter || 'Staff'}</span></div>
+                <div style={{ fontSize: '0.9rem' }}>{t.common.server}: <span style={{ color: 'var(--text-main)' }}>{order.waiter || t.nav.staff}</span></div>
               </div>
               <div style={{ padding: '16px', flex: 1, overflowY: 'auto' }}>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -94,7 +96,7 @@ export default function KDSView() {
               </div>
               <div style={{ padding: '16px', borderTop: '1px solid var(--border-glass)' }}>
                 <button onClick={() => bumpOrder(order.id)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: '#000' }}>
-                  BUMP (DONE)
+                  {t.kds.bump}
                 </button>
               </div>
             </div>

@@ -63,20 +63,20 @@ export default function HistoryView() {
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : orders.length === 0 ? (
         <div className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--text-muted)' }}>
-          No settled orders found for this date.
+          {t.history.empty}
         </div>
       ) : (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Order</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Table</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Items</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Payment</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Server</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Time</th>
-                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Total</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.order}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.table}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.items}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.payment}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.server}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.total}</th>
                 {canRefund && <th style={cell} />}
               </tr>
             </thead>
@@ -117,7 +117,7 @@ export default function HistoryView() {
               <tr style={{ color: 'var(--text-muted)' }}>
                 <th style={head}>{t.history.colReason}</th>
                 <th style={head}>{t.history.colBy}</th>
-                <th style={{ ...head, textAlign: 'right' }}>Total</th>
+                <th style={{ ...head, textAlign: 'right' }}>{t.common.total}</th>
               </tr>
             </thead>
             <tbody>

@@ -69,33 +69,33 @@ export default function BranchesView() {
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{branches.length} / {branchLimit}</span>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
-            <Plus size={16} /> Add Branch
+            <Plus size={16} /> {t.branches.add}
           </button>
         )}
       </div>
 
       {atLimit && (
         <div style={{ backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--primary)', marginBottom: '20px', fontSize: '0.85rem' }}>
-          Branch limit reached for your plan.
+          {t.branches.limitWarning}
         </div>
       )}
 
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? 'Edit Branch' : 'Add Branch'}</h3>
-            <button onClick={() => setShowForm(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
+            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? t.branches.editTitle : t.branches.add}</h3>
+            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <input
-              type="text" placeholder="Branch name" value={form.name} required
+              type="text" placeholder={t.branches.name} aria-label={t.branches.name} value={form.name} required
               onChange={e => setForm(current => ({ ...current, name: e.target.value }))}
               style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
             />
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
               <input type="checkbox" checked={form.active} onChange={e => setForm(current => ({ ...current, active: e.target.checked }))} />
-              Active
+              {t.common.active}
             </label>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
@@ -109,17 +109,17 @@ export default function BranchesView() {
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : branches.length === 0 && !error ? (
         <div className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--text-muted)' }}>
-          No branches found.
+          {t.branches.empty}
         </div>
       ) : branches.length > 0 ? (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Name</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Branch ID</th>
-                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Status</th>
-                {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Edit</th>}
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.name}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.branches.id}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.status}</th>
+                {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.edit}</th>}
               </tr>
             </thead>
             <tbody>
@@ -129,12 +129,12 @@ export default function BranchesView() {
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{branch.$id || branch.id || branch.branch_id}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>
                     <span style={{ color: branch.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
-                      {branch.active !== false ? 'Active' : 'Inactive'}
+                      {branch.active !== false ? t.common.active : t.common.inactive}
                     </span>
                   </td>
                   {isAdmin && (
                     <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                      <button onClick={() => openEdit(branch)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>Edit</button>
+                      <button onClick={() => openEdit(branch)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.common.edit}</button>
                     </td>
                   )}
                 </tr>

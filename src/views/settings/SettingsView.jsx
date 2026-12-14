@@ -7,17 +7,9 @@ import {
   pushCatalogToGoogleDrive,
 } from '../../api/merchantgo.js';
 import { getSession, getSelectedTenant } from '../../store/auth.js';
-import { useI18n } from '../../locales/index.jsx';
+import { LANGUAGES, useI18n } from '../../locales/index.jsx';
 import { useTheme } from '../../store/theme.jsx';
 
-const COLLECTION_LABELS = {
-  menuItems: 'Menu Items',
-  branches: 'Branches',
-  staffProfiles: 'Staff Display Records',
-  closedShiftOrders: 'Closed-Shift Orders',
-  closedShifts: 'Closed Shifts',
-  zReports: 'Z-Reports',
-};
 
 export default function SettingsView() {
   const { t, lang, setLang } = useI18n();
@@ -47,7 +39,7 @@ export default function SettingsView() {
       await pushCatalogToGoogleDrive();
       setDriveStatus(t.settings.pushSuccess);
     } catch (err) {
-      setDriveStatus(`Error: ${err.message}`);
+      setDriveStatus(`${t.common.error}: ${err.message}`);
     }
   };
 
@@ -64,7 +56,7 @@ export default function SettingsView() {
       setPendingSnapshot(null);
       setPendingSource('');
       setMergePreview(null);
-      setMergeStatus(`Error: ${err.message}`);
+      setMergeStatus(`${t.common.error}: ${err.message}`);
     }
   };
 
@@ -75,7 +67,7 @@ export default function SettingsView() {
       await handlePreviewSnapshot(snapshot, t.settings.connectedSnapshot);
       setDriveStatus(t.settings.previewLoaded);
     } catch (err) {
-      setDriveStatus(`Error: ${err.message}`);
+      setDriveStatus(`${t.common.error}: ${err.message}`);
     }
   };
 
@@ -92,7 +84,7 @@ export default function SettingsView() {
       URL.revokeObjectURL(url);
       setSnapshotStatus(t.settings.exportSuccess);
     } catch (err) {
-      setSnapshotStatus(`Error: ${err.message}`);
+      setSnapshotStatus(`${t.common.error}: ${err.message}`);
     }
   };
 
@@ -103,7 +95,7 @@ export default function SettingsView() {
       const text = await file.text();
       await handlePreviewSnapshot(JSON.parse(text), file.name);
     } catch (err) {
-      setMergeStatus(`Error: ${err.message}`);
+      setMergeStatus(`${t.common.error}: ${err.message}`);
     }
     event.target.value = '';
   };
@@ -119,7 +111,7 @@ export default function SettingsView() {
       setResolutions({});
       setMergeStatus(result.message);
     } catch (err) {
-      setMergeStatus(`Error: ${err.message}`);
+      setMergeStatus(`${t.common.error}: ${err.message}`);
     }
   };
 
@@ -133,7 +125,8 @@ export default function SettingsView() {
 
   const sectionStyle = { marginBottom: '32px' };
   const labelStyle = { color: 'var(--text-muted)', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '12px' };
-  const statusColor = (message) => (message.startsWith('Error') ? 'var(--accent-error)' : 'var(--accent-success)');
+  const COLLECTION_LABELS = t.settings.collections;
+  const statusColor = (message) => (message.startsWith(t.common.error) ? 'var(--accent-error)' : 'var(--accent-success)');
 
   return (
     <div style={{ maxWidth: '780px' }}>
@@ -142,7 +135,7 @@ export default function SettingsView() {
       <div className="glass-panel" style={sectionStyle}>
         <p style={labelStyle}>{t.settings.language}</p>
         <div style={{ display: 'flex', gap: '8px' }}>
-          {[['en', 'English'], ['es', 'Español']].map(([code, label]) => (
+          {LANGUAGES.map(([code, label]) => (
             <button key={code} onClick={() => setLang(code)} className={lang === code ? 'btn-pos' : 'btn-secondary'} style={{ padding: '8px 20px' }}>
               {label}
             </button>
@@ -155,10 +148,10 @@ export default function SettingsView() {
           <p style={labelStyle}>{t.settings.theme}</p>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {[
-              ['dark-default', t.settings.themeDark || 'Dark'], 
-              ['light-default', t.settings.themeLight || 'Light'],
-              ['dark-ocean', 'Ocean (Dark)'],
-              ['light-warm', 'Warm (Light)']
+              ['dark-default', t.settings.themeDark], 
+              ['light-default', t.settings.themeLight],
+              ['dark-ocean', t.settings.themeOcean],
+              ['light-warm', t.settings.themeWarm]
             ].map(([val, label]) => (
               <button key={val} onClick={() => setTheme(val)} className={theme === val ? 'btn-pos' : 'btn-secondary'} style={{ padding: '8px 20px' }}>
                 {label}
@@ -177,7 +170,7 @@ export default function SettingsView() {
             <button onClick={handlePreviewDrive} className="btn-secondary">{t.settings.previewDrive}</button>
           </div>
         ) : (
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Google Drive sync is available for FREE plan users only.</p>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.settings.driveFreeOnly}</p>
         )}
         {driveStatus && <p style={{ marginTop: '12px', fontSize: '0.85rem', color: statusColor(driveStatus) }}>{driveStatus}</p>}
       </div>
@@ -258,8 +251,8 @@ export default function SettingsView() {
                       {conflict.allowedResolutions.includes('use_snapshot') && <option value="use_snapshot">{t.settings.useImported}</option>}
                     </select>
                   </div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>Current: <code>{conflict.currentRevision}</code></p>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>Incoming: <code>{conflict.incomingRevision}</code></p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>{t.settings.current}: <code>{conflict.currentRevision}</code></p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>{t.settings.incoming}: <code>{conflict.incomingRevision}</code></p>
                 </div>
               ))}
             </div>

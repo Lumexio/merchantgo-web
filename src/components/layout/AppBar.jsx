@@ -53,7 +53,7 @@ export default function AppBar({ onMenuToggle }) {
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
           {session?.name} <span style={{ color: 'var(--primary)', fontWeight: 700 }}>({session?.role})</span>
           {' · '}
-          <span style={{ color: 'var(--text-muted)' }}>Plan: <strong style={{ color: 'var(--text-main)' }}>{session?.plan}</strong></span>
+          <span style={{ color: 'var(--text-muted)' }}>{t.common.plan}: <strong style={{ color: 'var(--text-main)' }}>{session?.plan}</strong></span>
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
@@ -71,7 +71,7 @@ export default function AppBar({ onMenuToggle }) {
                 onChange={(e) => setSession({ ...session, consolidated: e.target.checked })}
                 style={{ accentColor: 'var(--primary)' }}
               />
-              Consolidated View
+              {t.dashboard.consolidated}
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', opacity: session?.consolidated ? 0.5 : 1 }}>
               {t.dashboard.tenant}
