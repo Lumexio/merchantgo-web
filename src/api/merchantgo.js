@@ -809,17 +809,24 @@ export async function importTenantSnapshot(snapshotValue, dryRun, resolutions = 
   });
 }
 
+// The server takes the account from the session and fixes the return address.
 export function createCheckoutSession(targetPlan, targetAccountType = 'solo') {
-  const session = checkAppwriteSession();
   return merchantGoRequest('/billing/checkout-session', {
     method: 'POST',
-    body: JSON.stringify({
-      userId: session?.id,
-      target_plan: targetPlan,
-      target_account_type: targetAccountType,
-      return_url: `${window.location.origin}/profile?session_id={CHECKOUT_SESSION_ID}&plan=${targetPlan}`
-    }),
+    body: JSON.stringify({ target_plan: targetPlan, target_account_type: targetAccountType }),
   });
+}
+
+export function createPortalSession() {
+  return merchantGoRequest('/billing/portal-session', { method: 'POST' });
+}
+
+// The server reads the plan from billing on every request; this brings the stored session up to date.
+export async function refreshPlan() {
+  const current = getSession();
+  if (!current?.token) return current;
+  const me = await merchantGoRequest('/entitlements/me');
+  return setSession({ ...current, plan: me.plan, entitlements: me.entitlements });
 }
 
 export function googleDriveStatus() {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getSession } from '../../store/auth.js';
-import { listTenantMenuItems, listTenantStaff, listTenantBranches, createCheckoutSession } from '../../api/merchantgo.js';
+import { listTenantMenuItems, listTenantStaff, listTenantBranches, createCheckoutSession, createPortalSession, refreshPlan } from '../../api/merchantgo.js';
 import { useI18n } from '../../locales/index.jsx';
 import PlanBadge from '../../components/ui/PlanBadge.jsx';
 
@@ -12,8 +12,16 @@ const PLANS = [
 
 export default function ProfileView() {
   const { t } = useI18n();
-  const session = getSession();
+  const [session, setSessionState] = useState(getSession);
   const limits = session?.entitlements?.limits || {};
+  const isOwner = session?.role === 'OWNER';
+  const isPaid = Boolean(session?.plan) && session.plan !== 'FREE';
+  const [billingError, setBillingError] = useState('');
+
+  useEffect(() => {
+    // Picks up a plan change from Stripe, e.g. on return from checkout.
+    refreshPlan().then(next => next && setSessionState(next)).catch(() => null);
+  }, []);
 
   const [counts, setCounts] = useState({ menuItems: '…', staff: '…', branches: '…' });
   const [countError, setCountError] = useState('');
@@ -50,13 +58,24 @@ export default function ProfileView() {
   }, []);
 
   const handleUpgrade = async (planCode, accountType) => {
+    setBillingError('');
     try {
       const res = await createCheckoutSession(planCode, accountType);
       if (res && res.checkout_url) {
         window.location.href = res.checkout_url;
       }
     } catch (err) {
-      alert(`Failed to start checkout: ${err.message}`);
+      setBillingError(err.message);
+    }
+  };
+
+  const handleManage = async () => {
+    setBillingError('');
+    try {
+      const res = await createPortalSession();
+      if (res?.url) window.location.href = res.url;
+    } catch (err) {
+      setBillingError(err.message);
     }
   };
 
@@ -104,6 +123,14 @@ export default function ProfileView() {
 
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
         <h3 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.plan}</h3>
+        {billingError && <p role="alert" style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{billingError}</p>}
+        {!isOwner && <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '12px' }}>{t.profile.ownerOnly}</p>}
+        {isOwner && isPaid && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.profile.manageHint}</p>
+            <button onClick={handleManage} className="btn-pos">{t.profile.manageSubscription}</button>
+          </div>
+        )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {PLANS.map(plan => {
             const isCurrent = session?.plan === plan.code;
@@ -127,13 +154,13 @@ export default function ProfileView() {
                       <>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
                           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Solo <strong style={{ color: 'var(--text-main)' }}>{plan.prices.solo}</strong></span>
-                          {!isCurrent && (
+                          {isOwner && !isPaid && (
                             <button onClick={() => handleUpgrade(plan.code, 'solo')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>Upgrade Solo</button>
                           )}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
                           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Team <strong style={{ color: 'var(--text-main)' }}>{plan.prices.team}</strong></span>
-                          {!isCurrent && (
+                          {isOwner && !isPaid && (
                             <button onClick={() => handleUpgrade(plan.code, 'team')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>Upgrade Team</button>
                           )}
                         </div>
