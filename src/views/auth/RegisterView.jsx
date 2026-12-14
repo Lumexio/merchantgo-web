@@ -73,6 +73,13 @@ export default function RegisterView() {
           </button>
         </form>
 
+        <p style={{ textAlign: 'center', marginTop: '16px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+          {t.auth.agreeStart}{' '}
+          <a href="https://merchantgo.store/terms" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)' }}>{t.auth.terms}</a>{' '}
+          {t.auth.agreeAnd}{' '}
+          <a href="https://merchantgo.store/privacy" target="_blank" rel="noreferrer" style={{ color: 'var(--primary)' }}>{t.auth.privacy}</a>.
+        </p>
+
         <p style={{ textAlign: 'center', marginTop: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
           {t.auth.haveAccount}{' '}
           <Link to="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>

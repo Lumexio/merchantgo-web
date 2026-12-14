@@ -1,6 +1,6 @@
 export default {
   nav: { dashboard: 'Панель', orders: 'Заказы', kds: 'Экран кухни', history: 'История', zreports: 'Z-отчёты', staff: 'Персонал', branches: 'Филиалы', menu: 'Меню', settings: 'Настройки', profile: 'Профиль' },
-  auth: { signIn: 'Войти', register: 'Создать аккаунт', email: 'Эл. почта', password: 'Пароль', businessName: 'Название заведения или имя владельца', soloFoodTruck: 'Фудтрак (один)', multiStationBar: 'Бар с несколькими станциями', ownerAccount: 'Аккаунт владельца', staffPin: 'PIN сотрудника', pinPlaceholder: 'PIN из 4 цифр', submit: 'Продолжить', loggingIn: 'Вход…', registering: 'Создание аккаунта…', adminPortal: 'Панель администратора', noAccount: 'Нет аккаунта?', haveAccount: 'Уже есть аккаунт?' },
+  auth: { agreeStart: 'Создавая аккаунт, вы принимаете', terms: 'Условия использования', agreeAnd: 'и', privacy: 'Политику конфиденциальности', signIn: 'Войти', register: 'Создать аккаунт', email: 'Эл. почта', password: 'Пароль', businessName: 'Название заведения или имя владельца', soloFoodTruck: 'Фудтрак (один)', multiStationBar: 'Бар с несколькими станциями', ownerAccount: 'Аккаунт владельца', staffPin: 'PIN сотрудника', pinPlaceholder: 'PIN из 4 цифр', submit: 'Продолжить', loggingIn: 'Вход…', registering: 'Создание аккаунта…', adminPortal: 'Панель администратора', noAccount: 'Нет аккаунта?', haveAccount: 'Уже есть аккаунт?' },
   reset: { forgot: 'Забыли пароль?', title: 'Сброс пароля', intro: 'Введите эл. почту аккаунта MerchantGo, и мы отправим код для сброса.', codeSent: 'Если у этой почты есть аккаунт, код уже в пути. Введите его вместе с новым паролем. Код действует 30 минут.', sendCode: 'Отправить код', code: 'Код сброса', newPassword: 'Новый пароль (не меньше 8 символов)', save: 'Сохранить и войти', back: 'Вернуться ко входу' },
   dashboard: {
     title: 'Панель',
@@ -29,8 +29,8 @@ export default {
   },
   kds: {
     title: 'Экран кухни',
-    lockedTitle: 'Экран кухни доступен на платных тарифах',
-    lockedBody: 'Экран кухни входит в тарифы Pro и Overlord.',
+    lockedTitle: 'Экран кухни входит в тариф Overlord',
+    lockedBody: 'Перейдите на Overlord, чтобы каждый заказ сразу появлялся на экране кухни.',
     disconnected: 'Нет связи: новые заказы не доходят до кухни. Проверьте сеть.',
     live: 'В сети',
     connecting: 'Подключение…',
