@@ -43,14 +43,6 @@ export async function loginAppwriteUser(email, password) {
   }));
 }
 
-export async function loginMerchantGoPin(pin) {
-  return saveSession(await request('/auth/pin', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pin }),
-  }));
-}
-
 export function checkAppwriteSession() {
   return getSession();
 }
@@ -696,6 +688,11 @@ export function updateTenantStaff(id, payload) {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+}
+
+// Staff type this code once on each POS device, then sign in there with their own PIN.
+export function getStationCode() {
+  return merchantGoRequest('/tenant/station');
 }
 
 export function listTenantBranches() {

@@ -1,18 +1,23 @@
 import { useEffect, useState } from 'react';
-import { listTenantStaff, createTenantStaff, updateTenantStaff } from '../../api/merchantgo.js';
+import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
-const ROLES = ['ADMIN', 'MANAGER', 'CASHIER', 'SERVER'];
-const EMPTY_FORM = { name: '', role: 'SERVER', active: true };
+// Highest first. The backend only lets people assign roles below their own; this list mirrors that.
+const ROLE_ORDER = ['OWNER', 'ADMIN', 'MANAGER', 'CASHIER', 'SERVER'];
+const EMPTY_FORM = { name: '', role: 'SERVER', active: true, pin: '' };
 
 export default function StaffView() {
   const { t } = useI18n();
   const session = getSession();
-  const isAdmin = session?.role === 'ADMIN';
+  const isAdmin = ['OWNER', 'ADMIN', 'MANAGER'].includes(session?.role);
+  const usesPins = Boolean(session?.entitlements?.features?.includes('SHARED_STAFF_PIN'));
+  const assignableRoles = ROLE_ORDER.slice(ROLE_ORDER.indexOf(session?.role) + 1);
+  const canEdit = (member) => isAdmin && assignableRoles.includes(member.role);
   const [staff, setStaff] = useState([]);
   const [limit, setLimit] = useState(null);
+  const [stationCode, setStationCode] = useState('');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -34,7 +39,12 @@ export default function StaffView() {
     }
   };
 
-  useEffect(() => { fetchStaff(); }, []);
+  useEffect(() => {
+    fetchStaff();
+    if (isAdmin && usesPins) {
+      getStationCode().then(data => setStationCode(data?.code || '')).catch(err => setError(err.message));
+    }
+  }, []);
 
   const staffLimit = limit ?? session?.entitlements?.limits?.staff ?? 1;
   const atLimit = staff.length >= staffLimit;
@@ -42,11 +52,14 @@ export default function StaffView() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true); setError('');
+    const { pin, ...rest } = form;
+    // A blank PIN on edit keeps the current one.
+    const payload = usesPins && pin ? { ...rest, pin } : rest;
     try {
       if (editId) {
-        await updateTenantStaff(editId, form);
+        await updateTenantStaff(editId, payload);
       } else {
-        await createTenantStaff(form);
+        await createTenantStaff(payload);
       }
       setShowForm(false); setForm(EMPTY_FORM); setEditId(null);
       fetchStaff();
@@ -58,10 +71,14 @@ export default function StaffView() {
   };
 
   const openEdit = (member) => {
-    setForm({ name: member.name || '', role: member.role || 'SERVER', active: member.active !== false });
+    setForm({ name: member.name || '', role: member.role || 'SERVER', active: member.active !== false, pin: '' });
     setEditId(member.id || member.$id);
     setShowForm(true);
   };
+
+  const inputStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' };
+  const cell = { padding: '14px 20px' };
+  const head = { ...cell, textAlign: 'left', fontWeight: 600 };
 
   return (
     <div>
@@ -70,10 +87,20 @@ export default function StaffView() {
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{staff.length} / {staffLimit}</span>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
-            <Plus size={16} /> Add Staff
+            <Plus size={16} /> {t.staff.add}
           </button>
         )}
       </div>
+
+      {stationCode && (
+        <div className="glass-panel" style={{ marginBottom: '24px' }}>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.staff.stationCode}</span>
+          <div data-testid="station-code" style={{ fontFamily: 'Outfit', fontSize: '1.6rem', fontWeight: 800, letterSpacing: '0.15em', color: 'var(--primary)' }}>
+            {stationCode}
+          </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '8px' }}>{t.staff.stationHint}</p>
+        </div>
+      )}
 
       {atLimit && (
         <div style={{ backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--primary)', marginBottom: '20px', fontSize: '0.85rem' }}>
@@ -84,26 +111,35 @@ export default function StaffView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? 'Edit Staff Member' : 'Add Staff Member'}</h3>
-            <button onClick={() => setShowForm(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
+            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h3>
+            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '16px' }}>
-            Staff display profiles are used for order attribution and role access. They do not create login accounts.
+            {usesPins ? t.staff.pinHint : t.staff.profileHint}
           </p>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <input
-              type="text" placeholder="Full name" value={form.name} required
+              type="text" placeholder={t.staff.name} aria-label={t.staff.name} value={form.name} required
               onChange={e => setForm(current => ({ ...current, name: e.target.value }))}
-              style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
+              style={inputStyle}
             />
-            <select value={form.role} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
-              style={{ backgroundColor: 'var(--bg-dark)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}>
-              {ROLES.map(role => <option key={role} value={role}>{role}</option>)}
+            <select value={form.role} aria-label={t.staff.colRole} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
+              style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
+              {assignableRoles.map(role => <option key={role} value={role}>{role}</option>)}
             </select>
+            {usesPins && (
+              <input
+                type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4}"
+                placeholder={editId ? t.staff.pinKeep : t.staff.pin} aria-label={editId ? t.staff.pinKeep : t.staff.pin}
+                value={form.pin}
+                onChange={e => setForm(current => ({ ...current, pin: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
+                style={inputStyle}
+              />
+            )}
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
               <input type="checkbox" checked={form.active} onChange={e => setForm(current => ({ ...current, active: e.target.checked }))} />
-              Active
+              {t.staff.active}
             </label>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
@@ -117,34 +153,42 @@ export default function StaffView() {
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : staff.length === 0 && !error ? (
         <div className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--text-muted)' }}>
-          No staff found.
+          {t.staff.empty}
         </div>
       ) : staff.length > 0 ? (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Name</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Role</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Branch</th>
-                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Status</th>
-                {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Edit</th>}
+                <th style={head}>{t.staff.colName}</th>
+                <th style={head}>{t.staff.colRole}</th>
+                <th style={head}>{t.staff.colBranch}</th>
+                {usesPins && <th style={{ ...head, textAlign: 'center' }}>{t.staff.colPin}</th>}
+                <th style={{ ...head, textAlign: 'center' }}>{t.staff.colStatus}</th>
+                {isAdmin && <th style={{ ...head, textAlign: 'center' }}>{t.staff.edit}</th>}
               </tr>
             </thead>
             <tbody>
               {staff.map((member, i) => (
                 <tr key={member.id || member.$id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{member.name}</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--primary)' }}>{member.role}</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{member.branch_id || member.branchId || '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'center' }}>
+                  <td style={{ ...cell, fontWeight: 600 }}>{member.name}</td>
+                  <td style={{ ...cell, color: 'var(--primary)' }}>{member.role}</td>
+                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{member.branch_id || member.branchId || ''}</td>
+                  {usesPins && (
+                    <td style={{ ...cell, textAlign: 'center', color: 'var(--text-muted)' }}>
+                      {member.role === 'OWNER' ? '' : member.has_pin ? t.staff.pinSet : t.staff.pinMissing}
+                    </td>
+                  )}
+                  <td style={{ ...cell, textAlign: 'center' }}>
                     <span style={{ color: member.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
-                      {member.active !== false ? 'Active' : 'Inactive'}
+                      {member.active !== false ? t.staff.active : t.staff.inactive}
                     </span>
                   </td>
                   {isAdmin && (
-                    <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                      <button onClick={() => openEdit(member)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>Edit</button>
+                    <td style={{ ...cell, textAlign: 'center' }}>
+                      {canEdit(member) && (
+                        <button onClick={() => openEdit(member)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.staff.edit}</button>
+                      )}
                     </td>
                   )}
                 </tr>

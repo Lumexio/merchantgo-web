@@ -6,7 +6,7 @@ import { useI18n } from '../../locales/index.jsx';
 export default function OrdersView() {
   const { t } = useI18n();
   const session = getSession();
-  const canViewTotal = session?.role === 'ADMIN';
+  const canViewTotal = ['OWNER', 'ADMIN'].includes(session?.role);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

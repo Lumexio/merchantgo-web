@@ -9,7 +9,7 @@ const EMPTY_FORM = { name: '', active: true };
 export default function BranchesView() {
   const { t } = useI18n();
   const session = getSession();
-  const isAdmin = session?.role === 'ADMIN';
+  const isAdmin = ['OWNER', 'ADMIN', 'MANAGER'].includes(session?.role);
   const [branches, setBranches] = useState([]);
   const [limit, setLimit] = useState(null);
   const [loading, setLoading] = useState(true);

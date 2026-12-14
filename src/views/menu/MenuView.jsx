@@ -9,7 +9,7 @@ const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true 
 export default function MenuView() {
   const { t } = useI18n();
   const session = getSession();
-  const isAdmin = session?.role === 'ADMIN';
+  const isAdmin = ['OWNER', 'ADMIN', 'MANAGER'].includes(session?.role);
   const itemLimit = session?.entitlements?.limits?.menuItems || 25;
 
   const [items, setItems] = useState([]);
