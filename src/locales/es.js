@@ -1,6 +1,6 @@
 export default {
   nav: { dashboard: 'Panel', orders: 'Pedidos', kds: 'Pantalla de cocina', history: 'Historial', zreports: 'Corte Z', staff: 'Personal', branches: 'Sucursales', menu: 'Menú', settings: 'Configuración', profile: 'Perfil' },
-  auth: { signIn: 'Iniciar sesión', register: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña', businessName: 'Nombre del negocio o dueño', soloFoodTruck: 'Food Truck Individual', multiStationBar: 'Bar Multi-Estación', ownerAccount: 'Cuenta de dueño', staffPin: 'PIN de empleado', pinPlaceholder: 'PIN de 4 dígitos', submit: 'Continuar', loggingIn: 'Iniciando sesión…', registering: 'Creando cuenta…', adminPortal: 'Portal de administración', noAccount: '¿No tienes cuenta?', haveAccount: '¿Ya tienes cuenta?' },
+  auth: { agreeStart: 'Al crear una cuenta aceptas los', terms: 'Términos del servicio', agreeAnd: 'y el', privacy: 'Aviso de privacidad', signIn: 'Iniciar sesión', register: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña', businessName: 'Nombre del negocio o dueño', soloFoodTruck: 'Food Truck Individual', multiStationBar: 'Bar Multi-Estación', ownerAccount: 'Cuenta de dueño', staffPin: 'PIN de empleado', pinPlaceholder: 'PIN de 4 dígitos', submit: 'Continuar', loggingIn: 'Iniciando sesión…', registering: 'Creando cuenta…', adminPortal: 'Portal de administración', noAccount: '¿No tienes cuenta?', haveAccount: '¿Ya tienes cuenta?' },
   reset: { forgot: '¿Olvidaste tu contraseña?', title: 'Restablece tu contraseña', intro: 'Escribe el correo de tu cuenta de MerchantGo y te enviaremos un código.', codeSent: 'Si ese correo tiene una cuenta, el código va en camino. Escríbelo junto con tu nueva contraseña. Vence en 30 minutos.', sendCode: 'Enviar código', code: 'Código', newPassword: 'Nueva contraseña (al menos 8 caracteres)', save: 'Guardar e iniciar sesión', back: 'Volver a iniciar sesión' },
   dashboard: {
     title: 'Panel',
@@ -29,8 +29,8 @@ export default {
   },
   kds: {
     title: 'Pantalla de cocina',
-    lockedTitle: 'La pantalla de cocina requiere un plan de pago',
-    lockedBody: 'La pantalla de cocina está incluida en los planes Pro y Overlord.',
+    lockedTitle: 'La pantalla de cocina es parte de Overlord',
+    lockedBody: 'Mejora a Overlord para enviar cada pedido directo a una pantalla en la cocina.',
     disconnected: 'Sin conexión: los pedidos nuevos no llegan a la cocina. Revisa la red.',
     live: 'En vivo',
     connecting: 'Conectando…',

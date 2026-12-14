@@ -10,7 +10,7 @@ export default function KDSView() {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    if (!session?.token) return;
+    if (!session?.token || !session?.entitlements?.features?.includes('KDS')) return;
     
     // Connect to WebSocket gateway
     const socket = io(import.meta.env.VITE_API_BASE_URL || 'https://api.merchantgo.store', {
@@ -46,7 +46,8 @@ export default function KDSView() {
 
   const bumpOrder = (orderId) => setOrders(c => c.filter(o => o.id !== orderId));
 
-  if (!session || session.plan === 'FREE') {
+  // Same rule as the server: only plans and roles with the kitchen display entitlement can connect.
+  if (!session?.entitlements?.features?.includes('KDS')) {
     return (
       <div className="glass-panel" style={{ textAlign: 'center', padding: '60px' }}>
         <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: '#ffc107' }}>{t.kds.lockedTitle}</h2>
