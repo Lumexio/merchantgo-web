@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { merchantGoRequest } from '../../api/merchantgo.js';
+import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
+import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 
 export default function HistoryView() {
@@ -7,6 +8,8 @@ export default function HistoryView() {
   const today = new Date().toISOString().split('T')[0];
   const [from, setFrom] = useState(today);
   const [orders, setOrders] = useState([]);
+  const [reversals, setReversals] = useState([]);
+  const canRefund = ['OWNER', 'ADMIN', 'MANAGER'].includes(getSession()?.role);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -15,15 +18,31 @@ export default function HistoryView() {
     try {
       const data = await merchantGoRequest(`/orders/history?from=${from}`);
       setOrders(Array.isArray(data) ? data : (data?.orders || []));
+      setReversals(data?.reversals || []);
     } catch (err) {
       setError(err.message);
       setOrders([]);
+      setReversals([]);
     } finally {
       setLoading(false);
     }
   }, [from]);
 
   useEffect(() => { fetchHistory(); }, [fetchHistory]);
+
+  const handleRefund = async (order) => {
+    const reason = window.prompt(t.history.refundPrompt)?.trim();
+    if (!reason) return;
+    try {
+      await refundOrder(order.id, reason);
+      fetchHistory();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const cell = { padding: '14px 20px' };
+  const head = { ...cell, textAlign: 'left', fontWeight: 600 };
 
   return (
     <div>
@@ -58,6 +77,7 @@ export default function HistoryView() {
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Server</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Time</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Total</th>
+                {canRefund && <th style={cell} />}
               </tr>
             </thead>
             <tbody>
@@ -74,6 +94,40 @@ export default function HistoryView() {
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? `$${Number(order.total).toFixed(2)}` : '—'}</td>
+                  {canRefund && (
+                    <td style={{ ...cell, textAlign: 'right' }}>
+                      {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}
+                      {!order.cashed_out_at && (
+                        <button onClick={() => handleRefund(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.history.refundAction}</button>
+                      )}
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {reversals.length > 0 && (
+        <div className="glass-panel" style={{ padding: 0, overflow: 'hidden', marginTop: '24px' }}>
+          <h3 style={{ fontFamily: 'Outfit', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h3>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+            <thead>
+              <tr style={{ color: 'var(--text-muted)' }}>
+                <th style={head}>{t.history.colReason}</th>
+                <th style={head}>{t.history.colBy}</th>
+                <th style={{ ...head, textAlign: 'right' }}>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {reversals.map(order => (
+                <tr key={order.id} style={{ borderTop: '1px solid var(--border-glass)' }}>
+                  <td style={cell}>
+                    <strong style={{ color: 'var(--accent-error)' }}>{t.history[order.reversal]}</strong> #{String(order.id).slice(-6)}: {order.reason}
+                  </td>
+                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{order.reversed_by_name} {new Date(order.reversed_at).toLocaleTimeString()}</td>
+                  <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>${Number(order.total).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
