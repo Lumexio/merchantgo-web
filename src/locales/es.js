@@ -1,6 +1,7 @@
 export default {
   nav: { dashboard: 'Panel', orders: 'Pedidos', kds: 'Pantalla de cocina', history: 'Historial', zreports: 'Corte Z', staff: 'Personal', branches: 'Sucursales', menu: 'Menú', settings: 'Configuración', profile: 'Perfil' },
   auth: { signIn: 'Iniciar sesión', register: 'Crear cuenta', email: 'Correo electrónico', password: 'Contraseña', businessName: 'Nombre del negocio o dueño', soloFoodTruck: 'Food Truck Individual', multiStationBar: 'Bar Multi-Estación', ownerAccount: 'Cuenta de dueño', staffPin: 'PIN de empleado', pinPlaceholder: 'PIN de 4 dígitos', submit: 'Continuar', loggingIn: 'Iniciando sesión…', registering: 'Creando cuenta…', adminPortal: 'Portal de administración', noAccount: '¿No tienes cuenta?', haveAccount: '¿Ya tienes cuenta?' },
+  reset: { forgot: '¿Olvidaste tu contraseña?', title: 'Restablece tu contraseña', intro: 'Escribe el correo de tu cuenta de MerchantGo y te enviaremos un código.', codeSent: 'Si ese correo tiene una cuenta, el código va en camino. Escríbelo junto con tu nueva contraseña. Vence en 30 minutos.', sendCode: 'Enviar código', code: 'Código', newPassword: 'Nueva contraseña (al menos 8 caracteres)', save: 'Guardar e iniciar sesión', back: 'Volver a iniciar sesión' },
   dashboard: {
     title: 'Panel',
     tenant: 'Negocio',

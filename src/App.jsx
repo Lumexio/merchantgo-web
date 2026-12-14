@@ -4,6 +4,7 @@ import AppShell from './components/layout/AppShell.jsx';
 import OnboardingConfigModal from './components/OnboardingConfigModal.jsx';
 import LoginView from './views/auth/LoginView.jsx';
 import RegisterView from './views/auth/RegisterView.jsx';
+import ForgotPasswordView from './views/auth/ForgotPasswordView.jsx';
 import DashboardView from './views/dashboard/DashboardView.jsx';
 import OrdersView from './views/orders/OrdersView.jsx';
 import KDSView from './views/kds/KDSView.jsx';
@@ -24,6 +25,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<LoginView />} />
       <Route path="/register" element={<RegisterView />} />
+      <Route path="/forgot-password" element={<ForgotPasswordView />} />
       <Route path="/" element={<RequireAuth><AppShell /><OnboardingConfigModal /></RequireAuth>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardView />} />
