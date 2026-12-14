@@ -81,6 +81,6 @@ export default {
     noConflicts: 'No conflicts found. This snapshot can be merged safely.',
     resolveBeforeCommit: 'Resolve every conflict before committing this merge.',
   },
-  profile: { title: 'Profile', plan: 'Plan', planLimits: 'Plan Limits', menuItems: 'Menu Items', staff: 'Staff', branches: 'Branches', upgradeCta: 'Upgrade Plan', accountInfo: 'Account Info' },
+  profile: { title: 'Profile', plan: 'Plan', planLimits: 'Plan Limits', menuItems: 'Menu Items', staff: 'Staff', branches: 'Branches', upgradeCta: 'Upgrade Plan', accountInfo: 'Account Info', manageSubscription: 'Manage subscription', manageHint: 'Change plan, update your card, download invoices or cancel in the Stripe portal.', ownerOnly: 'Only the account owner can change the plan.' },
   common: { logout: 'Sign Out', loading: 'Loading…', error: 'Error', save: 'Save', cancel: 'Cancel', close: 'Close' },
 };

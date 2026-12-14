@@ -81,6 +81,6 @@ export default {
     noConflicts: 'No se encontraron conflictos. Esta instantánea se puede combinar con seguridad.',
     resolveBeforeCommit: 'Resuelve cada conflicto antes de confirmar esta combinación.',
   },
-  profile: { title: 'Perfil', plan: 'Plan', planLimits: 'Límites del plan', menuItems: 'Artículos del menú', staff: 'Personal', branches: 'Sucursales', upgradeCta: 'Mejorar plan', accountInfo: 'Info de cuenta' },
+  profile: { title: 'Perfil', plan: 'Plan', planLimits: 'Límites del plan', menuItems: 'Artículos del menú', staff: 'Personal', branches: 'Sucursales', upgradeCta: 'Mejorar plan', accountInfo: 'Info de cuenta', manageSubscription: 'Administrar suscripción', manageHint: 'Cambia de plan, actualiza tu tarjeta, descarga facturas o cancela en el portal de Stripe.', ownerOnly: 'Solo el propietario de la cuenta puede cambiar el plan.' },
   common: { logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar' },
 };
