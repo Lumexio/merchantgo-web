@@ -81,30 +81,31 @@ export default function MenuView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? 'Edit Item' : t.menu.addItem}</h3>
-            <button onClick={() => setShowForm(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
+            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h3>
+            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
               {[
-                { key: 'name', placeholder: 'Item name', type: 'text', required: true },
-                { key: 'category', placeholder: 'Category', type: 'text' },
-                { key: 'price', placeholder: 'Price', type: 'number' },
+                { key: 'name', placeholder: t.menu.name, type: 'text', required: true },
+                { key: 'category', placeholder: t.menu.category, type: 'text' },
+                { key: 'price', placeholder: t.menu.price, type: 'number' },
               ].map(({ key, placeholder, type, required }) => (
                 <input
-                  key={key} type={type} placeholder={placeholder} value={form[key]} required={required}
+                  key={key} type={type} placeholder={placeholder} aria-label={placeholder} value={form[key]} required={required}
                   onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
                   style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
                 />
               ))}
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 <input type="checkbox" checked={form.active} onChange={e => setForm(f => ({ ...f, active: e.target.checked }))} />
-                Active
+                {t.common.active}
               </label>
             </div>
             <textarea
-              placeholder="Ingredient notes (optional)"
+              placeholder={t.menu.notes}
+              aria-label={t.menu.notes}
               value={form.notes}
               onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
               rows={3}
@@ -122,18 +123,18 @@ export default function MenuView() {
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : items.length === 0 ? (
         <div className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--text-muted)' }}>
-          No menu items yet.
+          {t.menu.empty}
         </div>
       ) : (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Name</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Category</th>
-                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Price</th>
-                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Status</th>
-                {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Edit</th>}
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.name}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.menu.category}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.menu.price}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.status}</th>
+                {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.edit}</th>}
               </tr>
             </thead>
             <tbody>
@@ -147,12 +148,12 @@ export default function MenuView() {
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>${Number(item.price || 0).toFixed(2)}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>
                     <span style={{ color: item.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
-                      {item.active !== false ? 'Active' : 'Inactive'}
+                      {item.active !== false ? t.common.active : t.common.inactive}
                     </span>
                   </td>
                   {isAdmin && (
                     <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                      <button onClick={() => openEdit(item)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>Edit</button>
+                      <button onClick={() => openEdit(item)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.common.edit}</button>
                     </td>
                   )}
                 </tr>

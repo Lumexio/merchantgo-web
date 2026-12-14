@@ -56,11 +56,11 @@ export default function OrdersView() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Order</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Items</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Server</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Time</th>
-                {canViewTotal && <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Total</th>}
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.order}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.items}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.server}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
+                {canViewTotal && <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.total}</th>}
                 {canVoid && <th style={{ padding: '14px 20px' }} />}
               </tr>
             </thead>

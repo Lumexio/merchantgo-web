@@ -31,7 +31,7 @@ export default function LoginView() {
           <h1 style={{ fontFamily: 'Outfit', fontSize: '2rem', fontWeight: 900 }}>
             MERCHANT<span style={{ color: 'var(--primary)' }}>GO</span>
           </h1>
-          <p style={{ color: 'var(--text-muted)', marginTop: '8px', fontSize: '0.9rem' }}>Admin Portal</p>
+          <p style={{ color: 'var(--text-muted)', marginTop: '8px', fontSize: '0.9rem' }}>{t.auth.adminPortal}</p>
         </div>
 
         {error && (
@@ -57,7 +57,7 @@ export default function LoginView() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-          Don't have an account?{' '}
+          {t.auth.noAccount}{' '}
           <Link to="/register" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
             {t.auth.register}
           </Link>

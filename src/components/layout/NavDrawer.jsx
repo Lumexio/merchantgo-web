@@ -5,7 +5,7 @@ import { useI18n } from '../../locales/index.jsx';
 const NAV = [
   { to: '/dashboard', icon: LayoutDashboard, key: 'dashboard' },
   { to: '/orders', icon: ShoppingBag, key: 'orders' },
-  { to: '/kds', icon: MonitorPlay, key: 'kds', label: 'Kitchen Display' },
+  { to: '/kds', icon: MonitorPlay, key: 'kds' },
   { to: '/history', icon: Clock, key: 'history' },
   { to: '/zreports', icon: FileText, key: 'zreports' },
   { to: '/staff', icon: Users, key: 'staff' },
@@ -24,7 +24,7 @@ export default function NavDrawer({ isOpen, onClose }) {
           MERCHANT<span style={{ color: 'var(--primary)' }}>GO</span>
         </span>
       </div>
-      {NAV.map(({ to, icon: Icon, key, label }) => (
+      {NAV.map(({ to, icon: Icon, key }) => (
         <NavLink
           key={to}
           to={to}
@@ -40,7 +40,7 @@ export default function NavDrawer({ isOpen, onClose }) {
           })}
         >
           <Icon size={18} />
-          {label || t.nav[key]}
+          {t.nav[key]}
         </NavLink>
       ))}
     </nav>

@@ -4,10 +4,11 @@ import { listTenantMenuItems, listTenantStaff, listTenantBranches, createCheckou
 import { useI18n } from '../../locales/index.jsx';
 import PlanBadge from '../../components/ui/PlanBadge.jsx';
 
+// Brand names stay in English; prices are the live Stripe prices.
 const PLANS = [
-  { code: 'FREE', name: 'Free Starter', prices: { solo: '$0/mo', team: '$0/mo' }, limits: '25 items · 1 staff · 1 branch' },
-  { code: 'PRO', name: 'Merchantgo Pro', prices: { solo: '$12.99/mo', team: '$59.99/mo' }, limits: '100 items · 3 staff · 1 branch' },
-  { code: 'ENTERPRISE', name: 'Merchantgo Overlord', prices: { solo: '$39.99/mo', team: '$119.99/mo' }, limits: '250 items · 100 staff · 25 branches' },
+  { code: 'FREE', name: 'Free Starter', prices: { solo: '$0', team: '$0' }, limits: [25, 1, 1] },
+  { code: 'PRO', name: 'Merchantgo Pro', prices: { solo: '$12.99', team: '$59.99' }, limits: [100, 3, 1] },
+  { code: 'ENTERPRISE', name: 'Merchantgo Overlord', prices: { solo: '$39.99', team: '$119.99' }, limits: [250, 100, 25] },
 ];
 
 export default function ProfileView() {
@@ -87,15 +88,15 @@ export default function ProfileView() {
         <h3 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.accountInfo}</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: 'var(--text-muted)' }}>Name</span>
+            <span style={{ color: 'var(--text-muted)' }}>{t.common.name}</span>
             <span style={{ fontWeight: 600 }}>{session?.name || '—'}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: 'var(--text-muted)' }}>Email</span>
+            <span style={{ color: 'var(--text-muted)' }}>{t.auth.email}</span>
             <span style={{ fontWeight: 600 }}>{session?.email || '—'}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ color: 'var(--text-muted)' }}>Role</span>
+            <span style={{ color: 'var(--text-muted)' }}>{t.common.role}</span>
             <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{session?.role || '—'}</span>
           </div>
         </div>
@@ -144,29 +145,29 @@ export default function ProfileView() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
                     <strong style={{ fontSize: '0.95rem' }}>{plan.name}</strong>
-                    {isCurrent && <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 700 }}>CURRENT</span>}
+                    {isCurrent && <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 700 }}>{t.profile.current}</span>}
                   </div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{plan.limits}</p>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{t.profile.menuItems}: {plan.limits[0]} · {t.profile.staff}: {plan.limits[1]} · {t.profile.branches}: {plan.limits[2]}</p>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {plan.code !== 'FREE' ? (
                       <>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
-                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Solo <strong style={{ color: 'var(--text-main)' }}>{plan.prices.solo}</strong></span>
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t.profile.solo} <strong style={{ color: 'var(--text-main)' }}>{plan.prices.solo}{t.profile.perMonth}</strong></span>
                           {isOwner && !isPaid && (
-                            <button onClick={() => handleUpgrade(plan.code, 'solo')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>Upgrade Solo</button>
+                            <button onClick={() => handleUpgrade(plan.code, 'solo')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>{t.profile.upgradeSolo}</button>
                           )}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
-                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Team <strong style={{ color: 'var(--text-main)' }}>{plan.prices.team}</strong></span>
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t.profile.team} <strong style={{ color: 'var(--text-main)' }}>{plan.prices.team}{t.profile.perMonth}</strong></span>
                           {isOwner && !isPaid && (
-                            <button onClick={() => handleUpgrade(plan.code, 'team')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>Upgrade Team</button>
+                            <button onClick={() => handleUpgrade(plan.code, 'team')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: '6px', padding: '4px 10px' }}>{t.profile.upgradeTeam}</button>
                           )}
                         </div>
                       </>
                     ) : (
-                      <p style={{ fontWeight: 700, color: isCurrent ? 'var(--primary)' : 'var(--text-main)', marginBottom: '6px' }}>{plan.prices.solo}</p>
+                      <p style={{ fontWeight: 700, color: isCurrent ? 'var(--primary)' : 'var(--text-main)', marginBottom: '6px' }}>{plan.prices.solo}{t.profile.perMonth}</p>
                     )}
                   </div>
                 </div>

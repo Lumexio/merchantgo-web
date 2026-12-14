@@ -63,17 +63,17 @@ export default function ZReportsView() {
 
       {ticket && (
         <div className="glass-panel" style={{ marginBottom: '24px', border: '1px solid rgba(0,255,102,0.3)' }}>
-          <h3 style={{ fontFamily: 'Outfit', color: 'var(--accent-success)', marginBottom: '16px' }}>Z-Report Generated</h3>
+          <h3 style={{ fontFamily: 'Outfit', color: 'var(--accent-success)', marginBottom: '16px' }}>{t.zreports.generated}</h3>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.9rem' }}>
-            <div><span style={{ color: 'var(--text-muted)' }}>Type: </span><strong>{ticket.type}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Status: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Orders Closed: </span><strong>{ticket.total_orders_closed}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Gross Revenue: </span><strong style={{ color: 'var(--primary)' }}>${Number(ticket.gross_revenue || 0).toFixed(2)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Cash: </span><strong style={{ color: 'var(--accent-success)' }}>${Number(ticket.payment_breakdown?.cash || 0).toFixed(2)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Card: </span><strong style={{ color: '#4db8ff' }}>${Number(ticket.payment_breakdown?.card || 0).toFixed(2)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.common.type}: </span><strong>{ticket.type}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.common.status}: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.ordersClosed}: </span><strong>{ticket.total_orders_closed}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.grossRevenue}: </span><strong style={{ color: 'var(--primary)' }}>${Number(ticket.gross_revenue || 0).toFixed(2)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>${Number(ticket.payment_breakdown?.cash || 0).toFixed(2)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>${Number(ticket.payment_breakdown?.card || 0).toFixed(2)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} (${Number(ticket.voids?.total || 0).toFixed(2)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} (${Number(ticket.refunds?.total || 0).toFixed(2)})</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>Generated: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.generatedAt}: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
           </div>
         </div>
       )}
@@ -89,12 +89,12 @@ export default function ZReportsView() {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Generated At</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Type</th>
-                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>Orders</th>
-                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Cash</th>
-                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Card</th>
-                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Gross Revenue</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.zreports.generatedAt}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.type}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.dashboard.reportOrders}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.cash}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.card}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.grossRevenue}</th>
               </tr>
             </thead>
             <tbody>

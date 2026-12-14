@@ -74,7 +74,7 @@ export default function RegisterView() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-          Already have an account?{' '}
+          {t.auth.haveAccount}{' '}
           <Link to="/login" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
             {t.auth.signIn}
           </Link>
