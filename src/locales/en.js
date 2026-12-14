@@ -1,6 +1,7 @@
 export default {
   nav: { dashboard: 'Dashboard', orders: 'Orders', kds: 'Kitchen Display', history: 'History', zreports: 'Z-Reports', staff: 'Staff', branches: 'Branches', menu: 'Menu', settings: 'Settings', profile: 'Profile' },
   auth: { signIn: 'Sign In', register: 'Create Account', email: 'Email address', password: 'Password', businessName: 'Business or owner name', soloFoodTruck: 'Solo Food Truck', multiStationBar: 'Multi-Station Bar', ownerAccount: 'Owner Account', staffPin: 'Staff PIN', pinPlaceholder: '4-digit PIN', submit: 'Continue', loggingIn: 'Signing in…', registering: 'Creating account…', adminPortal: 'Admin Portal', noAccount: "Don't have an account?", haveAccount: 'Already have an account?' },
+  reset: { forgot: 'Forgot password?', title: 'Reset your password', intro: 'Enter the email of your MerchantGo account and we will send you a reset code.', codeSent: 'If that email has an account, a code is on its way. Enter it with your new password. It expires in 30 minutes.', sendCode: 'Send code', code: 'Reset code', newPassword: 'New password (at least 8 characters)', save: 'Save and sign in', back: 'Back to sign in' },
   dashboard: {
     title: 'Dashboard',
     tenant: 'Tenant',

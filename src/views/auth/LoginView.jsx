@@ -56,6 +56,10 @@ export default function LoginView() {
           </button>
         </form>
 
+        <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '0.85rem' }}>
+          <Link to="/forgot-password" style={{ color: 'var(--text-muted)' }}>{t.reset.forgot}</Link>
+        </p>
+
         <p style={{ textAlign: 'center', marginTop: '24px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
           {t.auth.noAccount}{' '}
           <Link to="/register" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>

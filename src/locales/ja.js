@@ -1,6 +1,7 @@
 export default {
   nav: { dashboard: 'ダッシュボード', orders: '注文', kds: 'キッチンディスプレイ', history: '履歴', zreports: 'Zレポート', staff: 'スタッフ', branches: '店舗', menu: 'メニュー', settings: '設定', profile: 'プロフィール' },
   auth: { signIn: 'ログイン', register: 'アカウント作成', email: 'メールアドレス', password: 'パスワード', businessName: '店舗名またはオーナー名', soloFoodTruck: '個人フードトラック', multiStationBar: '複数ステーションのバー', ownerAccount: 'オーナーアカウント', staffPin: 'スタッフPIN', pinPlaceholder: '4桁のPIN', submit: '続ける', loggingIn: 'ログイン中…', registering: 'アカウント作成中…', adminPortal: '管理ポータル', noAccount: 'アカウントをお持ちでない方', haveAccount: 'すでにアカウントをお持ちの方' },
+  reset: { forgot: 'パスワードをお忘れの方', title: 'パスワードの再設定', intro: 'MerchantGoアカウントのメールアドレスを入力すると、再設定コードをお送りします。', codeSent: 'そのメールアドレスのアカウントがあれば、コードをお送りしました。新しいパスワードと一緒に入力してください。有効期限は30分です。', sendCode: 'コードを送信', code: '再設定コード', newPassword: '新しいパスワード（8文字以上）', save: '保存してログイン', back: 'ログインに戻る' },
   dashboard: {
     title: 'ダッシュボード',
     tenant: '店舗',

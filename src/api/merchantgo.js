@@ -43,6 +43,23 @@ export async function loginAppwriteUser(email, password) {
   }));
 }
 
+export function requestPasswordReset(email) {
+  return request('/auth/forgot-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+}
+
+// A valid code sets the new password and signs the owner in.
+export async function resetPassword(email, code, password) {
+  return saveSession(await request('/auth/reset-password', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, code, password }),
+  }));
+}
+
 export function checkAppwriteSession() {
   return getSession();
 }

@@ -1,6 +1,7 @@
 export default {
   nav: { dashboard: 'Tableau de bord', orders: 'Commandes', kds: 'Écran cuisine', history: 'Historique', zreports: 'Rapports Z', staff: 'Personnel', branches: 'Établissements', menu: 'Menu', settings: 'Paramètres', profile: 'Profil' },
   auth: { signIn: 'Se connecter', register: 'Créer un compte', email: 'Adresse e-mail', password: 'Mot de passe', businessName: 'Nom du commerce ou du gérant', soloFoodTruck: 'Food truck solo', multiStationBar: 'Bar multi-postes', ownerAccount: 'Compte propriétaire', staffPin: 'PIN employé', pinPlaceholder: 'PIN à 4 chiffres', submit: 'Continuer', loggingIn: 'Connexion…', registering: 'Création du compte…', adminPortal: "Portail d'administration", noAccount: "Vous n'avez pas de compte ?", haveAccount: 'Vous avez déjà un compte ?' },
+  reset: { forgot: 'Mot de passe oublié ?', title: 'Réinitialiser le mot de passe', intro: 'Saisissez l’e-mail de votre compte MerchantGo et nous vous enverrons un code.', codeSent: 'Si cet e-mail a un compte, un code est en route. Saisissez-le avec votre nouveau mot de passe. Il expire dans 30 minutes.', sendCode: 'Envoyer le code', code: 'Code de réinitialisation', newPassword: 'Nouveau mot de passe (8 caractères minimum)', save: 'Enregistrer et se connecter', back: 'Retour à la connexion' },
   dashboard: {
     title: 'Tableau de bord',
     tenant: 'Commerce',
