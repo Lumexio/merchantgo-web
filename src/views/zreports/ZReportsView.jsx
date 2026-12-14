@@ -71,6 +71,8 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>Gross Revenue: </span><strong style={{ color: 'var(--primary)' }}>${Number(ticket.gross_revenue || 0).toFixed(2)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>Cash: </span><strong style={{ color: 'var(--accent-success)' }}>${Number(ticket.payment_breakdown?.cash || 0).toFixed(2)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>Card: </span><strong style={{ color: '#4db8ff' }}>${Number(ticket.payment_breakdown?.card || 0).toFixed(2)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} (${Number(ticket.voids?.total || 0).toFixed(2)})</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} (${Number(ticket.refunds?.total || 0).toFixed(2)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>Generated: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
           </div>
         </div>

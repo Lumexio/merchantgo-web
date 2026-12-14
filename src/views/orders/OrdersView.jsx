@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { merchantGoRequest } from '../../api/merchantgo.js';
+import { merchantGoRequest, voidOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 
@@ -7,6 +7,7 @@ export default function OrdersView() {
   const { t } = useI18n();
   const session = getSession();
   const canViewTotal = ['OWNER', 'ADMIN'].includes(session?.role);
+  const canVoid = ['OWNER', 'ADMIN', 'MANAGER'].includes(session?.role);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -20,6 +21,17 @@ export default function OrdersView() {
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleVoid = async (order) => {
+    const reason = window.prompt(t.orders.voidPrompt)?.trim();
+    if (!reason) return;
+    try {
+      await voidOrder(order.id, reason);
+      fetchOrders();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -49,6 +61,7 @@ export default function OrdersView() {
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Server</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>Time</th>
                 {canViewTotal && <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>Total</th>}
+                {canVoid && <th style={{ padding: '14px 20px' }} />}
               </tr>
             </thead>
             <tbody>
@@ -59,6 +72,11 @@ export default function OrdersView() {
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString() : '—'}</td>
                   {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? `$${Number(order.total).toFixed(2)}` : '—'}</td>}
+                  {canVoid && (
+                    <td style={{ padding: '14px 20px', textAlign: 'right' }}>
+                      <button onClick={() => handleVoid(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.orders.voidAction}</button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

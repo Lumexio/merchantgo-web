@@ -23,9 +23,9 @@ export default {
     driveAlertBody: 'Tu plan Free mantiene el catálogo en el dispositivo hasta conectar Google Drive.',
     openSettings: 'Abrir configuración',
   },
-  orders: { title: 'Pedidos activos', noOrders: 'Sin pedidos activos.' },
-  history: { title: 'Historial de pedidos', filterLabel: 'Filtrar por fecha' },
-  zreports: { title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.' },
+  orders: { title: 'Pedidos activos', noOrders: 'Sin pedidos activos.', voidAction: 'Anular', voidPrompt: '¿Por qué se anula este pedido?' },
+  history: { title: 'Historial de pedidos', filterLabel: 'Filtrar por fecha', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
+  zreports: { title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos' },
   staff: {
     title: 'Personal',
     limitWarning: 'Límite de personal alcanzado para tu plan.',

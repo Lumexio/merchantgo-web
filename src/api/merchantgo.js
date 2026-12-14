@@ -691,6 +691,15 @@ export function updateTenantStaff(id, payload) {
 }
 
 // Staff type this code once on each POS device, then sign in there with their own PIN.
+// Managers and up; the reason is kept with the order and the next Z-report counts it.
+export function voidOrder(id, reason) {
+  return merchantGoRequest(`/orders/${encodeURIComponent(id)}/void`, { method: 'POST', body: JSON.stringify({ reason }) });
+}
+
+export function refundOrder(id, reason) {
+  return merchantGoRequest(`/orders/${encodeURIComponent(id)}/refund`, { method: 'POST', body: JSON.stringify({ reason }) });
+}
+
 export function getStationCode() {
   return merchantGoRequest('/tenant/station');
 }

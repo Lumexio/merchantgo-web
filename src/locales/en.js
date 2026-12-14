@@ -23,9 +23,9 @@ export default {
     driveAlertBody: 'Your Free plan keeps catalog data on-device until Google Drive is connected.',
     openSettings: 'Open Settings',
   },
-  orders: { title: 'Active Orders', noOrders: 'No active orders.' },
-  history: { title: 'Order History', filterLabel: 'Filter by date' },
-  zreports: { title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.' },
+  orders: { title: 'Active Orders', noOrders: 'No active orders.', voidAction: 'Void', voidPrompt: 'Why is this order being voided?' },
+  history: { title: 'Order History', filterLabel: 'Filter by date', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
+  zreports: { title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds' },
   staff: {
     title: 'Staff',
     limitWarning: 'Staff limit reached for your plan.',
