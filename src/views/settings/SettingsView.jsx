@@ -9,6 +9,7 @@ import {
 import { getSession, getSelectedTenant } from '../../store/auth.js';
 import { LANGUAGES, useI18n } from '../../locales/index.jsx';
 import { useTheme } from '../../store/theme.jsx';
+import BusinessSettings from './BusinessSettings.jsx';
 
 
 export default function SettingsView() {
@@ -142,6 +143,13 @@ export default function SettingsView() {
           ))}
         </div>
       </div>
+
+      {['OWNER', 'ADMIN'].includes(getSession()?.role) && (
+        <div className="glass-panel" style={sectionStyle}>
+          <p style={labelStyle}>{t.settings.business}</p>
+          <BusinessSettings />
+        </div>
+      )}
 
       {canChangeTheme && (
         <div className="glass-panel" style={sectionStyle}>

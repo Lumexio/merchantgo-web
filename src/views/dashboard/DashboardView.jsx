@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { money } from '../../money.js';
 import { Link } from 'react-router-dom';
 import {
   connectGoogleDrive,
@@ -8,13 +9,7 @@ import {
 import { getSession, subscribeSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 
-function formatCurrency(value) {
-  return new Intl.NumberFormat(undefined, {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-  }).format(Number(value || 0));
-}
+const formatCurrency = money;
 
 function MetricCard({ label, value }) {
   return (

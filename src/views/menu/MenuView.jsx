@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { money } from '../../money.js';
 import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
@@ -145,7 +146,7 @@ export default function MenuView() {
                     {item.notes && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{item.notes}</span>}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{item.category || '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>${Number(item.price || 0).toFixed(2)}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{money(item.price || 0)}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>
                     <span style={{ color: item.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
                       {item.active !== false ? t.common.active : t.common.inactive}
