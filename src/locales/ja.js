@@ -52,6 +52,8 @@ export default {
   zreports: { title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {
     title: 'スタッフ',
+    soloNotice: '個人プランはオーナーのみです。自分のPINでログインするスタッフを追加するには、チームプランに切り替えてください。',
+    soloAction: 'プランを見る',
     limitWarning: 'ご利用のプランのスタッフ数の上限に達しました。',
     add: 'スタッフを追加',
     addTitle: 'スタッフを追加',

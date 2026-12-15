@@ -105,7 +105,10 @@ export default function ProfileView() {
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <h3 style={{ fontFamily: 'Outfit', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.planLimits}</h3>
-          <PlanBadge plan={session?.plan || 'FREE'} />
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {isPaid && <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{session?.entitlements?.accountType === 'solo' ? t.profile.solo : t.profile.team}</span>}
+            <PlanBadge plan={session?.plan || 'FREE'} />
+          </span>
         </div>
         {countError && <p style={{ color: 'var(--accent-error)', fontSize: '0.8rem', marginBottom: '12px' }}>{countError}</p>}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.9rem' }}>

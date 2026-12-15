@@ -52,6 +52,8 @@ export default {
   zreports: { title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
   staff: {
     title: 'Staff',
+    soloNotice: 'Solo plans are just you. Switch to a Team plan to add staff who sign in with their own PIN.',
+    soloAction: 'See plans',
     limitWarning: 'Staff limit reached for your plan.',
     add: 'Add Staff',
     addTitle: 'Add Staff Member',

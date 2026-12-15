@@ -52,6 +52,8 @@ export default {
   zreports: { title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
   staff: {
     title: 'Personal',
+    soloNotice: 'Los planes individuales son solo para ti. Cambia a un plan de equipo para agregar personal que entre con su propio PIN.',
+    soloAction: 'Ver planes',
     limitWarning: 'Límite de personal alcanzado para tu plan.',
     add: 'Agregar personal',
     addTitle: 'Agregar miembro del personal',
