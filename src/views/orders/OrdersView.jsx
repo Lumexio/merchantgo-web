@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { money } from '../../money.js';
 import { merchantGoRequest, voidOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
@@ -71,7 +72,7 @@ export default function OrdersView() {
                   <td style={{ padding: '14px 20px' }}>{Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString() : '—'}</td>
-                  {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? `$${Number(order.total).toFixed(2)}` : '—'}</td>}
+                  {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>}
                   {canVoid && (
                     <td style={{ padding: '14px 20px', textAlign: 'right' }}>
                       <button onClick={() => handleVoid(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.orders.voidAction}</button>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { money } from '../../money.js';
 import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
@@ -93,7 +94,7 @@ export default function HistoryView() {
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? `$${Number(order.total).toFixed(2)}` : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
                   {canRefund && (
                     <td style={{ ...cell, textAlign: 'right' }}>
                       {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}
@@ -127,7 +128,7 @@ export default function HistoryView() {
                     <strong style={{ color: 'var(--accent-error)' }}>{t.history[order.reversal]}</strong> #{String(order.id).slice(-6)}: {order.reason}
                   </td>
                   <td style={{ ...cell, color: 'var(--text-muted)' }}>{order.reversed_by_name} {new Date(order.reversed_at).toLocaleTimeString()}</td>
-                  <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>${Number(order.total).toFixed(2)}</td>
+                  <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>{money(order.total)}</td>
                 </tr>
               ))}
             </tbody>

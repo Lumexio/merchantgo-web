@@ -717,6 +717,10 @@ export function refundOrder(id, reason) {
   return merchantGoRequest(`/orders/${encodeURIComponent(id)}/refund`, { method: 'POST', body: JSON.stringify({ reason }) });
 }
 
+export function saveTenantSettings(settings) {
+  return merchantGoRequest('/tenant/settings', { method: 'POST', body: JSON.stringify(settings) });
+}
+
 export function getStationCode() {
   return merchantGoRequest('/tenant/station');
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { money } from '../../money.js';
 import { listTenantReports, merchantGoRequest } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
@@ -68,11 +69,11 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.type}: </span><strong>{ticket.type}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.status}: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.ordersClosed}: </span><strong>{ticket.total_orders_closed}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.grossRevenue}: </span><strong style={{ color: 'var(--primary)' }}>${Number(ticket.gross_revenue || 0).toFixed(2)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>${Number(ticket.payment_breakdown?.cash || 0).toFixed(2)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>${Number(ticket.payment_breakdown?.card || 0).toFixed(2)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} (${Number(ticket.voids?.total || 0).toFixed(2)})</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} (${Number(ticket.refunds?.total || 0).toFixed(2)})</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.grossRevenue}: </span><strong style={{ color: 'var(--primary)' }}>{money(ticket.gross_revenue || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>{money(ticket.payment_breakdown?.cash || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>{money(ticket.payment_breakdown?.card || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} ({money(ticket.voids?.total || 0)})</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} ({money(ticket.refunds?.total || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.generatedAt}: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
           </div>
         </div>
@@ -103,9 +104,9 @@ export default function ZReportsView() {
                   <td style={{ padding: '14px 20px' }}>{report.generated_at ? new Date(report.generated_at).toLocaleString() : '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 600 }}>{report.type || 'GENERAL'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>{report.total_orders_closed ?? '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-success)' }}>{report.payment_breakdown?.cash != null ? `$${Number(report.payment_breakdown.cash).toFixed(2)}` : '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', color: '#4db8ff' }}>{report.payment_breakdown?.card != null ? `$${Number(report.payment_breakdown.card).toFixed(2)}` : '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{report.gross_revenue != null ? `$${Number(report.gross_revenue).toFixed(2)}` : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-success)' }}>{report.payment_breakdown?.cash != null ? money(report.payment_breakdown.cash) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', color: '#4db8ff' }}>{report.payment_breakdown?.card != null ? money(report.payment_breakdown.card) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{report.gross_revenue != null ? money(report.gross_revenue) : '—'}</td>
                 </tr>
               ))}
             </tbody>
