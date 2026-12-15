@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { setSession } from '../src/store/auth.js';
 
 const api = vi.hoisted(() => ({
@@ -25,7 +26,7 @@ function session(role) {
 async function render() {
   const container = document.createElement('div');
   document.body.appendChild(container);
-  await act(async () => { createRoot(container).render(<StaffView />); });
+  await act(async () => { createRoot(container).render(<MemoryRouter><StaffView /></MemoryRouter>); });
   return container;
 }
 
@@ -78,6 +79,15 @@ describe('StaffView', () => {
     await act(async () => { view.querySelector('tbody button').click(); });
     const options = [...view.querySelectorAll('select option')].map(option => option.value);
     expect(options).toEqual(['CASHIER', 'SERVER']);
+  });
+
+  it('tells a Solo owner that staff need a Team plan', async () => {
+    setSession(session('OWNER'));
+    api.listTenantStaff.mockResolvedValue({ staff: [{ id: 'owner', name: 'Olga', role: 'OWNER', active: true }], limit: 1, account_type: 'solo' });
+    const view = await render();
+    expect(view.textContent).toContain('Solo plans are just you');
+    expect(view.querySelector('a[href="/profile"]')).not.toBeNull();
+    expect([...view.querySelectorAll('button')].some(b => b.textContent.includes('Add Staff'))).toBe(false);
   });
 
   it('hides editing from cashiers', async () => {

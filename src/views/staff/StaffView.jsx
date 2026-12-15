@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import { Link } from 'react-router-dom';
 import { Plus, X } from 'lucide-react';
 
 // Highest first. The backend only lets people assign roles below their own; this list mirrors that.
@@ -17,6 +18,7 @@ export default function StaffView() {
   const canEdit = (member) => isAdmin && assignableRoles.includes(member.role);
   const [staff, setStaff] = useState([]);
   const [limit, setLimit] = useState(null);
+  const [accountType, setAccountType] = useState(session?.entitlements?.accountType);
   const [stationCode, setStationCode] = useState('');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -31,6 +33,7 @@ export default function StaffView() {
       const data = await listTenantStaff();
       setStaff(Array.isArray(data) ? data : (data?.staff || []));
       if (data?.limit != null) setLimit(data.limit);
+      if (data?.account_type) setAccountType(data.account_type);
     } catch (err) {
       setError(err.message);
       setStaff([]);
@@ -102,7 +105,12 @@ export default function StaffView() {
         </div>
       )}
 
-      {atLimit && (
+      {accountType === 'solo' && session?.plan !== 'FREE' ? (
+        <div className="glass-panel" style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
+          <span>{t.staff.soloNotice}</span>
+          <Link to="/profile" className="btn-secondary" style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}>{t.staff.soloAction}</Link>
+        </div>
+      ) : atLimit && (
         <div style={{ backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--primary)', marginBottom: '20px', fontSize: '0.85rem' }}>
           {t.staff.limitWarning}
         </div>

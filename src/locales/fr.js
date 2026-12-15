@@ -52,6 +52,8 @@ export default {
   zreports: { title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
   staff: {
     title: 'Personnel',
+    soloNotice: 'Les offres Solo, c’est vous seul. Passez à une offre Équipe pour ajouter du personnel qui se connecte avec son propre PIN.',
+    soloAction: 'Voir les offres',
     limitWarning: 'Limite de personnel atteinte pour votre plan.',
     add: 'Ajouter un employé',
     addTitle: 'Ajouter un membre du personnel',
