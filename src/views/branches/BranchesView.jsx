@@ -25,7 +25,7 @@ function BranchReport({ t }) {
     </tr>
   );
   return (
-    <section className="glass-panel" style={{ padding: 0, overflow: 'hidden', marginBottom: '24px' }} aria-labelledby="branch-report-title">
+    <section className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginBottom: '24px' }} aria-labelledby="branch-report-title">
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', flexWrap: 'wrap' }}>
         <h3 id="branch-report-title" style={{ fontFamily: 'Outfit', margin: 0 }}>{t.branches.report}</h3>
         <label style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
@@ -168,7 +168,7 @@ export default function BranchesView() {
           {t.branches.empty}
         </div>
       ) : branches.length > 0 ? (
-        <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="glass-panel" style={{ padding: 0, overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>

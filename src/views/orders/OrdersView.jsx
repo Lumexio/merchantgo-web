@@ -55,11 +55,12 @@ export default function OrdersView() {
           {t.orders.noOrders}
         </div>
       ) : (
-        <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="glass-panel" style={{ padding: 0, overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.order}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.table}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.items}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.server}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
@@ -71,6 +72,7 @@ export default function OrdersView() {
               {orders.map((order, i) => (
                 <tr key={order.$id || order.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.8rem' }}>#{(order.$id || order.id || '').slice(-6)}</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{order.table || '—'}</td>
                   <td style={{ padding: '14px 20px' }}>
                     {Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}
                     {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason})</div>}
