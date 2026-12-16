@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { saveTenantSettings } from '../../api/merchantgo.js';
 import { getSession, setSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import { COMMON_CURRENCIES } from '../../money.js';
+import SetupWizard from '../../components/SetupWizard.jsx';
 
-// Currencies of the markets MerchantGo is sold in first; the saved one is always listed.
-const COMMON_CURRENCIES = ['MXN', 'USD', 'EUR', 'COP', 'ARS', 'CLP', 'PEN', 'BRL', 'GTQ', 'CAD', 'GBP', 'JPY', 'RUB'];
 
 // ds-allow-hardcode:start -- same inline field values as the other Settings sections; no spacing tokens yet.
 const fieldStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem' };
@@ -15,6 +15,7 @@ export default function BusinessSettings() {
   const [form, setForm] = useState(() => getSession()?.settings || {});
   const [status, setStatus] = useState('');
   const [saving, setSaving] = useState(false);
+  const [wizard, setWizard] = useState(false);
   const names = new Intl.DisplayNames([lang], { type: 'currency' });
   const currencies = [...new Set([form.currency || 'USD', ...COMMON_CURRENCIES])];
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
@@ -42,6 +43,7 @@ export default function BusinessSettings() {
   };
 
   return (
+    <>
     <form onSubmit={save} style={{ display: 'grid', gap: '12px', maxWidth: '520px' }}>
       <label style={{ display: 'grid', gap: '6px' }}>{t.settings.businessName}
         <input value={form.business_name || ''} onChange={e => set('business_name', e.target.value)} maxLength={120} style={fieldStyle} />
@@ -70,9 +72,12 @@ export default function BusinessSettings() {
       </label>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
+        <button type="button" className="btn-secondary" onClick={() => setWizard(true)}>{t.setup.rerun}</button>
         {status && <span role="status" style={{ fontSize: '0.85rem', color: status.startsWith(t.common.error) ? 'var(--accent-error)' : 'var(--accent-success)' }}>{status}</span>}
       </div>
     </form>
+    {wizard && <SetupWizard open onClose={() => { setWizard(false); setForm(getSession()?.settings || {}); }} />}
+    </>
   );
 }
 // ds-allow-hardcode:end
