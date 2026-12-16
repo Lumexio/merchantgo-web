@@ -41,10 +41,33 @@ describe('business settings', () => {
     await act(async () => { view.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
 
     expect(api.saveTenantSettings).toHaveBeenCalledWith({
-      business_name: 'Tacos Ana', address: '', currency: 'MXN', tax_rate: 16, prices_include_tax: true, business_type: 'staff',
+      business_name: 'Tacos Ana', address: '', currency: 'MXN', tax_rate: 16, prices_include_tax: true, business_type: 'staff', tables: [],
     });
     expect(getSession().settings.currency).toBe('MXN');
     expect(view.querySelector('[role="status"]').textContent).toBe('Business settings saved.');
+  });
+
+  it('lets a restaurant with staff set its tables, and skips blank ones', async () => {
+    api.saveTenantSettings.mockImplementation(async body => ({ settings: { ...defaults, ...body } }));
+    setSession({ ...getSession(), settings: { ...defaults, business_type: 'staff', tables: [{ name: 'T1', area: 'Patio' }] } });
+    const view = document.createElement('div');
+    document.body.appendChild(view);
+    await act(async () => { createRoot(view).render(<BusinessSettings />); });
+    const button = text => [...view.querySelectorAll('button')].find(b => b.textContent === text);
+    await act(async () => { button('Add table').click(); });
+    expect(view.querySelector('input[aria-label="Area (optional) 2"]').value).toBe('Patio');
+    await act(async () => { change(view.querySelector('input[aria-label="Table name 2"]'), 'T2'); });
+    await act(async () => { button('Add table').click(); });
+    await act(async () => { view.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+    expect(api.saveTenantSettings.mock.calls[0][0].tables).toEqual([{ name: 'T1', area: 'Patio' }, { name: 'T2', area: 'Patio' }]);
+    expect(getSession().settings.tables).toHaveLength(2);
+  });
+
+  it('shows no tables to a solo counter', async () => {
+    const view = document.createElement('div');
+    document.body.appendChild(view);
+    await act(async () => { createRoot(view).render(<BusinessSettings />); });
+    expect(view.textContent).not.toContain('Add table');
   });
 
   it('formats money in the restaurant currency', () => {
