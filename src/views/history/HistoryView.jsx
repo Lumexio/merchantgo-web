@@ -105,7 +105,9 @@ export default function HistoryView() {
                   </td>
                   <td style={{ padding: '14px 20px' }}>
                     <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : '#4db8ff', fontWeight: 600, fontSize: '0.8rem' }}>
-                      {order.payment_method || '—'}
+                      {order.payments?.length
+                        ? order.payments.map(part => `${part.method === 'CASH' ? t.dashboard.cash : t.dashboard.card} ${money(part.amount)}`).join(' + ')
+                        : order.payment_method || '—'}
                     </span>
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
