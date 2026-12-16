@@ -43,6 +43,8 @@ export default function HistoryView() {
   };
 
   const cell = { padding: '14px 20px' };
+  const gross = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
+  const tax = orders.reduce((sum, order) => sum + (Number(order.tax) || 0), 0);
   const head = { ...cell, textAlign: 'left', fontWeight: 600 };
 
   return (
@@ -68,6 +70,11 @@ export default function HistoryView() {
         </div>
       ) : (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
+          <div data-testid="history-summary" style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', padding: '14px 20px', fontSize: '0.9rem' }}>
+            <span>{t.dashboard.grossRevenue}: <strong>{money(gross)}</strong></span>
+            <span>{t.common.tax}: <strong>{money(tax)}</strong></span>
+            <span>{t.common.netSales}: <strong>{money(gross - tax)}</strong></span>
+          </div>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
@@ -77,6 +84,7 @@ export default function HistoryView() {
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.payment}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.server}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tax}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.total}</th>
                 {canRefund && <th style={cell} />}
               </tr>
@@ -94,6 +102,7 @@ export default function HistoryView() {
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tax ? money(order.tax) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
                   {canRefund && (
                     <td style={{ ...cell, textAlign: 'right' }}>
