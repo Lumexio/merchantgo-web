@@ -85,7 +85,7 @@ export default {
     empty: 'スタッフがいません。',
   },
   branches: { add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', id: '店舗ID', empty: '店舗がありません。' },
-  menu: { title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
+  menu: { addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
   settings: {
     tables: 'テーブル', tablesHint: 'スタッフは Android アプリでこれらのテーブルを選びます。テラスやバーなどのエリアを追加するとまとめて表示されます。', tableName: 'テーブル名', tableArea: 'エリア（任意）', addTable: 'テーブルを追加', removeTable: 'テーブルを削除',
     business: '店舗情報',

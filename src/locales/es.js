@@ -85,7 +85,7 @@ export default {
     empty: 'No hay personal.',
   },
   branches: { add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', id: 'ID de sucursal', empty: 'No hay sucursales.' },
-  menu: { title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
+  menu: { addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
   settings: {
     tables: 'Mesas', tablesHint: 'Los meseros eligen estas mesas en la app de Android. Agrega un área, como Terraza o Barra, para agruparlas.', tableName: 'Nombre de la mesa', tableArea: 'Área (opcional)', addTable: 'Agregar mesa', removeTable: 'Quitar mesa',
     business: 'Negocio',
