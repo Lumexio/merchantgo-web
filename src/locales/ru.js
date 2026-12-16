@@ -53,6 +53,7 @@ export default {
     rerun: "Пройти настройку заново",
   },
   orders: { title: 'Открытые заказы', noOrders: 'Открытых заказов нет.', voidAction: 'Аннулировать', voidPrompt: 'Почему этот заказ аннулируется?' },
+  receipt: { title: 'Чек', show: 'Чек', order: 'Заказ', subtotal: 'Подытог', taxIncluded: 'Включая налог', paidBy: 'Оплата', thanks: 'Спасибо!', print: 'Печать или PDF' },
   history: { title: 'История заказов', filterLabel: 'Фильтр по дате', empty: 'За эту дату оплаченных заказов нет.', refundAction: 'Вернуть деньги', refundPrompt: 'Почему по этой продаже оформляется возврат?', reversalsTitle: 'Аннулирования и возвраты', colReason: 'Причина', colBy: 'Кто', VOID: 'Аннулирование', REFUND: 'Возврат' },
   zreports: { title: 'Z-отчёты', triggerCorte: 'Сформировать Z-отчёт (закрыть кассу)', confirmCorte: 'Закрыть текущую смену и сформировать Z-отчёт? Это действие нельзя отменить.', noReports: 'Отчётов пока нет.', voids: 'Аннулирования', refunds: 'Возвраты', generated: 'Z-отчёт сформирован', generatedAt: 'Сформирован', ordersClosed: 'Закрыто заказов' },
   staff: {

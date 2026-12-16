@@ -53,6 +53,7 @@ export default {
     rerun: "設定をやり直す",
   },
   orders: { title: '進行中の注文', noOrders: '進行中の注文はありません。', voidAction: '取消', voidPrompt: 'この注文を取り消す理由を入力してください。' },
+  receipt: { title: 'レシート', show: 'レシート', order: '注文', subtotal: '小計', taxIncluded: '内税', paidBy: '支払方法', thanks: 'ありがとうございました！', print: '印刷またはPDF保存' },
   history: { title: '注文履歴', filterLabel: '日付で絞り込み', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
   zreports: { title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {

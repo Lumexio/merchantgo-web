@@ -3,6 +3,7 @@ import { money } from '../../money.js';
 import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import Receipt from '../../components/Receipt.jsx';
 
 export default function HistoryView() {
   const { t } = useI18n();
@@ -13,6 +14,7 @@ export default function HistoryView() {
   const canRefund = ['OWNER', 'ADMIN', 'MANAGER'].includes(getSession()?.role);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [receipt, setReceipt] = useState(null);
 
   const fetchHistory = useCallback(async () => {
     setLoading(true); setError('');
@@ -86,7 +88,7 @@ export default function HistoryView() {
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tax}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.total}</th>
-                {canRefund && <th style={cell} />}
+                <th style={cell} />
               </tr>
             </thead>
             <tbody>
@@ -104,20 +106,21 @@ export default function HistoryView() {
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tax ? money(order.tax) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
-                  {canRefund && (
-                    <td style={{ ...cell, textAlign: 'right' }}>
-                      {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}
-                      {!order.cashed_out_at && (
-                        <button onClick={() => handleRefund(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.history.refundAction}</button>
-                      )}
-                    </td>
-                  )}
+                  <td style={{ ...cell, textAlign: 'right', whiteSpace: 'nowrap' }}>
+                    <button onClick={() => setReceipt(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.receipt.show}</button>
+                    {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}
+                    {canRefund && !order.cashed_out_at && (
+                      <button onClick={() => handleRefund(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)', marginLeft: '8px' }}>{t.history.refundAction}</button>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+
+      {receipt && <Receipt order={receipt} settings={getSession()?.settings} onClose={() => setReceipt(null)} />}
 
       {reversals.length > 0 && (
         <div className="glass-panel" style={{ padding: 0, overflow: 'hidden', marginTop: '24px' }}>

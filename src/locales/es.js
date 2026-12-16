@@ -53,6 +53,7 @@ export default {
     rerun: "Volver a configurar",
   },
   orders: { title: 'Pedidos activos', noOrders: 'Sin pedidos activos.', voidAction: 'Anular', voidPrompt: '¿Por qué se anula este pedido?' },
+  receipt: { title: 'Recibo', show: 'Recibo', order: 'Orden', subtotal: 'Subtotal', taxIncluded: 'Incluye impuesto', paidBy: 'Pagado con', thanks: '¡Gracias!', print: 'Imprimir o guardar PDF' },
   history: { title: 'Historial de pedidos', filterLabel: 'Filtrar por fecha', empty: 'No hay pedidos cobrados en esta fecha.', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
   zreports: { title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
   staff: {
