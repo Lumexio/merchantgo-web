@@ -717,6 +717,10 @@ export function discountOrder(id, discount) {
   return merchantGoRequest(`/orders/${encodeURIComponent(id)}/discount`, { method: 'POST', body: JSON.stringify(discount) });
 }
 
+export function kitchenDone(id) {
+  return merchantGoRequest(`/orders/${encodeURIComponent(id)}/kitchen-done`, { method: 'POST' });
+}
+
 export function refundOrder(id, reason) {
   return merchantGoRequest(`/orders/${encodeURIComponent(id)}/refund`, { method: 'POST', body: JSON.stringify({ reason }) });
 }

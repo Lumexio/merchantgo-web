@@ -28,6 +28,7 @@ export default {
     used: 'использовано',
   },
   kds: {
+    updated: 'Заказ изменён',
     title: 'Экран кухни',
     lockedTitle: 'Экран кухни входит в тариф Overlord',
     lockedBody: 'Перейдите на Overlord, чтобы каждый заказ сразу появлялся на экране кухни.',
@@ -134,5 +135,5 @@ export default {
     collections: { menuItems: 'Позиции меню', branches: 'Филиалы', staffProfiles: 'Записи о сотрудниках', closedShiftOrders: 'Заказы закрытых смен', closedShifts: 'Закрытые смены', zReports: 'Z-отчёты' },
   },
   profile: { title: 'Профиль', plan: 'Тариф', planLimits: 'Лимиты тарифа', menuItems: 'Позиции меню', staff: 'Персонал', branches: 'Филиалы', upgradeCta: 'Повысить тариф', accountInfo: 'Данные аккаунта', manageSubscription: 'Управлять подпиской', manageHint: 'Смените тариф, обновите карту, скачайте счета или отмените подписку на портале Stripe.', ownerOnly: 'Менять тариф может только владелец аккаунта.', current: 'Текущий', solo: 'Один', team: 'Команда', perMonth: '/мес.', upgradeSolo: 'Перейти на «Один»', upgradeTeam: 'Перейти на «Команда»' },
-  common: { tip: 'Чаевые', tax: "Налог", netSales: "Чистые продажи", logout: 'Выйти', loading: 'Загрузка…', error: 'Ошибка', save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', plan: 'Тариф', name: 'Имя', role: 'Роль', status: 'Статус', edit: 'Изменить', active: 'Активен', inactive: 'Неактивен', order: 'Заказ', items: 'Позиции', server: 'Официант', time: 'Время', total: 'Итого', table: 'Стол', payment: 'Оплата', type: 'Тип' },
+  common: { editedBy: 'Изменил', tip: 'Чаевые', tax: "Налог", netSales: "Чистые продажи", logout: 'Выйти', loading: 'Загрузка…', error: 'Ошибка', save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', plan: 'Тариф', name: 'Имя', role: 'Роль', status: 'Статус', edit: 'Изменить', active: 'Активен', inactive: 'Неактивен', order: 'Заказ', items: 'Позиции', server: 'Официант', time: 'Время', total: 'Итого', table: 'Стол', payment: 'Оплата', type: 'Тип' },
 };

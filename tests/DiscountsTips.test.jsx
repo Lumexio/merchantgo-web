@@ -51,13 +51,14 @@ describe('discounts and tips', () => {
 
   it('shows the discount and tip of each sale, the day\'s tips, and both on the receipt', async () => {
     api.merchantGoRequest.mockResolvedValue({
-      orders: [{ id: 'order-abc123', items: ['Coffee x2'], total: 20.88, tip: 3, payment_method: 'CARD', discount: { amount: 2.32, reason: 'Regular customer', by_name: 'Max' } }],
+      orders: [{ id: 'order-abc123', items: ['Coffee x2'], total: 20.88, tip: 3, payment_method: 'CARD', discount: { amount: 2.32, reason: 'Regular customer', by_name: 'Max' }, edits: [{ by_name: 'Sam', before: ['Coffee x1'], after: ['Coffee x2'] }] }],
       reversals: [],
     });
     const view = await render(HistoryView);
     expect(view.querySelector('[data-testid="history-summary"]').textContent).toContain(`Tips: ${money(3)}`);
     const row = view.querySelector('tbody tr').textContent;
     expect(row).toContain(`Discount -${money(2.32)} (Regular customer, Max)`);
+    expect(row).toContain('Edited by Sam (1)');
     expect(row).toContain(money(3));
 
     await act(async () => { button(view, 'Receipt').click(); });

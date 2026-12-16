@@ -28,6 +28,7 @@ export default {
     used: 'usados',
   },
   kds: {
+    updated: 'Orden modificada',
     title: 'Pantalla de cocina',
     lockedTitle: 'La pantalla de cocina es parte de Overlord',
     lockedBody: 'Mejora a Overlord para enviar cada pedido directo a una pantalla en la cocina.',
@@ -134,5 +135,5 @@ export default {
     collections: { menuItems: 'Artículos del menú', branches: 'Sucursales', staffProfiles: 'Registros del personal', closedShiftOrders: 'Pedidos de turnos cerrados', closedShifts: 'Turnos cerrados', zReports: 'Cortes Z' },
   },
   profile: { title: 'Perfil', plan: 'Plan', planLimits: 'Límites del plan', menuItems: 'Artículos del menú', staff: 'Personal', branches: 'Sucursales', upgradeCta: 'Mejorar plan', accountInfo: 'Info de cuenta', manageSubscription: 'Administrar suscripción', manageHint: 'Cambia de plan, actualiza tu tarjeta, descarga facturas o cancela en el portal de Stripe.', ownerOnly: 'Solo el propietario de la cuenta puede cambiar el plan.', current: 'Actual', solo: 'Individual', team: 'Equipo', perMonth: '/mes', upgradeSolo: 'Mejorar a individual', upgradeTeam: 'Mejorar a equipo' },
-  common: { tip: 'Propina', tax: "Impuestos", netSales: "Ventas netas", logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', plan: 'Plan', name: 'Nombre', role: 'Rol', status: 'Estado', edit: 'Editar', active: 'Activo', inactive: 'Inactivo', order: 'Pedido', items: 'Artículos', server: 'Mesero', time: 'Hora', total: 'Total', table: 'Mesa', payment: 'Pago', type: 'Tipo' },
+  common: { editedBy: 'Modificada por', tip: 'Propina', tax: "Impuestos", netSales: "Ventas netas", logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', plan: 'Plan', name: 'Nombre', role: 'Rol', status: 'Estado', edit: 'Editar', active: 'Activo', inactive: 'Inactivo', order: 'Pedido', items: 'Artículos', server: 'Mesero', time: 'Hora', total: 'Total', table: 'Mesa', payment: 'Pago', type: 'Tipo' },
 };

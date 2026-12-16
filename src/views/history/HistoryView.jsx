@@ -102,6 +102,7 @@ export default function HistoryView() {
                   <td style={{ padding: '14px 20px' }}>
                     {Array.isArray(order.items) ? order.items.join(', ') : '—'}
                     {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason}, {order.discount.by_name})</div>}
+                    {order.edits?.length > 0 && <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }} title={order.edits.map(edit => `${edit.before.join(', ')} → ${edit.after.join(', ')}`).join('\n')}>{t.common.editedBy} {[...new Set(order.edits.map(edit => edit.by_name))].join(', ')} ({order.edits.length})</div>}
                   </td>
                   <td style={{ padding: '14px 20px' }}>
                     <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : '#4db8ff', fontWeight: 600, fontSize: '0.8rem' }}>

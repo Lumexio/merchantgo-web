@@ -28,6 +28,7 @@ export default {
     used: 'utilisés',
   },
   kds: {
+    updated: 'Commande modifiée',
     title: 'Écran cuisine',
     lockedTitle: "L'écran cuisine fait partie d'Overlord",
     lockedBody: 'Passez à Overlord pour envoyer chaque commande directement sur un écran en cuisine.',
@@ -134,5 +135,5 @@ export default {
     collections: { menuItems: 'Articles du menu', branches: 'Établissements', staffProfiles: 'Fiches du personnel', closedShiftOrders: 'Commandes des services clôturés', closedShifts: 'Services clôturés', zReports: 'Rapports Z' },
   },
   profile: { title: 'Profil', plan: 'Plan', planLimits: 'Limites du plan', menuItems: 'Articles du menu', staff: 'Personnel', branches: 'Établissements', upgradeCta: 'Changer de plan', accountInfo: 'Informations du compte', manageSubscription: "Gérer l'abonnement", manageHint: 'Changez de plan, mettez à jour votre carte, téléchargez vos factures ou résiliez dans le portail Stripe.', ownerOnly: 'Seul le propriétaire du compte peut changer de plan.', current: 'Actuel', solo: 'Solo', team: 'Équipe', perMonth: '/mois', upgradeSolo: 'Passer en Solo', upgradeTeam: 'Passer en Équipe' },
-  common: { tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
+  common: { editedBy: 'Modifiée par', tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
 };
