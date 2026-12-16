@@ -5,7 +5,46 @@ import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
-const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true };
+const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true, option_groups: [] };
+// ds-allow-hardcode:start -- same inline field values as the rest of this form; no spacing tokens yet.
+const field = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none', minWidth: 0 };
+
+/** Priced add-on groups for one menu item, such as Size (required, one) or Extras (several). The server prices them. */
+function OptionGroupsEditor({ groups, onChange, t }) {
+  const setGroup = (gi, patch) => onChange(groups.map((group, i) => (i === gi ? { ...group, ...patch } : group)));
+  const setOption = (gi, oi, patch) => setGroup(gi, { options: groups[gi].options.map((option, i) => (i === oi ? { ...option, ...patch } : option)) });
+  return (
+    <fieldset style={{ border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '16px', marginBottom: '16px', display: 'grid', gap: '12px' }}>
+      <legend style={{ padding: '0 6px' }}>{t.menu.addons}</legend>
+      <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.menu.addonsHint}</p>
+      {groups.map((group, gi) => (
+        <div key={gi} style={{ display: 'grid', gap: '8px', paddingBottom: '12px', borderBottom: '1px solid var(--border-glass)' }}>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <input aria-label={`${t.menu.groupName} ${gi + 1}`} placeholder={t.menu.groupName} value={group.name} maxLength={40} onChange={e => setGroup(gi, { name: e.target.value })} style={{ ...field, flex: 1 }} />
+            <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}><input type="checkbox" checked={group.required} onChange={e => setGroup(gi, { required: e.target.checked })} />{t.menu.required}</label>
+            <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}><input type="checkbox" checked={group.multiple} onChange={e => setGroup(gi, { multiple: e.target.checked })} />{t.menu.multiple}</label>
+            <button type="button" className="btn-secondary" onClick={() => onChange(groups.filter((_, i) => i !== gi))}>{t.menu.removeGroup}</button>
+          </div>
+          {group.options.map((option, oi) => (
+            <div key={oi} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr auto', gap: '8px' }}>
+              <input aria-label={`${t.menu.optionName} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionName} value={option.name} maxLength={40} onChange={e => setOption(gi, oi, { name: e.target.value })} style={field} />
+              <input aria-label={`${t.menu.optionPrice} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionPrice} type="number" min="0" step="any" value={option.price} onChange={e => setOption(gi, oi, { price: e.target.value })} style={field} />
+              <button type="button" aria-label={`${t.menu.removeOption} ${gi + 1}.${oi + 1}`} className="btn-secondary" onClick={() => setGroup(gi, { options: group.options.filter((_, i) => i !== oi) })}>×</button>
+            </div>
+          ))}
+          <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => setGroup(gi, { options: [...group.options, { name: '', price: '' }] })}>{t.menu.addOption}</button>
+        </div>
+      ))}
+      <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => onChange([...groups, { name: '', required: false, multiple: false, options: [{ name: '', price: '' }] }])}>{t.menu.addGroup}</button>
+    </fieldset>
+  );
+}
+// ds-allow-hardcode:end
+
+// Drops rows the owner left blank; the server validates the rest.
+const cleanGroups = groups => groups
+  .map(group => ({ ...group, name: group.name.trim(), options: group.options.filter(option => option.name.trim()).map(option => ({ name: option.name.trim(), price: Number(option.price) || 0 })) }))
+  .filter(group => group.name || group.options.length);
 
 export default function MenuView() {
   const { t } = useI18n();
@@ -41,7 +80,7 @@ export default function MenuView() {
     e.preventDefault();
     setSaving(true); setError('');
     try {
-      const payload = { ...form, price: parseFloat(form.price) || 0 };
+      const payload = { ...form, price: parseFloat(form.price) || 0, option_groups: cleanGroups(form.option_groups) };
       if (editId) {
         await updateTenantMenuItem(editId, payload);
       } else {
@@ -57,7 +96,10 @@ export default function MenuView() {
   };
 
   const openEdit = (item) => {
-    setForm({ name: item.name || '', category: item.category || '', price: String(item.price || ''), notes: item.notes || '', active: item.active !== false });
+    setForm({
+      name: item.name || '', category: item.category || '', price: String(item.price || ''), notes: item.notes || '', active: item.active !== false,
+      option_groups: (item.option_groups || []).map(group => ({ ...group, options: group.options.map(option => ({ name: option.name, price: String(option.price || '') })) })),
+    });
     setEditId(item.$id || item.id);
     setShowForm(true);
   };
@@ -112,6 +154,7 @@ export default function MenuView() {
               rows={3}
               style={{ width: '100%', backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', resize: 'vertical', outline: 'none', marginBottom: '16px' }}
             />
+            <OptionGroupsEditor groups={form.option_groups} onChange={option_groups => setForm(f => ({ ...f, option_groups }))} t={t} />
             <div style={{ display: 'flex', gap: '12px' }}>
               <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
               <button type="button" className="btn-secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</button>
@@ -144,6 +187,7 @@ export default function MenuView() {
                   <td style={{ padding: '14px 20px', fontWeight: 600 }}>
                     {item.name}
                     {item.notes && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{item.notes}</span>}
+                    {item.option_groups?.length > 0 && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{t.menu.addons}: {item.option_groups.map(group => group.name).join(', ')}</span>}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{item.category || '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{money(item.price || 0)}</td>
