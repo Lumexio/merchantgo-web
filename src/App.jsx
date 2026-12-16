@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { getSession } from './store/auth.js';
 import AppShell from './components/layout/AppShell.jsx';
-import OnboardingConfigModal from './components/OnboardingConfigModal.jsx';
+import SetupWizard from './components/SetupWizard.jsx';
 import LoginView from './views/auth/LoginView.jsx';
 import RegisterView from './views/auth/RegisterView.jsx';
 import ForgotPasswordView from './views/auth/ForgotPasswordView.jsx';
@@ -26,7 +26,7 @@ export default function App() {
       <Route path="/login" element={<LoginView />} />
       <Route path="/register" element={<RegisterView />} />
       <Route path="/forgot-password" element={<ForgotPasswordView />} />
-      <Route path="/" element={<RequireAuth><AppShell /><OnboardingConfigModal /></RequireAuth>}>
+      <Route path="/" element={<RequireAuth><AppShell /><SetupWizard /></RequireAuth>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardView />} />
         <Route path="orders" element={<OrdersView />} />

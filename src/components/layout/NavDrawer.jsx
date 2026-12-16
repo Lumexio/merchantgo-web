@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, ShoppingBag, MonitorPlay, Clock, FileText, Users, GitBranch, UtensilsCrossed, Settings, User } from 'lucide-react';
 import { useI18n } from '../../locales/index.jsx';
+import { getSession, subscribeSession } from '../../store/auth.js';
+import { showsScreen } from '../../screens.js';
 
 const NAV = [
   { to: '/dashboard', icon: LayoutDashboard, key: 'dashboard' },
@@ -17,6 +20,8 @@ const NAV = [
 
 export default function NavDrawer({ isOpen, onClose }) {
   const { t } = useI18n();
+  const [session, setLocalSession] = useState(getSession);
+  useEffect(() => subscribeSession(() => setLocalSession(getSession())), []);
   return (
     <nav className={`nav-drawer ${isOpen ? 'open' : ''}`} style={{ width: '220px', minHeight: '100vh', borderRight: '1px solid var(--border-glass)', backgroundColor: 'var(--nav-bg)', padding: '24px 0', display: 'flex', flexDirection: 'column' }}>
       <div style={{ padding: '0 20px 24px', borderBottom: '1px solid var(--border-glass)', marginBottom: '16px' }}>
@@ -24,7 +29,7 @@ export default function NavDrawer({ isOpen, onClose }) {
           MERCHANT<span style={{ color: 'var(--primary)' }}>GO</span>
         </span>
       </div>
-      {NAV.map(({ to, icon: Icon, key }) => (
+      {NAV.filter(({ key }) => showsScreen(key, session)).map(({ to, icon: Icon, key }) => (
         <NavLink
           key={to}
           to={to}
