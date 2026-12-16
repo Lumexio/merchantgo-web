@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { money } from '../../money.js';
-import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem } from '../../api/merchantgo.js';
+import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom } from '../../api/merchantgo.js';
+import { branchKey, managesLocations } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
@@ -74,6 +75,31 @@ export default function MenuView() {
 
   useEffect(() => { fetchItems(); }, []);
 
+  // A new location starts from another location's menu instead of an empty one.
+  const multi = managesLocations(session);
+  const here = session?.selected_branch || session?.branch_id;
+  const [otherBranches, setOtherBranches] = useState([]);
+  const [copyFrom, setCopyFrom] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
+  useEffect(() => {
+    if (!multi) return;
+    listTenantBranches().then(data => {
+      const others = (data?.branches || []).filter(branch => branch.active !== false && branchKey(branch) !== here);
+      setOtherBranches(others);
+      setCopyFrom(others[0] ? branchKey(others[0]) : '');
+    }).catch(() => setOtherBranches([]));
+  }, [multi, here]);
+  const handleCopy = async () => {
+    setCopyStatus('');
+    try {
+      const { copied, skipped } = await copyMenuFrom(copyFrom);
+      setCopyStatus(`${t.menu.copied}: ${copied} · ${t.menu.skipped}: ${skipped}`);
+      fetchItems();
+    } catch (err) {
+      setCopyStatus(err.message);
+    }
+  };
+
   const atLimit = items.length >= itemLimit;
 
   const handleSubmit = async (e) => {
@@ -114,6 +140,19 @@ export default function MenuView() {
           </button>
         )}
       </div>
+
+      {multi && otherBranches.length > 0 && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t.menu.copyFrom}
+            {/* ds-allow-native-select: same native select as the other Settings and menu fields */}
+            <select value={copyFrom} onChange={e => setCopyFrom(e.target.value)} style={{ padding: '8px 10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}>
+              {otherBranches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+            </select>
+          </label>
+          <button type="button" className="btn-secondary" onClick={handleCopy}>{t.menu.copy}</button>
+          {copyStatus && <span role="status" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{copyStatus}</span>}
+        </div>
+      )}
 
       {atLimit && isAdmin && (
         <div style={{ backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--primary)', marginBottom: '20px', fontSize: '0.85rem' }}>

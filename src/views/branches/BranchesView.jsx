@@ -1,5 +1,60 @@
 import { useEffect, useState } from 'react';
-import { listTenantBranches, createTenantBranch, updateTenantBranch } from '../../api/merchantgo.js';
+import { listTenantBranches, createTenantBranch, updateTenantBranch, branchSalesReport } from '../../api/merchantgo.js';
+import { money } from '../../money.js';
+import { managesLocations } from '../../screens.js';
+
+/** Sales per location and in total since a day; owners and admins on a plan with several locations. */
+function BranchReport({ t }) {
+  const [from, setFrom] = useState(() => new Date().toISOString().slice(0, 10));
+  const [report, setReport] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    setError('');
+    branchSalesReport(from).then(setReport).catch(err => { setReport(null); setError(err.message); });
+  }, [from]);
+  const cell = { padding: '12px 16px', textAlign: 'right' };
+  const row = (name, data, bold) => (
+    <tr key={name} style={{ borderTop: '1px solid var(--border-glass)', fontWeight: bold ? 700 : 400 }}>
+      <td style={{ ...cell, textAlign: 'left' }}>{name}</td>
+      <td style={cell}>{data.orders}</td>
+      <td style={cell}>{money(data.gross)}</td>
+      <td style={cell}>{money(data.cash)}</td>
+      <td style={cell}>{money(data.card)}</td>
+      <td style={cell}>{money(data.tax)}</td>
+      <td style={cell}>{money(data.tips)}</td>
+    </tr>
+  );
+  return (
+    <section className="glass-panel" style={{ padding: 0, overflow: 'hidden', marginBottom: '24px' }} aria-labelledby="branch-report-title">
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', flexWrap: 'wrap' }}>
+        <h3 id="branch-report-title" style={{ fontFamily: 'Outfit', margin: 0 }}>{t.branches.report}</h3>
+        <label style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
+          <input type="date" value={from} onChange={e => setFrom(e.target.value)} style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '6px 10px', color: 'var(--text-main)' }} />
+        </label>
+      </div>
+      {error && <p role="alert" style={{ padding: '0 16px', color: 'var(--accent-error)' }}>{error}</p>}
+      {report && (
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+          <thead style={{ backgroundColor: 'var(--glass-overlay)', color: 'var(--text-muted)' }}>
+            <tr>
+              <th style={{ ...cell, textAlign: 'left' }}>{t.branches.name}</th>
+              <th style={cell}>{t.zreports.ordersClosed}</th>
+              <th style={cell}>{t.dashboard.grossRevenue}</th>
+              <th style={cell}>{t.dashboard.cash}</th>
+              <th style={cell}>{t.dashboard.card}</th>
+              <th style={cell}>{t.common.tax}</th>
+              <th style={cell}>{t.zreports.tips}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {report.branches.map(branch => row(branch.name, branch))}
+            {row(t.branches.total, report.total, true)}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
@@ -64,6 +119,7 @@ export default function BranchesView() {
 
   return (
     <div>
+      {managesLocations(session) && <BranchReport t={t} />}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
         <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.nav.branches}</h2>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{branches.length} / {branchLimit}</span>

@@ -9,7 +9,8 @@ import {
   setSelectedTenant,
   subscribeSession,
 } from '../../store/auth.js';
-import { logoutAppwriteSession } from '../../api/merchantgo.js';
+import { listTenantBranches, logoutAppwriteSession } from '../../api/merchantgo.js';
+import { branchKey, managesLocations } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Menu } from 'lucide-react';
 
@@ -24,6 +25,18 @@ export default function AppBar({ onMenuToggle }) {
     if (session?.isCloud) await Promise.resolve(logoutAppwriteSession()).catch(() => {});
     clearSession();
     navigate('/login');
+  };
+
+  const [branches, setBranches] = useState([]);
+  const multi = managesLocations(session);
+  useEffect(() => {
+    if (!multi) return;
+    listTenantBranches().then(data => setBranches((data?.branches || []).filter(branch => branch.active !== false))).catch(() => setBranches([]));
+  }, [multi]);
+  // Every request then carries the chosen location; reloading makes each screen fetch that location's data.
+  const switchBranch = (id) => {
+    setSession({ ...getSession(), selected_branch: id === session?.branch_id ? undefined : id });
+    window.location.reload();
   };
 
   const selectedTenant = getSelectedTenant(session);
@@ -57,6 +70,15 @@ export default function AppBar({ onMenuToggle }) {
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        {multi && branches.length > 1 && (
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            {t.branches.location}
+            {/* ds-allow-native-select: matches the business switcher beside it */}
+            <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} style={{ minWidth: '140px', padding: '7px 10px', borderRadius: '10px', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)', fontSize: '0.82rem' }}>
+              {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+            </select>
+          </label>
+        )}
         {!session?.session_temporary && tenantLabel && !showTenantSelect && (
           <span style={tenantChipStyle} title={session?.tenant_id}>
             {tenantLabel}

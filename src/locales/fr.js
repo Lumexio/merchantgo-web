@@ -59,6 +59,7 @@ export default {
   history: { title: 'Historique des commandes', filterLabel: 'Filtrer par date', empty: 'Aucune commande encaissée à cette date.', refundAction: 'Rembourser', refundPrompt: 'Pourquoi cette vente est-elle remboursée ?', reversalsTitle: 'Annulations et remboursements', colReason: 'Motif', colBy: 'Par', VOID: 'Annulation', REFUND: 'Remboursement' },
   zreports: { discounts: 'Remises', tips: 'Pourboires', title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
   staff: {
+    location: 'Établissement',
     title: 'Personnel',
     soloNotice: 'Les offres Solo, c’est vous seul. Passez à une offre Équipe pour ajouter du personnel qui se connecte avec son propre PIN.',
     soloAction: 'Voir les offres',
@@ -85,8 +86,8 @@ export default {
     pinMissing: 'Non défini',
     empty: 'Aucun membre du personnel.',
   },
-  branches: { add: 'Ajouter un établissement', editTitle: "Modifier l'établissement", limitWarning: "Limite d'établissements atteinte pour votre plan.", name: "Nom de l'établissement", id: "ID de l'établissement", empty: 'Aucun établissement.' },
-  menu: { addons: 'Options', addonsHint: 'Choix payants comme la taille ou les suppléments. Le serveur ajoute leur prix à chaque commande.', groupName: 'Nom du groupe (ex. Taille)', required: 'Obligatoire', multiple: 'Le client peut en choisir plusieurs', removeGroup: 'Retirer le groupe', optionName: 'Option', optionPrice: 'Supplément', removeOption: "Retirer l'option", addOption: 'Ajouter une option', addGroup: "Ajouter un groupe d'options", title: 'Menu', addItem: 'Ajouter un article', editTitle: "Modifier l'article", limitWarning: "Limite d'articles atteinte pour votre plan. Passez à un plan supérieur pour en ajouter.", name: "Nom de l'article", category: 'Catégorie', price: 'Prix', notes: 'Notes sur les ingrédients (facultatif)', empty: 'Aucun article au menu pour le moment.' },
+  branches: { location: 'Établissement', report: 'Ventes par établissement', total: 'Tous les établissements', add: 'Ajouter un établissement', editTitle: "Modifier l'établissement", limitWarning: "Limite d'établissements atteinte pour votre plan.", name: "Nom de l'établissement", id: "ID de l'établissement", empty: 'Aucun établissement.' },
+  menu: { copyFrom: 'Copier le menu de', copy: 'Copier le menu', copied: 'Copiés', skipped: 'Ignorés', addons: 'Options', addonsHint: 'Choix payants comme la taille ou les suppléments. Le serveur ajoute leur prix à chaque commande.', groupName: 'Nom du groupe (ex. Taille)', required: 'Obligatoire', multiple: 'Le client peut en choisir plusieurs', removeGroup: 'Retirer le groupe', optionName: 'Option', optionPrice: 'Supplément', removeOption: "Retirer l'option", addOption: 'Ajouter une option', addGroup: "Ajouter un groupe d'options", title: 'Menu', addItem: 'Ajouter un article', editTitle: "Modifier l'article", limitWarning: "Limite d'articles atteinte pour votre plan. Passez à un plan supérieur pour en ajouter.", name: "Nom de l'article", category: 'Catégorie', price: 'Prix', notes: 'Notes sur les ingrédients (facultatif)', empty: 'Aucun article au menu pour le moment.' },
   settings: {
     tables: 'Tables', tablesHint: "Les serveurs choisissent ces tables dans l'app Android. Ajoutez une zone, comme Terrasse ou Bar, pour les regrouper.", tableName: 'Nom de la table', tableArea: 'Zone (facultatif)', addTable: 'Ajouter une table', removeTable: 'Retirer la table',
     business: 'Commerce',

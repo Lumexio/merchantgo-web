@@ -59,6 +59,7 @@ export default {
   history: { title: '注文履歴', filterLabel: '日付で絞り込み', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
   zreports: { discounts: '割引', tips: 'チップ', title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {
+    location: '店舗',
     title: 'スタッフ',
     soloNotice: '個人プランはオーナーのみです。自分のPINでログインするスタッフを追加するには、チームプランに切り替えてください。',
     soloAction: 'プランを見る',
@@ -85,8 +86,8 @@ export default {
     pinMissing: '未設定',
     empty: 'スタッフがいません。',
   },
-  branches: { add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', id: '店舗ID', empty: '店舗がありません。' },
-  menu: { addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
+  branches: { location: '店舗', report: '店舗別売上', total: '全店舗', add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', id: '店舗ID', empty: '店舗がありません。' },
+  menu: { copyFrom: 'メニューのコピー元', copy: 'メニューをコピー', copied: 'コピー済み', skipped: 'スキップ', addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
   settings: {
     tables: 'テーブル', tablesHint: 'スタッフは Android アプリでこれらのテーブルを選びます。テラスやバーなどのエリアを追加するとまとめて表示されます。', tableName: 'テーブル名', tableArea: 'エリア（任意）', addTable: 'テーブルを追加', removeTable: 'テーブルを削除',
     business: '店舗情報',
