@@ -70,6 +70,8 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.status}: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.ordersClosed}: </span><strong>{ticket.total_orders_closed}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.grossRevenue}: </span><strong style={{ color: 'var(--primary)' }}>{money(ticket.gross_revenue || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.common.tax}: </span><strong>{money(ticket.tax_collected || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.common.netSales}: </span><strong>{money(ticket.net_sales ?? ticket.gross_revenue ?? 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>{money(ticket.payment_breakdown?.cash || 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>{money(ticket.payment_breakdown?.card || 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} ({money(ticket.voids?.total || 0)})</strong></div>
@@ -95,6 +97,8 @@ export default function ZReportsView() {
                 <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.dashboard.reportOrders}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.cash}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.card}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tax}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.netSales}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.grossRevenue}</th>
               </tr>
             </thead>
@@ -106,6 +110,9 @@ export default function ZReportsView() {
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>{report.total_orders_closed ?? '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-success)' }}>{report.payment_breakdown?.cash != null ? money(report.payment_breakdown.cash) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: '#4db8ff' }}>{report.payment_breakdown?.card != null ? money(report.payment_breakdown.card) : '—'}</td>
+                  {/* Reports from before tax existed have no tax fields. */}
+                  <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.tax_collected != null ? money(report.tax_collected) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.net_sales != null ? money(report.net_sales) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{report.gross_revenue != null ? money(report.gross_revenue) : '—'}</td>
                 </tr>
               ))}
