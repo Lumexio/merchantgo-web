@@ -53,9 +53,10 @@ export default {
     rerun: "Run setup again",
   },
   orders: { title: 'Active Orders', noOrders: 'No active orders.', voidAction: 'Void', voidPrompt: 'Why is this order being voided?' },
-  receipt: { title: 'Receipt', show: 'Receipt', order: 'Order', subtotal: 'Subtotal', taxIncluded: 'Includes tax', paidBy: 'Paid by', thanks: 'Thank you!', print: 'Print or save PDF' },
+  receipt: { discount: 'Discount', totalPaid: 'Total paid', title: 'Receipt', show: 'Receipt', order: 'Order', subtotal: 'Subtotal', taxIncluded: 'Includes tax', paidBy: 'Paid by', thanks: 'Thank you!', print: 'Print or save PDF' },
+  discount: { action: 'Discount', title: 'Discount order', amount: 'Amount', percent: 'Percent', value: 'Discount', reason: 'Reason', apply: 'Apply discount' },
   history: { title: 'Order History', filterLabel: 'Filter by date', empty: 'No settled orders found for this date.', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
-  zreports: { title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
+  zreports: { discounts: 'Discounts', tips: 'Tips', title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
   staff: {
     title: 'Staff',
     soloNotice: 'Solo plans are just you. Switch to a Team plan to add staff who sign in with their own PIN.',
@@ -132,5 +133,5 @@ export default {
     collections: { menuItems: 'Menu Items', branches: 'Branches', staffProfiles: 'Staff Display Records', closedShiftOrders: 'Closed-Shift Orders', closedShifts: 'Closed Shifts', zReports: 'Z-Reports' },
   },
   profile: { title: 'Profile', plan: 'Plan', planLimits: 'Plan Limits', menuItems: 'Menu Items', staff: 'Staff', branches: 'Branches', upgradeCta: 'Upgrade Plan', accountInfo: 'Account Info', manageSubscription: 'Manage subscription', manageHint: 'Change plan, update your card, download invoices or cancel in the Stripe portal.', ownerOnly: 'Only the account owner can change the plan.', current: 'Current', solo: 'Solo', team: 'Team', perMonth: '/mo', upgradeSolo: 'Upgrade Solo', upgradeTeam: 'Upgrade Team' },
-  common: { tax: "Tax", netSales: "Net sales", logout: 'Sign Out', loading: 'Loading…', error: 'Error', save: 'Save', cancel: 'Cancel', close: 'Close', plan: 'Plan', name: 'Name', role: 'Role', status: 'Status', edit: 'Edit', active: 'Active', inactive: 'Inactive', order: 'Order', items: 'Items', server: 'Server', time: 'Time', total: 'Total', table: 'Table', payment: 'Payment', type: 'Type' },
+  common: { tip: 'Tip', tax: "Tax", netSales: "Net sales", logout: 'Sign Out', loading: 'Loading…', error: 'Error', save: 'Save', cancel: 'Cancel', close: 'Close', plan: 'Plan', name: 'Name', role: 'Role', status: 'Status', edit: 'Edit', active: 'Active', inactive: 'Inactive', order: 'Order', items: 'Items', server: 'Server', time: 'Time', total: 'Total', table: 'Table', payment: 'Payment', type: 'Type' },
 };

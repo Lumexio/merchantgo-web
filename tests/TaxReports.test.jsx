@@ -57,7 +57,7 @@ describe('tax in history and Z-reports', () => {
     const rows = [...view.querySelectorAll('tbody tr')].map(row => row.textContent);
     expect(rows[0]).toContain(money(2.98));
     expect(rows[0]).toContain(money(18.62));
-    expect(rows[1].match(/\u2014/g)).toHaveLength(2);
+    expect(rows[1].match(/\u2014/g)).toHaveLength(4); // tax, net sales, discounts, tips
 
     await act(async () => { view.querySelector('button.btn-pos').click(); });
     expect(view.textContent).toContain(`Tax: ${money(2.98)}`);

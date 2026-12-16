@@ -53,9 +53,10 @@ export default {
     rerun: "Volver a configurar",
   },
   orders: { title: 'Pedidos activos', noOrders: 'Sin pedidos activos.', voidAction: 'Anular', voidPrompt: '¿Por qué se anula este pedido?' },
-  receipt: { title: 'Recibo', show: 'Recibo', order: 'Orden', subtotal: 'Subtotal', taxIncluded: 'Incluye impuesto', paidBy: 'Pagado con', thanks: '¡Gracias!', print: 'Imprimir o guardar PDF' },
+  receipt: { discount: 'Descuento', totalPaid: 'Total pagado', title: 'Recibo', show: 'Recibo', order: 'Orden', subtotal: 'Subtotal', taxIncluded: 'Incluye impuesto', paidBy: 'Pagado con', thanks: '¡Gracias!', print: 'Imprimir o guardar PDF' },
+  discount: { action: 'Descuento', title: 'Descuento a la orden', amount: 'Monto', percent: 'Porcentaje', value: 'Descuento', reason: 'Motivo', apply: 'Aplicar descuento' },
   history: { title: 'Historial de pedidos', filterLabel: 'Filtrar por fecha', empty: 'No hay pedidos cobrados en esta fecha.', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
-  zreports: { title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
+  zreports: { discounts: 'Descuentos', tips: 'Propinas', title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
   staff: {
     title: 'Personal',
     soloNotice: 'Los planes individuales son solo para ti. Cambia a un plan de equipo para agregar personal que entre con su propio PIN.',
@@ -132,5 +133,5 @@ export default {
     collections: { menuItems: 'Artículos del menú', branches: 'Sucursales', staffProfiles: 'Registros del personal', closedShiftOrders: 'Pedidos de turnos cerrados', closedShifts: 'Turnos cerrados', zReports: 'Cortes Z' },
   },
   profile: { title: 'Perfil', plan: 'Plan', planLimits: 'Límites del plan', menuItems: 'Artículos del menú', staff: 'Personal', branches: 'Sucursales', upgradeCta: 'Mejorar plan', accountInfo: 'Info de cuenta', manageSubscription: 'Administrar suscripción', manageHint: 'Cambia de plan, actualiza tu tarjeta, descarga facturas o cancela en el portal de Stripe.', ownerOnly: 'Solo el propietario de la cuenta puede cambiar el plan.', current: 'Actual', solo: 'Individual', team: 'Equipo', perMonth: '/mes', upgradeSolo: 'Mejorar a individual', upgradeTeam: 'Mejorar a equipo' },
-  common: { tax: "Impuestos", netSales: "Ventas netas", logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', plan: 'Plan', name: 'Nombre', role: 'Rol', status: 'Estado', edit: 'Editar', active: 'Activo', inactive: 'Inactivo', order: 'Pedido', items: 'Artículos', server: 'Mesero', time: 'Hora', total: 'Total', table: 'Mesa', payment: 'Pago', type: 'Tipo' },
+  common: { tip: 'Propina', tax: "Impuestos", netSales: "Ventas netas", logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', plan: 'Plan', name: 'Nombre', role: 'Rol', status: 'Estado', edit: 'Editar', active: 'Activo', inactive: 'Inactivo', order: 'Pedido', items: 'Artículos', server: 'Mesero', time: 'Hora', total: 'Total', table: 'Mesa', payment: 'Pago', type: 'Tipo' },
 };

@@ -713,6 +713,10 @@ export function voidOrder(id, reason) {
   return merchantGoRequest(`/orders/${encodeURIComponent(id)}/void`, { method: 'POST', body: JSON.stringify({ reason }) });
 }
 
+export function discountOrder(id, discount) {
+  return merchantGoRequest(`/orders/${encodeURIComponent(id)}/discount`, { method: 'POST', body: JSON.stringify(discount) });
+}
+
 export function refundOrder(id, reason) {
   return merchantGoRequest(`/orders/${encodeURIComponent(id)}/refund`, { method: 'POST', body: JSON.stringify({ reason }) });
 }

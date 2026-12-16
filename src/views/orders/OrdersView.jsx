@@ -3,6 +3,7 @@ import { money } from '../../money.js';
 import { merchantGoRequest, voidOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import DiscountDialog from '../../components/DiscountDialog.jsx';
 
 export default function OrdersView() {
   const { t } = useI18n();
@@ -12,6 +13,7 @@ export default function OrdersView() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [discounting, setDiscounting] = useState(null);
 
   const fetchOrders = async () => {
     setLoading(true); setError('');
@@ -69,12 +71,16 @@ export default function OrdersView() {
               {orders.map((order, i) => (
                 <tr key={order.$id || order.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.8rem' }}>#{(order.$id || order.id || '').slice(-6)}</td>
-                  <td style={{ padding: '14px 20px' }}>{Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}</td>
+                  <td style={{ padding: '14px 20px' }}>
+                    {Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}
+                    {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason})</div>}
+                  </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString() : '—'}</td>
                   {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>}
                   {canVoid && (
-                    <td style={{ padding: '14px 20px', textAlign: 'right' }}>
+                    <td style={{ padding: '14px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      <button onClick={() => setDiscounting(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', marginRight: '8px' }}>{t.discount.action}</button>
                       <button onClick={() => handleVoid(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.orders.voidAction}</button>
                     </td>
                   )}
@@ -84,6 +90,7 @@ export default function OrdersView() {
           </table>
         </div>
       )}
+      {discounting && <DiscountDialog order={discounting} onClose={() => setDiscounting(null)} onDone={() => { setDiscounting(null); fetchOrders(); }} />}
     </div>
   );
 }
