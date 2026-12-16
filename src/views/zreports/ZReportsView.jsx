@@ -74,6 +74,8 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.netSales}: </span><strong>{money(ticket.net_sales ?? ticket.gross_revenue ?? 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>{money(ticket.payment_breakdown?.cash || 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>{money(ticket.payment_breakdown?.card || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.discounts}: </span><strong>{ticket.discounts?.count ?? 0} ({money(ticket.discounts?.total || 0)})</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.tips}: </span><strong>{money(ticket.tips?.total || 0)} ({t.dashboard.cash} {money(ticket.tips?.cash || 0)}, {t.dashboard.card} {money(ticket.tips?.card || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} ({money(ticket.voids?.total || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} ({money(ticket.refunds?.total || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.generatedAt}: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
@@ -99,6 +101,8 @@ export default function ZReportsView() {
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.card}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tax}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.netSales}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.zreports.discounts}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.zreports.tips}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.dashboard.grossRevenue}</th>
               </tr>
             </thead>
@@ -113,6 +117,9 @@ export default function ZReportsView() {
                   {/* Reports from before tax existed have no tax fields. */}
                   <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.tax_collected != null ? money(report.tax_collected) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.net_sales != null ? money(report.net_sales) : '—'}</td>
+                  {/* Reports from before discounts and tips existed have neither. */}
+                  <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.discounts ? money(report.discounts.total) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.tips ? money(report.tips.total) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{report.gross_revenue != null ? money(report.gross_revenue) : '—'}</td>
                 </tr>
               ))}

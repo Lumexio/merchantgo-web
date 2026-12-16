@@ -47,6 +47,7 @@ export default function HistoryView() {
   const cell = { padding: '14px 20px' };
   const gross = orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
   const tax = orders.reduce((sum, order) => sum + (Number(order.tax) || 0), 0);
+  const tips = orders.reduce((sum, order) => sum + (Number(order.tip) || 0), 0);
   const head = { ...cell, textAlign: 'left', fontWeight: 600 };
 
   return (
@@ -76,6 +77,7 @@ export default function HistoryView() {
             <span>{t.dashboard.grossRevenue}: <strong>{money(gross)}</strong></span>
             <span>{t.common.tax}: <strong>{money(tax)}</strong></span>
             <span>{t.common.netSales}: <strong>{money(gross - tax)}</strong></span>
+            <span>{t.zreports.tips}: <strong>{money(tips)}</strong></span>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
@@ -88,6 +90,7 @@ export default function HistoryView() {
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.time}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tax}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.total}</th>
+                <th style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 600 }}>{t.common.tip}</th>
                 <th style={cell} />
               </tr>
             </thead>
@@ -96,7 +99,10 @@ export default function HistoryView() {
                 <tr key={order.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.8rem' }}>#{String(order.id || '').slice(-6)}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.table || '—'}</td>
-                  <td style={{ padding: '14px 20px' }}>{Array.isArray(order.items) ? order.items.join(', ') : '—'}</td>
+                  <td style={{ padding: '14px 20px' }}>
+                    {Array.isArray(order.items) ? order.items.join(', ') : '—'}
+                    {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason}, {order.discount.by_name})</div>}
+                  </td>
                   <td style={{ padding: '14px 20px' }}>
                     <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : '#4db8ff', fontWeight: 600, fontSize: '0.8rem' }}>
                       {order.payment_method || '—'}
@@ -106,6 +112,7 @@ export default function HistoryView() {
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tax ? money(order.tax) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tip ? money(order.tip) : '—'}</td>
                   <td style={{ ...cell, textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button onClick={() => setReceipt(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.receipt.show}</button>
                     {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}

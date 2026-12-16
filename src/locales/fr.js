@@ -53,9 +53,10 @@ export default {
     rerun: "Relancer la configuration",
   },
   orders: { title: 'Commandes en cours', noOrders: 'Aucune commande en cours.', voidAction: 'Annuler', voidPrompt: 'Pourquoi cette commande est-elle annulée ?' },
-  receipt: { title: 'Reçu', show: 'Reçu', order: 'Commande', subtotal: 'Sous-total', taxIncluded: 'Taxe incluse', paidBy: 'Payé par', thanks: 'Merci !', print: 'Imprimer ou enregistrer en PDF' },
+  receipt: { discount: 'Remise', totalPaid: 'Total payé', title: 'Reçu', show: 'Reçu', order: 'Commande', subtotal: 'Sous-total', taxIncluded: 'Taxe incluse', paidBy: 'Payé par', thanks: 'Merci !', print: 'Imprimer ou enregistrer en PDF' },
+  discount: { action: 'Remise', title: 'Remise sur la commande', amount: 'Montant', percent: 'Pourcentage', value: 'Remise', reason: 'Motif', apply: 'Appliquer la remise' },
   history: { title: 'Historique des commandes', filterLabel: 'Filtrer par date', empty: 'Aucune commande encaissée à cette date.', refundAction: 'Rembourser', refundPrompt: 'Pourquoi cette vente est-elle remboursée ?', reversalsTitle: 'Annulations et remboursements', colReason: 'Motif', colBy: 'Par', VOID: 'Annulation', REFUND: 'Remboursement' },
-  zreports: { title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
+  zreports: { discounts: 'Remises', tips: 'Pourboires', title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
   staff: {
     title: 'Personnel',
     soloNotice: 'Les offres Solo, c’est vous seul. Passez à une offre Équipe pour ajouter du personnel qui se connecte avec son propre PIN.',
@@ -132,5 +133,5 @@ export default {
     collections: { menuItems: 'Articles du menu', branches: 'Établissements', staffProfiles: 'Fiches du personnel', closedShiftOrders: 'Commandes des services clôturés', closedShifts: 'Services clôturés', zReports: 'Rapports Z' },
   },
   profile: { title: 'Profil', plan: 'Plan', planLimits: 'Limites du plan', menuItems: 'Articles du menu', staff: 'Personnel', branches: 'Établissements', upgradeCta: 'Changer de plan', accountInfo: 'Informations du compte', manageSubscription: "Gérer l'abonnement", manageHint: 'Changez de plan, mettez à jour votre carte, téléchargez vos factures ou résiliez dans le portail Stripe.', ownerOnly: 'Seul le propriétaire du compte peut changer de plan.', current: 'Actuel', solo: 'Solo', team: 'Équipe', perMonth: '/mois', upgradeSolo: 'Passer en Solo', upgradeTeam: 'Passer en Équipe' },
-  common: { tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
+  common: { tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
 };
