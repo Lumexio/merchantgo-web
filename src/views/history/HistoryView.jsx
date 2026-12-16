@@ -72,7 +72,7 @@ export default function HistoryView() {
           {t.history.empty}
         </div>
       ) : (
-        <div className="glass-panel" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="glass-panel" style={{ padding: 0, overflowX: 'auto' }}>
           <div data-testid="history-summary" style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', padding: '14px 20px', fontSize: '0.9rem' }}>
             <span>{t.dashboard.grossRevenue}: <strong>{money(gross)}</strong></span>
             <span>{t.common.tax}: <strong>{money(tax)}</strong></span>
@@ -133,7 +133,7 @@ export default function HistoryView() {
       {receipt && <Receipt order={receipt} settings={getSession()?.settings} onClose={() => setReceipt(null)} />}
 
       {reversals.length > 0 && (
-        <div className="glass-panel" style={{ padding: 0, overflow: 'hidden', marginTop: '24px' }}>
+        <div className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginTop: '24px' }}>
           <h3 style={{ fontFamily: 'Outfit', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h3>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
