@@ -87,6 +87,7 @@ export default {
   branches: { add: 'Add Branch', editTitle: 'Edit Branch', limitWarning: 'Branch limit reached for your plan.', name: 'Branch name', id: 'Branch ID', empty: 'No branches found.' },
   menu: { title: 'Menu', addItem: 'Add Item', editTitle: 'Edit Item', limitWarning: 'Menu item limit reached for your plan. Upgrade to add more.', name: 'Item name', category: 'Category', price: 'Price', notes: 'Ingredient notes (optional)', empty: 'No menu items yet.' },
   settings: {
+    tables: 'Tables', tablesHint: 'Waiters pick these tables on the Android app. Add an area, such as Patio or Bar, to group them.', tableName: 'Table name', tableArea: 'Area (optional)', addTable: 'Add table', removeTable: 'Remove table',
     business: 'Business',
     businessName: 'Business name (on receipts)',
     address: 'Address (on receipts)',

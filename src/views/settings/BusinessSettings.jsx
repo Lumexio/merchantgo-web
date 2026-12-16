@@ -19,6 +19,8 @@ export default function BusinessSettings() {
   const names = new Intl.DisplayNames([lang], { type: 'currency' });
   const currencies = [...new Set([form.currency || 'USD', ...COMMON_CURRENCIES])];
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
+  const tables = form.tables || [];
+  const setTable = (index, key, value) => set('tables', tables.map((table, i) => (i === index ? { ...table, [key]: value } : table)));
 
   const save = async (event) => {
     event.preventDefault();
@@ -31,6 +33,7 @@ export default function BusinessSettings() {
         tax_rate: Number(form.tax_rate) || 0,
         prices_include_tax: form.prices_include_tax !== false,
         business_type: form.business_type || 'solo',
+        tables: tables.filter(table => table.name?.trim()),
       });
       setSession({ ...getSession(), settings });
       setForm(settings);
@@ -70,6 +73,21 @@ export default function BusinessSettings() {
           <option value="multi">{t.settings.typeMulti}</option>
         </select>
       </label>
+      {/* A solo counter has no tables; restaurants with staff set the ones waiters pick on the Android app. */}
+      {(form.business_type || 'solo') !== 'solo' && (
+        <fieldset style={{ border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '16px', display: 'grid', gap: '8px' }}>
+          <legend style={{ padding: '0 6px' }}>{t.settings.tables}</legend>
+          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.settings.tablesHint}</p>
+          {tables.map((table, index) => (
+            <div key={index} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '8px' }}>
+              <input aria-label={`${t.settings.tableName} ${index + 1}`} placeholder={t.settings.tableName} value={table.name || ''} maxLength={40} onChange={e => setTable(index, 'name', e.target.value)} style={fieldStyle} />
+              <input aria-label={`${t.settings.tableArea} ${index + 1}`} placeholder={t.settings.tableArea} value={table.area || ''} maxLength={40} onChange={e => setTable(index, 'area', e.target.value)} style={fieldStyle} />
+              <button type="button" aria-label={`${t.settings.removeTable} ${index + 1}`} className="btn-secondary" onClick={() => set('tables', tables.filter((_, i) => i !== index))}>×</button>
+            </div>
+          ))}
+          <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => set('tables', [...tables, { name: '', area: tables.at(-1)?.area || '' }])}>{t.settings.addTable}</button>
+        </fieldset>
+      )}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
         <button type="button" className="btn-secondary" onClick={() => setWizard(true)}>{t.setup.rerun}</button>

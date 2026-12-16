@@ -87,6 +87,7 @@ export default {
   branches: { add: 'Ajouter un établissement', editTitle: "Modifier l'établissement", limitWarning: "Limite d'établissements atteinte pour votre plan.", name: "Nom de l'établissement", id: "ID de l'établissement", empty: 'Aucun établissement.' },
   menu: { title: 'Menu', addItem: 'Ajouter un article', editTitle: "Modifier l'article", limitWarning: "Limite d'articles atteinte pour votre plan. Passez à un plan supérieur pour en ajouter.", name: "Nom de l'article", category: 'Catégorie', price: 'Prix', notes: 'Notes sur les ingrédients (facultatif)', empty: 'Aucun article au menu pour le moment.' },
   settings: {
+    tables: 'Tables', tablesHint: "Les serveurs choisissent ces tables dans l'app Android. Ajoutez une zone, comme Terrasse ou Bar, pour les regrouper.", tableName: 'Nom de la table', tableArea: 'Zone (facultatif)', addTable: 'Ajouter une table', removeTable: 'Retirer la table',
     business: 'Commerce',
     businessName: 'Nom du commerce (sur les reçus)',
     address: 'Adresse (sur les reçus)',
