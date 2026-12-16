@@ -53,6 +53,7 @@ export default {
     rerun: "Run setup again",
   },
   orders: { title: 'Active Orders', noOrders: 'No active orders.', voidAction: 'Void', voidPrompt: 'Why is this order being voided?' },
+  receipt: { title: 'Receipt', show: 'Receipt', order: 'Order', subtotal: 'Subtotal', taxIncluded: 'Includes tax', paidBy: 'Paid by', thanks: 'Thank you!', print: 'Print or save PDF' },
   history: { title: 'Order History', filterLabel: 'Filter by date', empty: 'No settled orders found for this date.', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
   zreports: { title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
   staff: {

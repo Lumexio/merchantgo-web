@@ -53,6 +53,7 @@ export default {
     rerun: "Relancer la configuration",
   },
   orders: { title: 'Commandes en cours', noOrders: 'Aucune commande en cours.', voidAction: 'Annuler', voidPrompt: 'Pourquoi cette commande est-elle annulée ?' },
+  receipt: { title: 'Reçu', show: 'Reçu', order: 'Commande', subtotal: 'Sous-total', taxIncluded: 'Taxe incluse', paidBy: 'Payé par', thanks: 'Merci !', print: 'Imprimer ou enregistrer en PDF' },
   history: { title: 'Historique des commandes', filterLabel: 'Filtrer par date', empty: 'Aucune commande encaissée à cette date.', refundAction: 'Rembourser', refundPrompt: 'Pourquoi cette vente est-elle remboursée ?', reversalsTitle: 'Annulations et remboursements', colReason: 'Motif', colBy: 'Par', VOID: 'Annulation', REFUND: 'Remboursement' },
   zreports: { title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
   staff: {

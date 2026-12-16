@@ -180,3 +180,10 @@ body {
   border-radius: var(--radius-md);
   cursor: pointer;
 }
+
+/* Printing a receipt: only the receipt goes to the printer or PDF. */
+@media print {
+  body:has(.receipt-print) * { visibility: hidden; }
+  .receipt-print, .receipt-print * { visibility: visible; }
+  .receipt-print { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}
