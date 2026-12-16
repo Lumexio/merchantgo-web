@@ -74,6 +74,7 @@ export default function OrdersView() {
                   <td style={{ padding: '14px 20px' }}>
                     {Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}
                     {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason})</div>}
+                    {order.edits?.length > 0 && <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }} title={order.edits.map(edit => `${edit.before.join(', ')} → ${edit.after.join(', ')}`).join('\n')}>{t.common.editedBy} {[...new Set(order.edits.map(edit => edit.by_name))].join(', ')} ({order.edits.length})</div>}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString() : '—'}</td>

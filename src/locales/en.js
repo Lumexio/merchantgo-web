@@ -28,6 +28,7 @@ export default {
     used: 'used',
   },
   kds: {
+    updated: 'Updated order',
     title: 'Kitchen Display',
     lockedTitle: 'The kitchen display is part of Overlord',
     lockedBody: 'Upgrade to Overlord to send every order straight to a kitchen screen.',
@@ -134,5 +135,5 @@ export default {
     collections: { menuItems: 'Menu Items', branches: 'Branches', staffProfiles: 'Staff Display Records', closedShiftOrders: 'Closed-Shift Orders', closedShifts: 'Closed Shifts', zReports: 'Z-Reports' },
   },
   profile: { title: 'Profile', plan: 'Plan', planLimits: 'Plan Limits', menuItems: 'Menu Items', staff: 'Staff', branches: 'Branches', upgradeCta: 'Upgrade Plan', accountInfo: 'Account Info', manageSubscription: 'Manage subscription', manageHint: 'Change plan, update your card, download invoices or cancel in the Stripe portal.', ownerOnly: 'Only the account owner can change the plan.', current: 'Current', solo: 'Solo', team: 'Team', perMonth: '/mo', upgradeSolo: 'Upgrade Solo', upgradeTeam: 'Upgrade Team' },
-  common: { tip: 'Tip', tax: "Tax", netSales: "Net sales", logout: 'Sign Out', loading: 'Loading…', error: 'Error', save: 'Save', cancel: 'Cancel', close: 'Close', plan: 'Plan', name: 'Name', role: 'Role', status: 'Status', edit: 'Edit', active: 'Active', inactive: 'Inactive', order: 'Order', items: 'Items', server: 'Server', time: 'Time', total: 'Total', table: 'Table', payment: 'Payment', type: 'Type' },
+  common: { editedBy: 'Edited by', tip: 'Tip', tax: "Tax", netSales: "Net sales", logout: 'Sign Out', loading: 'Loading…', error: 'Error', save: 'Save', cancel: 'Cancel', close: 'Close', plan: 'Plan', name: 'Name', role: 'Role', status: 'Status', edit: 'Edit', active: 'Active', inactive: 'Inactive', order: 'Order', items: 'Items', server: 'Server', time: 'Time', total: 'Total', table: 'Table', payment: 'Payment', type: 'Type' },
 };

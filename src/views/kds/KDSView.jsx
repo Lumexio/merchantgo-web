@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useI18n } from '../../locales/index.jsx';
 import { getSession } from '../../store/auth.js';
+import { kitchenDone, merchantGoRequest } from '../../api/merchantgo.js';
 
 export default function KDSView() {
   const { t } = useI18n();
@@ -20,9 +21,15 @@ export default function KDSView() {
       transports: ['websocket', 'polling']
     });
 
+    // Open tickets the kitchen has not finished yet, so a reload or a second screen starts with them.
+    const loadOpen = () => merchantGoRequest('/orders/active')
+      .then(data => setOrders((data?.orders || []).filter(order => !order.kitchen_done_at).map(order => ({ ...order, kds_received_at: new Date(order.created_at || Date.now()) }))))
+      .catch(() => null);
+
     socket.on('connect', () => {
       setConnected(true);
       socket.emit('joinTenantRoom', {});
+      loadOpen();
     });
 
     socket.on('disconnect', () => setConnected(false));
@@ -39,12 +46,23 @@ export default function KDSView() {
       } catch (e) {}
     });
 
+    // An edit replaces the ticket (or brings back a finished one when items were added).
+    socket.on('orderUpdated', (payload) => {
+      setOrders(current => current.some(o => o.id === payload.id)
+        ? current.map(o => (o.id === payload.id ? { ...payload, kds_received_at: o.kds_received_at } : o))
+        : [...current, { ...payload, kds_received_at: new Date() }]);
+    });
+
     socket.on('shiftClosed', () => setOrders([]));
 
     return () => socket.disconnect();
   }, [session?.token]);
 
-  const bumpOrder = (orderId) => setOrders(c => c.filter(o => o.id !== orderId));
+  // Saved on the server so the ticket stays done on every screen; it leaves this screen either way.
+  const bumpOrder = (orderId) => {
+    setOrders(c => c.filter(o => o.id !== orderId));
+    kitchenDone(orderId).catch(() => null);
+  };
 
   // Same rule as the server: only plans and roles with the kitchen display entitlement can connect.
   if (!session?.entitlements?.features?.includes('KDS')) {
@@ -85,6 +103,7 @@ export default function KDSView() {
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{order.kds_received_at?.toLocaleTimeString()}</span>
                 </div>
                 <div style={{ fontSize: '0.9rem' }}>{t.common.server}: <span style={{ color: 'var(--text-main)' }}>{order.waiter || t.nav.staff}</span></div>
+                {order.edits?.length > 0 && <div style={{ marginTop: '6px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-main)' }}>{t.kds.updated}</div>}
               </div>
               <div style={{ padding: '16px', flex: 1, overflowY: 'auto' }}>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
