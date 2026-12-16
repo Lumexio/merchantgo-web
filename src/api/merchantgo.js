@@ -77,6 +77,7 @@ export function merchantGoRequest(path, options = {}) {
       'Content-Type': 'application/json',
       ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
       ...(selectedTenant?.tenant_id ? { 'X-MerchantGo-Tenant': selectedTenant.tenant_id } : {}),
+      ...(session?.selected_branch ? { 'X-MerchantGo-Branch': session.selected_branch } : {}),
       ...options.headers,
     },
   });
@@ -731,6 +732,14 @@ export function saveTenantSettings(settings) {
 
 export function getStationCode() {
   return merchantGoRequest('/tenant/station');
+}
+
+export function copyMenuFrom(fromBranch) {
+  return merchantGoRequest('/tenant/menu-items/copy', { method: 'POST', body: JSON.stringify({ fromBranch }) });
+}
+
+export function branchSalesReport(from) {
+  return merchantGoRequest(`/tenant/reports/branches?from=${encodeURIComponent(from)}`);
 }
 
 export function listTenantBranches() {

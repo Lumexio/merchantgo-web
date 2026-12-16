@@ -15,7 +15,7 @@ export default function KDSView() {
     
     // Connect to WebSocket gateway
     const socket = io(import.meta.env.VITE_API_BASE_URL || 'https://api.merchantgo.store', {
-      auth: { token: session.token },
+      auth: { token: session.token, ...(session.selected_branch ? { branch: session.selected_branch } : {}) },
       withCredentials: true,
       path: '/socket.io',
       transports: ['websocket', 'polling']

@@ -59,6 +59,7 @@ export default {
   history: { title: 'Historial de pedidos', filterLabel: 'Filtrar por fecha', empty: 'No hay pedidos cobrados en esta fecha.', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
   zreports: { discounts: 'Descuentos', tips: 'Propinas', title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
   staff: {
+    location: 'Sucursal',
     title: 'Personal',
     soloNotice: 'Los planes individuales son solo para ti. Cambia a un plan de equipo para agregar personal que entre con su propio PIN.',
     soloAction: 'Ver planes',
@@ -85,8 +86,8 @@ export default {
     pinMissing: 'Sin asignar',
     empty: 'No hay personal.',
   },
-  branches: { add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', id: 'ID de sucursal', empty: 'No hay sucursales.' },
-  menu: { addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
+  branches: { location: 'Sucursal', report: 'Ventas por sucursal', total: 'Todas las sucursales', add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', id: 'ID de sucursal', empty: 'No hay sucursales.' },
+  menu: { copyFrom: 'Copiar el menú de', copy: 'Copiar menú', copied: 'Copiados', skipped: 'Omitidos', addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
   settings: {
     tables: 'Mesas', tablesHint: 'Los meseros eligen estas mesas en la app de Android. Agrega un área, como Terraza o Barra, para agruparlas.', tableName: 'Nombre de la mesa', tableArea: 'Área (opcional)', addTable: 'Agregar mesa', removeTable: 'Quitar mesa',
     business: 'Negocio',

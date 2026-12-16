@@ -8,3 +8,10 @@ export function showsScreen(key, session) {
   if (key === 'staff') return type !== 'solo' || session?.entitlements?.accountType === 'team';
   return true;
 }
+
+// Owners and admins on a plan with several locations pick which one they work in; the server checks it again.
+export function managesLocations(session) {
+  return ['OWNER', 'ADMIN'].includes(session?.role) && (session?.entitlements?.limits?.branches ?? 1) > 1;
+}
+
+export const branchKey = branch => branch.branch_id || branch.id || branch.$id;

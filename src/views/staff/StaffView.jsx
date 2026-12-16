@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode } from '../../api/merchantgo.js';
+import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode, listTenantBranches } from '../../api/merchantgo.js';
+import { branchKey, managesLocations } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Link } from 'react-router-dom';
@@ -7,7 +8,7 @@ import { Plus, X } from 'lucide-react';
 
 // Highest first. The backend only lets people assign roles below their own; this list mirrors that.
 const ROLE_ORDER = ['OWNER', 'ADMIN', 'MANAGER', 'CASHIER', 'SERVER'];
-const EMPTY_FORM = { name: '', role: 'SERVER', active: true, pin: '' };
+const EMPTY_FORM = { name: '', role: 'SERVER', active: true, pin: '', branchId: '' };
 
 export default function StaffView() {
   const { t } = useI18n();
@@ -49,13 +50,23 @@ export default function StaffView() {
     }
   }, []);
 
+  // Staff work at one location; owners and admins of several locations choose which.
+  const [branches, setBranches] = useState([]);
+  const multi = managesLocations(session);
+  useEffect(() => {
+    if (!multi) return;
+    listTenantBranches().then(data => setBranches((data?.branches || []).filter(branch => branch.active !== false))).catch(() => setBranches([]));
+  }, [multi]);
+  const branchName = id => branches.find(branch => branchKey(branch) === id)?.name || '';
+
   const staffLimit = limit ?? session?.entitlements?.limits?.staff ?? 1;
   const atLimit = staff.length >= staffLimit;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true); setError('');
-    const { pin, ...rest } = form;
+    const { pin, branchId, ...fields } = form;
+    const rest = branches.length > 1 && branchId ? { ...fields, branchId } : fields;
     // A blank PIN on edit keeps the current one.
     const payload = usesPins && pin ? { ...rest, pin } : rest;
     try {
@@ -74,7 +85,7 @@ export default function StaffView() {
   };
 
   const openEdit = (member) => {
-    setForm({ name: member.name || '', role: member.role || 'SERVER', active: member.active !== false, pin: '' });
+    setForm({ name: member.name || '', role: member.role || 'SERVER', active: member.active !== false, pin: '', branchId: member.branch_id || '' });
     setEditId(member.id || member.$id);
     setShowForm(true);
   };
@@ -136,6 +147,13 @@ export default function StaffView() {
               style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
               {assignableRoles.map(role => <option key={role} value={role}>{role}</option>)}
             </select>
+            {branches.length > 1 && (
+              // ds-allow-native-select: same native select as the role field above
+              <select value={form.branchId || session?.selected_branch || session?.branch_id || ''} aria-label={t.staff.location} onChange={e => setForm(current => ({ ...current, branchId: e.target.value }))}
+                style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
+                {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+              </select>
+            )}
             {usesPins && (
               <input
                 type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4}"
@@ -181,7 +199,7 @@ export default function StaffView() {
                 <tr key={member.id || member.$id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ ...cell, fontWeight: 600 }}>{member.name}</td>
                   <td style={{ ...cell, color: 'var(--primary)' }}>{member.role}</td>
-                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{member.branch_id || member.branchId || ''}</td>
+                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{branchName(member.branch_id) || member.branch_id || member.branchId || ''}</td>
                   {usesPins && (
                     <td style={{ ...cell, textAlign: 'center', color: 'var(--text-muted)' }}>
                       {member.role === 'OWNER' ? '' : member.has_pin ? t.staff.pinSet : t.staff.pinMissing}

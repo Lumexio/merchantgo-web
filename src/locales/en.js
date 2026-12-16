@@ -59,6 +59,7 @@ export default {
   history: { title: 'Order History', filterLabel: 'Filter by date', empty: 'No settled orders found for this date.', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
   zreports: { discounts: 'Discounts', tips: 'Tips', title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
   staff: {
+    location: 'Location',
     title: 'Staff',
     soloNotice: 'Solo plans are just you. Switch to a Team plan to add staff who sign in with their own PIN.',
     soloAction: 'See plans',
@@ -85,8 +86,8 @@ export default {
     pinMissing: 'Not set',
     empty: 'No staff found.',
   },
-  branches: { add: 'Add Branch', editTitle: 'Edit Branch', limitWarning: 'Branch limit reached for your plan.', name: 'Branch name', id: 'Branch ID', empty: 'No branches found.' },
-  menu: { addons: 'Add-ons', addonsHint: 'Priced choices such as size or extras. The server adds their prices to each order.', groupName: 'Group name (e.g. Size)', required: 'Required', multiple: 'Customer can pick several', removeGroup: 'Remove group', optionName: 'Option', optionPrice: 'Extra price', removeOption: 'Remove option', addOption: 'Add option', addGroup: 'Add add-on group', title: 'Menu', addItem: 'Add Item', editTitle: 'Edit Item', limitWarning: 'Menu item limit reached for your plan. Upgrade to add more.', name: 'Item name', category: 'Category', price: 'Price', notes: 'Ingredient notes (optional)', empty: 'No menu items yet.' },
+  branches: { location: 'Location', report: 'Sales by location', total: 'All locations', add: 'Add Branch', editTitle: 'Edit Branch', limitWarning: 'Branch limit reached for your plan.', name: 'Branch name', id: 'Branch ID', empty: 'No branches found.' },
+  menu: { copyFrom: 'Copy the menu from', copy: 'Copy menu', copied: 'Copied', skipped: 'Skipped', addons: 'Add-ons', addonsHint: 'Priced choices such as size or extras. The server adds their prices to each order.', groupName: 'Group name (e.g. Size)', required: 'Required', multiple: 'Customer can pick several', removeGroup: 'Remove group', optionName: 'Option', optionPrice: 'Extra price', removeOption: 'Remove option', addOption: 'Add option', addGroup: 'Add add-on group', title: 'Menu', addItem: 'Add Item', editTitle: 'Edit Item', limitWarning: 'Menu item limit reached for your plan. Upgrade to add more.', name: 'Item name', category: 'Category', price: 'Price', notes: 'Ingredient notes (optional)', empty: 'No menu items yet.' },
   settings: {
     tables: 'Tables', tablesHint: 'Waiters pick these tables on the Android app. Add an area, such as Patio or Bar, to group them.', tableName: 'Table name', tableArea: 'Area (optional)', addTable: 'Add table', removeTable: 'Remove table',
     business: 'Business',
