@@ -3,6 +3,7 @@ import { createTenantMenuItem, saveTenantSettings } from '../api/merchantgo.js';
 import { getSession, setSession, subscribeSession } from '../store/auth.js';
 import { useI18n } from '../locales/index.jsx';
 import { COMMON_CURRENCIES } from '../money.js';
+import { Dialog } from './ui/index.jsx';
 
 const TYPES = [['solo', 'typeSolo', 'hintSolo'], ['staff', 'typeStaff', 'hintStaff'], ['multi', 'typeMulti', 'hintMulti']];
 const EMPTY_ITEMS = [{ name: '', price: '' }, { name: '', price: '' }, { name: '', price: '' }];
@@ -62,8 +63,7 @@ export default function SetupWizard({ open = false, onClose }) {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 9999, overflowY: 'auto' }}>
-      <form role="dialog" aria-modal="true" aria-labelledby="setup-title" onSubmit={finish} className="glass-box" style={{ backgroundColor: 'var(--bg-card, var(--nav-bg))', maxWidth: '520px', width: '100%', padding: '28px', display: 'grid', gap: '18px', maxHeight: '100%', overflowY: 'auto' }}>
+    <Dialog as="form" onClose={() => (open ? onClose?.() : save({}, []))} aria-labelledby="setup-title" onSubmit={finish} className="glass-box" style={{ backgroundColor: 'var(--bg-card, var(--nav-bg))', maxWidth: '520px', width: '100%', padding: '28px', display: 'grid', gap: '18px', maxHeight: '100%', overflowY: 'auto' }}>
         <div>
           <h2 id="setup-title" style={{ margin: '0 0 6px' }}>{t.setup.title}</h2>
           <p style={{ margin: 0, color: 'var(--text-muted)' }}>{t.setup.intro}</p>
@@ -110,8 +110,7 @@ export default function SetupWizard({ open = false, onClose }) {
           </button>
           <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.setup.finish}</button>
         </div>
-      </form>
-    </div>
+    </Dialog>
   );
 }
 // ds-allow-hardcode:end

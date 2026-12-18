@@ -12,17 +12,27 @@ vi.mock('../src/api/merchantgo.js', () => api);
 
 const { default: OrdersView } = await import('../src/views/orders/OrdersView.jsx');
 const { default: HistoryView } = await import('../src/views/history/HistoryView.jsx');
+const { UIHost } = await import('../src/components/ui/index.jsx');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 async function render(View) {
   const container = document.createElement('div');
   document.body.appendChild(container);
-  await act(async () => { createRoot(container).render(<View />); });
+  await act(async () => { createRoot(container).render(<><UIHost /><View /></>); });
   return container;
 }
 
 const button = (view, label) => [...view.querySelectorAll('button')].filter(b => b.textContent === label);
+// Answers the app's reason dialog the way a user would: type, then press its confirm button.
+async function answer(view, text) {
+  const input = view.querySelector('[role="dialog"] input');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, text);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  return view.querySelector('[role="dialog"] button[type="submit"]');
+}
 
 describe('voids and refunds', () => {
   beforeEach(() => {
@@ -44,17 +54,21 @@ describe('voids and refunds', () => {
 
   it('lets a manager void an open order with a reason', async () => {
     setSession({ id: 'm', role: 'MANAGER', token: 't' });
-    window.prompt = vi.fn().mockReturnValue('  Customer left ');
     const view = await render(OrdersView);
     await act(async () => { button(view, 'Void')[0].click(); });
+    expect(view.querySelector('[role="dialog"]').textContent).toContain('Why is this order being voided?');
+    const confirm = await answer(view, '  Customer left ');
+    await act(async () => { confirm.click(); });
     expect(api.voidOrder).toHaveBeenCalledWith('ord-1', 'Customer left');
+    expect(view.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('does not void without a reason, and hides void from cashiers', async () => {
     setSession({ id: 'm', role: 'MANAGER', token: 't' });
-    window.prompt = vi.fn().mockReturnValue('   ');
     let view = await render(OrdersView);
     await act(async () => { button(view, 'Void')[0].click(); });
+    expect((await answer(view, '   ')).disabled).toBe(true);
+    await act(async () => { button(view, 'Cancel')[0].click(); });
     expect(api.voidOrder).not.toHaveBeenCalled();
 
     document.body.innerHTML = '';
@@ -65,11 +79,12 @@ describe('voids and refunds', () => {
 
   it('offers refunds only before cashout and lists voids and refunds', async () => {
     setSession({ id: 'o', role: 'OWNER', token: 't' });
-    window.prompt = vi.fn().mockReturnValue('Cold food');
     const view = await render(HistoryView);
     expect(button(view, 'Refund')).toHaveLength(1);
     expect(view.textContent).toContain('Customer left');
     await act(async () => { button(view, 'Refund')[0].click(); });
+    const confirm = await answer(view, 'Cold food');
+    await act(async () => { confirm.click(); });
     expect(api.refundOrder).toHaveBeenCalledWith('open-sale', 'Cold food');
   });
 });

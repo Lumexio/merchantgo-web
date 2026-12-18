@@ -4,6 +4,7 @@ import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import Receipt from '../../components/Receipt.jsx';
+import { askText } from '../../components/ui/index.jsx';
 
 export default function HistoryView() {
   const { t } = useI18n();
@@ -34,7 +35,7 @@ export default function HistoryView() {
   useEffect(() => { fetchHistory(); }, [fetchHistory]);
 
   const handleRefund = async (order) => {
-    const reason = window.prompt(t.history.refundPrompt)?.trim();
+    const reason = await askText(t.history.refundPrompt, { confirmLabel: t.history.refundAction });
     if (!reason) return;
     try {
       await refundOrder(order.id, reason);

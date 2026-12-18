@@ -4,6 +4,7 @@ import { merchantGoRequest, voidOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import DiscountDialog from '../../components/DiscountDialog.jsx';
+import { askText } from '../../components/ui/index.jsx';
 
 export default function OrdersView() {
   const { t } = useI18n();
@@ -28,7 +29,7 @@ export default function OrdersView() {
   };
 
   const handleVoid = async (order) => {
-    const reason = window.prompt(t.orders.voidPrompt)?.trim();
+    const reason = await askText(t.orders.voidPrompt, { confirmLabel: t.orders.voidAction });
     if (!reason) return;
     try {
       await voidOrder(order.id, reason);

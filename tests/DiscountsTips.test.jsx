@@ -8,6 +8,7 @@ vi.mock('../src/api/merchantgo.js', () => api);
 const { default: OrdersView } = await import('../src/views/orders/OrdersView.jsx');
 const { default: HistoryView } = await import('../src/views/history/HistoryView.jsx');
 const { default: ZReportsView } = await import('../src/views/zreports/ZReportsView.jsx');
+const { UIHost } = await import('../src/components/ui/index.jsx');
 const { money } = await import('../src/money.js');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -15,7 +16,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 async function render(View) {
   const view = document.createElement('div');
   document.body.appendChild(view);
-  await act(async () => { createRoot(view).render(<View />); });
+  await act(async () => { createRoot(view).render(<><UIHost /><View /></>); });
   return view;
 }
 const button = (view, text) => [...view.querySelectorAll('button')].find(b => b.textContent === text);
@@ -73,12 +74,12 @@ describe('discounts and tips', () => {
     const report = { type: 'GENERAL', status: 'SHIFT_CLOSED_SUCCESS', gross_revenue: 32.48, discounts: { count: 1, total: 2.32 }, tips: { total: 4.5, cash: 1.5, card: 3 }, payment_breakdown: { cash: 11.6, card: 20.88 } };
     api.listTenantReports.mockResolvedValue({ reports: [{ $id: 'r1', ...report }] });
     api.merchantGoRequest.mockResolvedValue({ z_report_ticket: report });
-    window.confirm = vi.fn(() => true);
     const view = await render(ZReportsView);
     const row = view.querySelector('tbody tr').textContent;
     expect(row).toContain(money(2.32));
     expect(row).toContain(money(4.5));
     await act(async () => { view.querySelector('button.btn-pos').click(); });
+    await act(async () => { view.querySelector('[role="dialog"] button[type="submit"]').click(); }); // confirm the Z-report
     expect(view.textContent).toContain(`Discounts: 1 (${money(2.32)})`);
     expect(view.textContent).toContain(`Tips: ${money(4.5)} (Cash ${money(1.5)}, Card ${money(3)})`);
   });
