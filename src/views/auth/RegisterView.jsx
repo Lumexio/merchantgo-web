@@ -32,7 +32,7 @@ export default function RegisterView() {
       <div className="glass-panel" style={{ width: '100%', maxWidth: '420px', padding: '40px' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <h1 style={{ fontFamily: 'Outfit', fontSize: '2rem', fontWeight: 900 }}>
-            MERCHANT<span style={{ color: 'var(--primary)' }}>GO</span>
+            Merchant<span style={{ color: 'var(--primary)' }}>Go</span>
           </h1>
           <p style={{ color: 'var(--text-muted)', marginTop: '8px', fontSize: '0.9rem' }}>{t.auth.register}</p>
         </div>

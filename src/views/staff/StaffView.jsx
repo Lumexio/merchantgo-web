@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode, listTenantBranches } from '../../api/merchantgo.js';
-import { branchKey, managesLocations } from '../../screens.js';
+import { branchKey, managesLocations, shownName } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
 import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
@@ -143,7 +143,7 @@ export default function StaffView() {
             <label className="ui-field">{t.staff.colRole}
               <select value={form.role} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
                 style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
-                {assignableRoles.map(role => <option key={role} value={role}>{role}</option>)}
+                {assignableRoles.map(role => <option key={role} value={role}>{t.roles[role] || role}</option>)}
               </select>
             </label>
             {branches.length > 1 && (
@@ -151,7 +151,7 @@ export default function StaffView() {
                 {/* ds-allow-native-select: same native select as the role field above */}
                 <select value={form.branchId || session?.selected_branch || session?.branch_id || ''} onChange={e => setForm(current => ({ ...current, branchId: e.target.value }))}
                   style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
-                  {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+                  {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
                 </select>
               </label>
             )}
@@ -198,7 +198,7 @@ export default function StaffView() {
               {staff.map((member, i) => (
                 <tr key={member.id || member.$id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ ...cell, fontWeight: 600 }}>{member.name}</td>
-                  <td style={{ ...cell, color: 'var(--primary)' }}>{member.role}</td>
+                  <td style={{ ...cell, color: 'var(--primary)' }}>{t.roles[member.role] || member.role}</td>
                   <td style={{ ...cell, color: 'var(--text-muted)' }}>{branchName(member.branch_id) || member.branch_id || member.branchId || ''}</td>
                   {usesPins && (
                     <td style={{ ...cell, textAlign: 'center', color: 'var(--text-muted)' }}>

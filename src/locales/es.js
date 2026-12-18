@@ -87,7 +87,7 @@ export default {
     pinMissing: 'Sin asignar',
     empty: 'No hay personal.',
   },
-  branches: { location: 'Sucursal', report: 'Ventas por sucursal', total: 'Todas las sucursales', add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', id: 'ID de sucursal', empty: 'No hay sucursales.' },
+  branches: { main: 'Sucursal principal', location: 'Sucursal', report: 'Ventas por sucursal', total: 'Todas las sucursales', add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', empty: 'No hay sucursales.' },
   menu: { copyFrom: 'Copiar el menú de', copy: 'Copiar menú', copied: 'Copiados', skipped: 'Omitidos', addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
   settings: {
     tables: 'Mesas', tablesHint: 'Los meseros eligen estas mesas en la app de Android. Agrega un área, como Terraza o Barra, para agruparlas.', tableName: 'Nombre de la mesa', tableArea: 'Área (opcional)', addTable: 'Agregar mesa', removeTable: 'Quitar mesa',
@@ -110,7 +110,7 @@ export default {
     themeOcean: 'Océano (oscuro)',
     themeWarm: 'Cálido (claro)',
     googleDrive: 'Sincronización con Google Drive',
-    driveFreeOnly: 'La sincronización con Google Drive solo está disponible en el plan Free.',
+    driveFreeOnly: 'Los planes de pago guardan tu menú y tus ventas en los servidores de MerchantGo con respaldo diario, así que no necesitas Google Drive.',
     connectDrive: 'Conectar Google Drive',
     pushDrive: 'Subir a Drive',
     pullDrive: 'Bajar de Drive',
@@ -121,7 +121,7 @@ export default {
     snapshot: 'Instantánea de catálogo',
     exportSnapshot: 'Exportar instantánea',
     exportSuccess: 'Instantánea exportada.',
-    importSnapshot: 'Previsualizar archivo de instantánea',
+    importSnapshot: 'Previsualizar un archivo de respaldo',
     clearPreview: 'Limpiar vista previa',
     mergePreview: 'Vista previa de combinación',
     previewReady: 'Vista previa lista',
@@ -138,5 +138,6 @@ export default {
   },
   profile: { title: 'Perfil', plan: 'Plan', planLimits: 'Límites del plan', menuItems: 'Artículos del menú', staff: 'Personal', branches: 'Sucursales', upgradeCta: 'Mejorar plan', accountInfo: 'Info de cuenta', manageSubscription: 'Administrar suscripción', manageHint: 'Cambia de plan, actualiza tu tarjeta, descarga facturas o cancela en el portal de Stripe.', ownerOnly: 'Solo el propietario de la cuenta puede cambiar el plan.', current: 'Actual', solo: 'Individual', team: 'Equipo', perMonth: '/mes', upgradeSolo: 'Mejorar a individual', upgradeTeam: 'Mejorar a equipo' },
   ui: { ok: 'Aceptar' },
+  roles: { OWNER: 'Propietario', ADMIN: 'Administrador', MANAGER: 'Gerente', CASHIER: 'Cajero', SERVER: 'Mesero' },
   common: { navigation: 'Navegación', editedBy: 'Modificada por', tip: 'Propina', tax: "Impuestos", netSales: "Ventas netas", logout: 'Cerrar sesión', loading: 'Cargando…', error: 'Error', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', plan: 'Plan', name: 'Nombre', role: 'Rol', status: 'Estado', edit: 'Editar', active: 'Activo', inactive: 'Inactivo', order: 'Pedido', items: 'Artículos', server: 'Mesero', time: 'Hora', total: 'Total', table: 'Mesa', payment: 'Pago', type: 'Tipo' },
 };

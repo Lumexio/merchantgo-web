@@ -2,12 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { money } from '../../money.js';
 import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
+import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import Receipt from '../../components/Receipt.jsx';
 import { askText } from '../../components/ui/index.jsx';
 
 export default function HistoryView() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const today = new Date().toISOString().split('T')[0];
   const [from, setFrom] = useState(today);
   const [orders, setOrders] = useState([]);
@@ -100,7 +101,7 @@ export default function HistoryView() {
               {orders.map((order, i) => (
                 <tr key={order.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.8rem' }}>#{String(order.id || '').slice(-6)}</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.table || '—'}</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{shownName(order.table, t) || '—'}</td>
                   <td style={{ padding: '14px 20px' }}>
                     {Array.isArray(order.items) ? order.items.join(', ') : '—'}
                     {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason}, {order.discount.by_name})</div>}
@@ -110,11 +111,11 @@ export default function HistoryView() {
                     <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : 'var(--accent-card)', fontWeight: 600, fontSize: '0.8rem' }}>
                       {order.payments?.length
                         ? order.payments.map(part => `${part.method === 'CASH' ? t.dashboard.cash : t.dashboard.card} ${money(part.amount)}`).join(' + ')
-                        : order.payment_method || '—'}
+                        : { CASH: t.dashboard.cash, CARD: t.dashboard.card }[order.payment_method] || '—'}
                     </span>
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString() : '—'}</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.settled_at ? new Date(order.settled_at).toLocaleTimeString(lang) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tax ? money(order.tax) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tip ? money(order.tip) : '—'}</td>
@@ -151,7 +152,7 @@ export default function HistoryView() {
                   <td style={cell}>
                     <strong style={{ color: 'var(--accent-error)' }}>{t.history[order.reversal]}</strong> #{String(order.id).slice(-6)}: {order.reason}
                   </td>
-                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{order.reversed_by_name} {new Date(order.reversed_at).toLocaleTimeString()}</td>
+                  <td style={{ ...cell, color: 'var(--text-muted)' }}>{order.reversed_by_name} {new Date(order.reversed_at).toLocaleTimeString(lang)}</td>
                   <td style={{ ...cell, textAlign: 'right', fontWeight: 700 }}>{money(order.total)}</td>
                 </tr>
               ))}

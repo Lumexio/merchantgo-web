@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { getSession } from '../../store/auth.js';
 import { kitchenDone, merchantGoRequest } from '../../api/merchantgo.js';
 
 export default function KDSView() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const session = getSession();
   const [orders, setOrders] = useState([]);
   const [connected, setConnected] = useState(false);
@@ -103,8 +104,8 @@ export default function KDSView() {
             <div key={order.id || idx} style={{ minWidth: '280px', background: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: '12px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '16px', backgroundColor: 'rgba(var(--primary-rgb), 0.15)', borderBottom: '1px solid var(--border-glass)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{order.table || t.kds.counter}</span>
-                  <span style={{ fontSize: '0.8rem' }}>{order.kds_received_at?.toLocaleTimeString()}</span>
+                  <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{shownName(order.table, t) || t.kds.counter}</span>
+                  <span style={{ fontSize: '0.8rem' }}>{order.kds_received_at?.toLocaleTimeString(lang)}</span>
                 </div>
                 <div style={{ fontSize: '0.9rem' }}>{t.common.server}: <span style={{ color: 'var(--text-main)' }}>{order.waiter || t.nav.staff}</span></div>
                 {order.edits?.length > 0 && <div style={{ marginTop: '6px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-main)' }}>{t.kds.updated}</div>}

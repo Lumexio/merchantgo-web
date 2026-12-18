@@ -3,12 +3,13 @@ import { getSession } from '../../store/auth.js';
 import { listTenantMenuItems, listTenantStaff, listTenantBranches, createCheckoutSession, createPortalSession, refreshPlan } from '../../api/merchantgo.js';
 import { useI18n } from '../../locales/index.jsx';
 import PlanBadge from '../../components/ui/PlanBadge.jsx';
+import { planName } from '../../screens.js';
 
 // Brand names stay in English; prices are the live Stripe prices.
 const PLANS = [
-  { code: 'FREE', name: 'Free Starter', prices: { solo: '$0', team: '$0' }, limits: [25, 1, 1] },
-  { code: 'PRO', name: 'Merchantgo Pro', prices: { solo: '$12.99', team: '$59.99' }, limits: [100, 3, 1] },
-  { code: 'ENTERPRISE', name: 'Merchantgo Overlord', prices: { solo: '$39.99', team: '$119.99' }, limits: [250, 100, 25] },
+  { code: 'FREE', prices: { solo: '$0', team: '$0' }, limits: [25, 1, 1] },
+  { code: 'PRO', prices: { solo: '$12.99', team: '$59.99' }, limits: [100, 3, 1] },
+  { code: 'ENTERPRISE', prices: { solo: '$39.99', team: '$119.99' }, limits: [250, 100, 25] },
 ];
 
 export default function ProfileView() {
@@ -97,7 +98,7 @@ export default function ProfileView() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--text-muted)' }}>{t.common.role}</span>
-            <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{session?.role || '—'}</span>
+            <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{t.roles[session?.role] || session?.role || '—'}</span>
           </div>
         </div>
       </div>
@@ -147,7 +148,7 @@ export default function ProfileView() {
               }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                    <strong style={{ fontSize: '0.95rem' }}>{plan.name}</strong>
+                    <strong style={{ fontSize: '0.95rem' }}>{planName(plan.code)}</strong>
                     {isCurrent && <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 700 }}>{t.profile.current}</span>}
                   </div>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{t.profile.menuItems}: {plan.limits[0]} · {t.profile.staff}: {plan.limits[1]} · {t.profile.branches}: {plan.limits[2]}</p>
