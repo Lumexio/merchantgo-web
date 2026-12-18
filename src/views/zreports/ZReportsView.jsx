@@ -3,6 +3,7 @@ import { money } from '../../money.js';
 import { listTenantReports, merchantGoRequest } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import { ask } from '../../components/ui/index.jsx';
 
 export default function ZReportsView() {
   const { t } = useI18n();
@@ -29,7 +30,7 @@ export default function ZReportsView() {
   useEffect(() => { fetchReports(); }, []);
 
   const handleCorte = async () => {
-    if (!window.confirm(t.zreports.confirmCorte)) return;
+    if (!await ask(t.zreports.confirmCorte, { confirmLabel: t.zreports.triggerCorte })) return;
     setRunning(true); setTicket(null); setCorteError('');
     try {
       const res = await merchantGoRequest('/orders/corte-de-caja', {

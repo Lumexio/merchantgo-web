@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { discountOrder } from '../api/merchantgo.js';
 import { useI18n } from '../locales/index.jsx';
+import { Dialog } from './ui/index.jsx';
 
 // ds-allow-hardcode:start -- same inline field values as the setup and settings dialogs.
 const field = { padding: '10px 12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-glass)', background: 'var(--glass-overlay)', color: 'var(--text-main)' };
@@ -27,8 +28,7 @@ export default function DiscountDialog({ order, onDone, onClose }) {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 9999 }}>
-      <form role="dialog" aria-modal="true" aria-labelledby="discount-title" onSubmit={submit} className="glass-box" style={{ backgroundColor: 'var(--bg-card, var(--nav-bg))', maxWidth: '420px', width: '100%', padding: '28px', display: 'grid', gap: '16px' }}>
+    <Dialog as="form" onClose={onClose} aria-labelledby="discount-title" onSubmit={submit} className="glass-box" style={{ backgroundColor: 'var(--bg-card, var(--nav-bg))', maxWidth: '420px', width: '100%', padding: '28px', display: 'grid', gap: '16px' }}>
         <h2 id="discount-title" style={{ margin: 0, fontFamily: 'Outfit', fontSize: '1.3rem' }}>{t.discount.title} #{String(order.id).slice(-6)}</h2>
         <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'flex', gap: '20px' }}>
           <legend style={{ marginBottom: '8px', color: 'var(--text-muted)' }}>{t.common.type}</legend>
@@ -49,8 +49,7 @@ export default function DiscountDialog({ order, onDone, onClose }) {
           <button type="button" className="btn-secondary" onClick={onClose}>{t.common.cancel}</button>
           <button type="submit" className="btn-pos" disabled={saving || !reason.trim()}>{saving ? t.common.loading : t.discount.apply}</button>
         </div>
-      </form>
-    </div>
+    </Dialog>
   );
 }
 // ds-allow-hardcode:end

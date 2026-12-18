@@ -136,5 +136,6 @@ export default {
     collections: { menuItems: 'メニュー品目', branches: '店舗', staffProfiles: 'スタッフ情報', closedShiftOrders: '締めたシフトの注文', closedShifts: '締めたシフト', zReports: 'Zレポート' },
   },
   profile: { title: 'プロフィール', plan: 'プラン', planLimits: 'プランの上限', menuItems: 'メニュー品目', staff: 'スタッフ', branches: '店舗', upgradeCta: 'プランをアップグレード', accountInfo: 'アカウント情報', manageSubscription: 'サブスクリプションを管理', manageHint: 'プランの変更、カードの更新、請求書のダウンロード、解約はStripeのポータルで行えます。', ownerOnly: 'プランを変更できるのはアカウントのオーナーのみです。', current: '現在のプラン', solo: '個人', team: 'チーム', perMonth: '/月', upgradeSolo: '個人プランにする', upgradeTeam: 'チームプランにする' },
+  ui: { ok: 'OK' },
   common: { editedBy: '変更者', tip: 'チップ', tax: "税", netSales: "純売上", logout: 'ログアウト', loading: '読み込み中…', error: 'エラー', save: '保存', cancel: 'キャンセル', close: '閉じる', plan: 'プラン', name: '名前', role: '役割', status: '状態', edit: '編集', active: '有効', inactive: '無効', order: '注文', items: '品目', server: '担当', time: '時刻', total: '合計', table: 'テーブル', payment: '支払い', type: '種類' },
 };

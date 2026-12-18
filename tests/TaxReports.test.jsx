@@ -7,6 +7,7 @@ const api = vi.hoisted(() => ({ merchantGoRequest: vi.fn(), refundOrder: vi.fn()
 vi.mock('../src/api/merchantgo.js', () => api);
 const { default: HistoryView } = await import('../src/views/history/HistoryView.jsx');
 const { default: ZReportsView } = await import('../src/views/zreports/ZReportsView.jsx');
+const { UIHost } = await import('../src/components/ui/index.jsx');
 const { money } = await import('../src/money.js');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -14,7 +15,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 async function render(View) {
   const view = document.createElement('div');
   document.body.appendChild(view);
-  await act(async () => { createRoot(view).render(<View />); });
+  await act(async () => { createRoot(view).render(<><UIHost /><View /></>); });
   return view;
 }
 
@@ -51,7 +52,6 @@ describe('tax in history and Z-reports', () => {
       { $id: 'r0', generated_at: '2026-12-01T22:00:00Z', type: 'GENERAL', total_orders_closed: 1, gross_revenue: 5, payment_breakdown: { cash: 5, card: 0 } },
     ] });
     api.merchantGoRequest.mockResolvedValue({ z_report_ticket: { type: 'GENERAL', status: 'SHIFT_CLOSED_SUCCESS', gross_revenue: 21.6, tax_collected: 2.98, net_sales: 18.62, payment_breakdown: { cash: 11.6, card: 10 } } });
-    window.confirm = vi.fn(() => true);
     const view = await render(ZReportsView);
 
     const rows = [...view.querySelectorAll('tbody tr')].map(row => row.textContent);
@@ -60,6 +60,7 @@ describe('tax in history and Z-reports', () => {
     expect(rows[1].match(/\u2014/g)).toHaveLength(4); // tax, net sales, discounts, tips
 
     await act(async () => { view.querySelector('button.btn-pos').click(); });
+    await act(async () => { view.querySelector('[role="dialog"] button[type="submit"]').click(); }); // confirm the Z-report
     expect(view.textContent).toContain(`Tax: ${money(2.98)}`);
     expect(view.textContent).toContain(`Net sales: ${money(18.62)}`);
   });

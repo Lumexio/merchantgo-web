@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { getSession } from './store/auth.js';
 import AppShell from './components/layout/AppShell.jsx';
 import SetupWizard from './components/SetupWizard.jsx';
+import { UIHost } from './components/ui/index.jsx';
 import LoginView from './views/auth/LoginView.jsx';
 import RegisterView from './views/auth/RegisterView.jsx';
 import ForgotPasswordView from './views/auth/ForgotPasswordView.jsx';
@@ -22,6 +23,8 @@ function RequireAuth({ children }) {
 
 export default function App() {
   return (
+    <>
+    <UIHost />
     <Routes>
       <Route path="/login" element={<LoginView />} />
       <Route path="/register" element={<RegisterView />} />
@@ -41,5 +44,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
+    </>
   );
 }
