@@ -8,12 +8,14 @@ vi.mock('../src/api/merchantgo.js', () => api);
 const { default: MenuView } = await import('../src/views/menu/MenuView.jsx');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The control a visible label names, as a person finds it.
+const labelled = (view, text) => [...view.querySelectorAll('label')].find(label => label.textContent.trim().startsWith(text))?.control;
 const change = (element, value) => {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(element, value);
   element.dispatchEvent(new Event('input', { bubbles: true }));
 };
 const button = (view, text) => [...view.querySelectorAll('button')].find(b => b.textContent.trim() === text);
-const input = (view, label) => view.querySelector(`input[aria-label="${label}"]`);
+const input = (view, label) => view.querySelector(`input[aria-label="${label}"]`) || labelled(view, label);
 
 async function render() {
   const view = document.createElement('div');

@@ -49,9 +49,9 @@ export default function AppBar({ onMenuToggle }) {
     gap: '6px',
     padding: '6px 10px',
     borderRadius: '999px',
-    border: '1px solid rgba(255,107,0,0.28)',
+    border: '1px solid rgba(var(--primary-rgb), 0.28)',
     backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)',
-    color: '#ffd2b5',
+    color: 'var(--text-main)',
     fontSize: '0.78rem',
     fontWeight: 700,
     whiteSpace: 'nowrap',
@@ -60,7 +60,7 @@ export default function AppBar({ onMenuToggle }) {
   return (
     <header style={{ borderBottom: '1px solid var(--border-glass)', padding: '12px 24px', backgroundColor: 'var(--header-bg)', backdropFilter: 'blur(16px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <button onClick={onMenuToggle} className="menu-toggle-btn">
+        <button onClick={onMenuToggle} className="menu-toggle-btn" aria-label={t.common.navigation}>
           <Menu size={20} />
         </button>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>

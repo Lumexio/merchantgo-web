@@ -28,6 +28,7 @@ export default {
     used: 'utilisés',
   },
   kds: {
+    newOrder: 'Nouvelle commande : {table}, {count} articles',
     updated: 'Commande modifiée',
     title: 'Écran cuisine',
     lockedTitle: "L'écran cuisine fait partie d'Overlord",
@@ -56,7 +57,7 @@ export default {
   orders: { title: 'Commandes en cours', noOrders: 'Aucune commande en cours.', voidAction: 'Annuler', voidPrompt: 'Pourquoi cette commande est-elle annulée ?' },
   receipt: { discount: 'Remise', totalPaid: 'Total payé', title: 'Reçu', show: 'Reçu', order: 'Commande', subtotal: 'Sous-total', taxIncluded: 'Taxe incluse', paidBy: 'Payé par', thanks: 'Merci !', print: 'Imprimer ou enregistrer en PDF' },
   discount: { action: 'Remise', title: 'Remise sur la commande', amount: 'Montant', percent: 'Pourcentage', value: 'Remise', reason: 'Motif', apply: 'Appliquer la remise' },
-  history: { title: 'Historique des commandes', filterLabel: 'Filtrer par date', empty: 'Aucune commande encaissée à cette date.', refundAction: 'Rembourser', refundPrompt: 'Pourquoi cette vente est-elle remboursée ?', reversalsTitle: 'Annulations et remboursements', colReason: 'Motif', colBy: 'Par', VOID: 'Annulation', REFUND: 'Remboursement' },
+  history: { title: 'Historique des commandes', filterLabel: 'À partir du', empty: 'Aucune commande encaissée à cette date.', refundAction: 'Rembourser', refundPrompt: 'Pourquoi cette vente est-elle remboursée ?', reversalsTitle: 'Annulations et remboursements', colReason: 'Motif', colBy: 'Par', VOID: 'Annulation', REFUND: 'Remboursement' },
   zreports: { discounts: 'Remises', tips: 'Pourboires', title: 'Rapports Z', triggerCorte: 'Lancer le rapport Z (clôture de caisse)', confirmCorte: 'Clôturer le service en cours et générer un rapport Z ? Cette action est irréversible.', noReports: 'Aucun rapport pour le moment.', voids: 'Annulations', refunds: 'Remboursements', generated: 'Rapport Z généré', generatedAt: 'Généré le', ordersClosed: 'Commandes clôturées' },
   staff: {
     location: 'Établissement',
@@ -137,5 +138,5 @@ export default {
   },
   profile: { title: 'Profil', plan: 'Plan', planLimits: 'Limites du plan', menuItems: 'Articles du menu', staff: 'Personnel', branches: 'Établissements', upgradeCta: 'Changer de plan', accountInfo: 'Informations du compte', manageSubscription: "Gérer l'abonnement", manageHint: 'Changez de plan, mettez à jour votre carte, téléchargez vos factures ou résiliez dans le portail Stripe.', ownerOnly: 'Seul le propriétaire du compte peut changer de plan.', current: 'Actuel', solo: 'Solo', team: 'Équipe', perMonth: '/mois', upgradeSolo: 'Passer en Solo', upgradeTeam: 'Passer en Équipe' },
   ui: { ok: 'OK' },
-  common: { editedBy: 'Modifiée par', tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
+  common: { navigation: 'Navigation', editedBy: 'Modifiée par', tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
 };

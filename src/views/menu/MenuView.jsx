@@ -3,6 +3,7 @@ import { money } from '../../money.js';
 import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom } from '../../api/merchantgo.js';
 import { branchKey, managesLocations } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
+import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
@@ -133,7 +134,7 @@ export default function MenuView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.menu.title}</h2>
+        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.menu.title}</h1>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto', gap: '6px' }}>
             <Plus size={16} /> {t.menu.addItem}
@@ -163,36 +164,32 @@ export default function MenuView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h3>
-            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
+            <h2 style={{ fontFamily: 'Outfit' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h2>
+            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
               {[
-                { key: 'name', placeholder: t.menu.name, type: 'text', required: true },
-                { key: 'category', placeholder: t.menu.category, type: 'text' },
-                { key: 'price', placeholder: t.menu.price, type: 'number' },
-              ].map(({ key, placeholder, type, required }) => (
-                <input
-                  key={key} type={type} placeholder={placeholder} aria-label={placeholder} value={form[key]} required={required}
-                  onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
-                  style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
-                />
+                { key: 'name', label: t.menu.name, type: 'text', required: true },
+                { key: 'category', label: t.menu.category, type: 'text' },
+                { key: 'price', label: t.menu.price, type: 'number' },
+              ].map(({ key, label, type, required }) => (
+                <Field key={key} label={label} type={type} value={form[key]} required={required} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))} />
               ))}
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 <input type="checkbox" checked={form.active} onChange={e => setForm(f => ({ ...f, active: e.target.checked }))} />
                 {t.common.active}
               </label>
             </div>
-            <textarea
-              placeholder={t.menu.notes}
-              aria-label={t.menu.notes}
-              value={form.notes}
-              onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-              rows={3}
-              style={{ width: '100%', backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', resize: 'vertical', outline: 'none', marginBottom: '16px' }}
-            />
+            <label className="ui-field" style={{ marginBottom: '16px' }}>{t.menu.notes}
+              <textarea
+                value={form.notes}
+                onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
+                rows={3}
+                style={{ width: '100%', backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', resize: 'vertical' }}
+              />
+            </label>
             <OptionGroupsEditor groups={form.option_groups} onChange={option_groups => setForm(f => ({ ...f, option_groups }))} t={t} />
             <div style={{ display: 'flex', gap: '12px' }}>
               <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>

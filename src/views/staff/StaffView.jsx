@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode, listTenantBranches } from '../../api/merchantgo.js';
 import { branchKey, managesLocations } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
+import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Link } from 'react-router-dom';
 import { Plus, X } from 'lucide-react';
@@ -97,7 +98,7 @@ export default function StaffView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.staff.title}</h2>
+        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.staff.title}</h1>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{staff.length} / {staffLimit}</span>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
@@ -130,37 +131,36 @@ export default function StaffView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ fontFamily: 'Outfit' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h3>
-            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><X size={20} /></button>
+            <h2 style={{ fontFamily: 'Outfit' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h2>
+            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '16px' }}>
             {usesPins ? t.staff.pinHint : t.staff.profileHint}
           </p>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <input
-              type="text" placeholder={t.staff.name} aria-label={t.staff.name} value={form.name} required
-              onChange={e => setForm(current => ({ ...current, name: e.target.value }))}
-              style={inputStyle}
-            />
-            <select value={form.role} aria-label={t.staff.colRole} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
-              style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
-              {assignableRoles.map(role => <option key={role} value={role}>{role}</option>)}
-            </select>
-            {branches.length > 1 && (
-              // ds-allow-native-select: same native select as the role field above
-              <select value={form.branchId || session?.selected_branch || session?.branch_id || ''} aria-label={t.staff.location} onChange={e => setForm(current => ({ ...current, branchId: e.target.value }))}
+            <Field label={t.staff.name} value={form.name} required onChange={e => setForm(current => ({ ...current, name: e.target.value }))} />
+            <label className="ui-field">{t.staff.colRole}
+              <select value={form.role} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
                 style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
-                {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+                {assignableRoles.map(role => <option key={role} value={role}>{role}</option>)}
               </select>
+            </label>
+            {branches.length > 1 && (
+              <label className="ui-field">{t.staff.location}
+                {/* ds-allow-native-select: same native select as the role field above */}
+                <select value={form.branchId || session?.selected_branch || session?.branch_id || ''} onChange={e => setForm(current => ({ ...current, branchId: e.target.value }))}
+                  style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
+                  {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+                </select>
+              </label>
             )}
             {usesPins && (
-              <input
+              <Field
+                label={editId ? t.staff.pinKeep : t.staff.pin}
                 type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{4}"
-                placeholder={editId ? t.staff.pinKeep : t.staff.pin} aria-label={editId ? t.staff.pinKeep : t.staff.pin}
                 value={form.pin}
                 onChange={e => setForm(current => ({ ...current, pin: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
-                style={inputStyle}
               />
             )}
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>

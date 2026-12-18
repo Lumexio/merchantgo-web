@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { requestPasswordReset, resetPassword } from '../../api/merchantgo.js';
+import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
 // ds-allow-hardcode:start -- same inline layout values as LoginView and RegisterView; this app has no spacing or size tokens yet.
 
-const inputStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '12px 16px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' };
 
 export default function ForgotPasswordView() {
   const { t } = useI18n();
@@ -48,11 +48,11 @@ export default function ForgotPasswordView() {
         )}
 
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={t.auth.email} aria-label={t.auth.email} required disabled={codeSent} style={inputStyle} />
+          <Field label={t.auth.email} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required disabled={codeSent} />
           {codeSent && (
             <>
-              <input type="text" value={code} onChange={e => setCode(e.target.value.toUpperCase())} placeholder={t.reset.code} aria-label={t.reset.code} required autoComplete="one-time-code" maxLength={8} style={{ ...inputStyle, letterSpacing: '0.2em' }} />
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder={t.reset.newPassword} aria-label={t.reset.newPassword} required minLength={8} autoComplete="new-password" style={inputStyle} />
+              <Field label={t.reset.code} value={code} onChange={e => setCode(e.target.value.toUpperCase())} required autoComplete="one-time-code" maxLength={8} style={{ textTransform: 'uppercase', letterSpacing: '0.2em' }} />
+              <Field label={t.reset.newPassword} type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" />
             </>
           )}
           <button type="submit" className="btn-pos" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>

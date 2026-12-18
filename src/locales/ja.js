@@ -28,6 +28,7 @@ export default {
     used: '使用中',
   },
   kds: {
+    newOrder: '新しい注文: {table}、{count} 品',
     updated: '変更された注文',
     title: 'キッチンディスプレイ',
     lockedTitle: 'キッチンディスプレイはOverlordプランの機能です',
@@ -56,7 +57,7 @@ export default {
   orders: { title: '進行中の注文', noOrders: '進行中の注文はありません。', voidAction: '取消', voidPrompt: 'この注文を取り消す理由を入力してください。' },
   receipt: { discount: '割引', totalPaid: 'お支払い合計', title: 'レシート', show: 'レシート', order: '注文', subtotal: '小計', taxIncluded: '内税', paidBy: '支払方法', thanks: 'ありがとうございました！', print: '印刷またはPDF保存' },
   discount: { action: '割引', title: '注文の割引', amount: '金額', percent: 'パーセント', value: '割引', reason: '理由', apply: '割引を適用' },
-  history: { title: '注文履歴', filterLabel: '日付で絞り込み', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
+  history: { title: '注文履歴', filterLabel: '開始日', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
   zreports: { discounts: '割引', tips: 'チップ', title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {
     location: '店舗',
@@ -137,5 +138,5 @@ export default {
   },
   profile: { title: 'プロフィール', plan: 'プラン', planLimits: 'プランの上限', menuItems: 'メニュー品目', staff: 'スタッフ', branches: '店舗', upgradeCta: 'プランをアップグレード', accountInfo: 'アカウント情報', manageSubscription: 'サブスクリプションを管理', manageHint: 'プランの変更、カードの更新、請求書のダウンロード、解約はStripeのポータルで行えます。', ownerOnly: 'プランを変更できるのはアカウントのオーナーのみです。', current: '現在のプラン', solo: '個人', team: 'チーム', perMonth: '/月', upgradeSolo: '個人プランにする', upgradeTeam: 'チームプランにする' },
   ui: { ok: 'OK' },
-  common: { editedBy: '変更者', tip: 'チップ', tax: "税", netSales: "純売上", logout: 'ログアウト', loading: '読み込み中…', error: 'エラー', save: '保存', cancel: 'キャンセル', close: '閉じる', plan: 'プラン', name: '名前', role: '役割', status: '状態', edit: '編集', active: '有効', inactive: '無効', order: '注文', items: '品目', server: '担当', time: '時刻', total: '合計', table: 'テーブル', payment: '支払い', type: '種類' },
+  common: { navigation: 'ナビゲーション', editedBy: '変更者', tip: 'チップ', tax: "税", netSales: "純売上", logout: 'ログアウト', loading: '読み込み中…', error: 'エラー', save: '保存', cancel: 'キャンセル', close: '閉じる', plan: 'プラン', name: '名前', role: '役割', status: '状態', edit: '編集', active: '有効', inactive: '無効', order: '注文', items: '品目', server: '担当', time: '時刻', total: '合計', table: 'テーブル', payment: '支払い', type: '種類' },
 };

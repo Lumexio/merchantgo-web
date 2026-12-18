@@ -18,6 +18,8 @@ const { default: BranchesView } = await import('../src/views/branches/BranchesVi
 const { money } = await import('../src/money.js');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The control a visible label names, as a person finds it.
+const labelled = (view, text) => [...view.querySelectorAll('label')].find(label => label.textContent.trim().startsWith(text))?.control;
 const branches = [{ branch_id: 'branch_root', name: 'Downtown' }, { branch_id: 'b2', name: 'Uptown' }];
 const owner = (plan = 'ENTERPRISE', role = 'OWNER') => ({
   id: 'o', name: 'Ana', role, plan, token: 't', branch_id: 'branch_root', settings: { currency: 'USD' },
@@ -93,8 +95,8 @@ describe('several locations', () => {
     const view = await render(<StaffView />);
     await act(async () => { button(view, 'Add Staff').click(); });
     await act(async () => {
-      change(view.querySelector('input[aria-label="Full name"]'), 'Lu');
-      change(view.querySelector('select[aria-label="Location"]'), 'b2');
+      change(labelled(view, 'Full name'), 'Lu');
+      change(labelled(view, 'Location'), 'b2');
     });
     await act(async () => { view.querySelector('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
     expect(api.createTenantStaff.mock.calls[0][0]).toMatchObject({ name: 'Lu', branchId: 'b2' });
