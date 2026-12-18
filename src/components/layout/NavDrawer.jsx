@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, ShoppingBag, MonitorPlay, Clock, FileText, Users, GitBranch, UtensilsCrossed, Settings, User } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, MonitorPlay, Clock, FileText, BarChart3, Users, GitBranch, UtensilsCrossed, Settings, User } from 'lucide-react';
 import { useI18n } from '../../locales/index.jsx';
 import { getSession, subscribeSession } from '../../store/auth.js';
 import { showsScreen } from '../../screens.js';
@@ -11,6 +11,7 @@ const NAV = [
   { to: '/kds', icon: MonitorPlay, key: 'kds' },
   { to: '/history', icon: Clock, key: 'history' },
   { to: '/zreports', icon: FileText, key: 'zreports' },
+  { to: '/reports', icon: BarChart3, key: 'reports' },
   { to: '/staff', icon: Users, key: 'staff' },
   { to: '/branches', icon: GitBranch, key: 'branches' },
   { to: '/menu', icon: UtensilsCrossed, key: 'menu' },

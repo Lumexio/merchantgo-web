@@ -738,6 +738,12 @@ export function copyMenuFrom(fromBranch) {
   return merchantGoRequest('/tenant/menu-items/copy', { method: 'POST', body: JSON.stringify({ fromBranch }) });
 }
 
+// Sales by item, category and hour; days and hours are read in this browser's time zone.
+export function salesReport(from, to) {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return merchantGoRequest(`/tenant/reports/sales?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&tz=${encodeURIComponent(tz)}`);
+}
+
 export function branchSalesReport(from) {
   return merchantGoRequest(`/tenant/reports/branches?from=${encodeURIComponent(from)}`);
 }
