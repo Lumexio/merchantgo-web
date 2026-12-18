@@ -87,7 +87,7 @@ export default {
     pinMissing: 'Non défini',
     empty: 'Aucun membre du personnel.',
   },
-  branches: { location: 'Établissement', report: 'Ventes par établissement', total: 'Tous les établissements', add: 'Ajouter un établissement', editTitle: "Modifier l'établissement", limitWarning: "Limite d'établissements atteinte pour votre plan.", name: "Nom de l'établissement", id: "ID de l'établissement", empty: 'Aucun établissement.' },
+  branches: { main: 'Établissement principal', location: 'Établissement', report: 'Ventes par établissement', total: 'Tous les établissements', add: 'Ajouter un établissement', editTitle: "Modifier l'établissement", limitWarning: "Limite d'établissements atteinte pour votre plan.", name: "Nom de l'établissement", empty: 'Aucun établissement.' },
   menu: { copyFrom: 'Copier le menu de', copy: 'Copier le menu', copied: 'Copiés', skipped: 'Ignorés', addons: 'Options', addonsHint: 'Choix payants comme la taille ou les suppléments. Le serveur ajoute leur prix à chaque commande.', groupName: 'Nom du groupe (ex. Taille)', required: 'Obligatoire', multiple: 'Le client peut en choisir plusieurs', removeGroup: 'Retirer le groupe', optionName: 'Option', optionPrice: 'Supplément', removeOption: "Retirer l'option", addOption: 'Ajouter une option', addGroup: "Ajouter un groupe d'options", title: 'Menu', addItem: 'Ajouter un article', editTitle: "Modifier l'article", limitWarning: "Limite d'articles atteinte pour votre plan. Passez à un plan supérieur pour en ajouter.", name: "Nom de l'article", category: 'Catégorie', price: 'Prix', notes: 'Notes sur les ingrédients (facultatif)', empty: 'Aucun article au menu pour le moment.' },
   settings: {
     tables: 'Tables', tablesHint: "Les serveurs choisissent ces tables dans l'app Android. Ajoutez une zone, comme Terrasse ou Bar, pour les regrouper.", tableName: 'Nom de la table', tableArea: 'Zone (facultatif)', addTable: 'Ajouter une table', removeTable: 'Retirer la table',
@@ -110,7 +110,7 @@ export default {
     themeOcean: 'Océan (sombre)',
     themeWarm: 'Chaleureux (clair)',
     googleDrive: 'Synchronisation Google Drive',
-    driveFreeOnly: 'La synchronisation Google Drive est réservée au plan Free.',
+    driveFreeOnly: "Les plans payants gardent votre menu et vos ventes sur les serveurs MerchantGo avec une sauvegarde quotidienne : Google Drive n'est pas nécessaire.",
     connectDrive: 'Connecter Google Drive',
     pushDrive: 'Envoyer vers Drive',
     pullDrive: 'Récupérer depuis Drive',
@@ -121,7 +121,7 @@ export default {
     snapshot: 'Instantané du catalogue',
     exportSnapshot: "Exporter l'instantané",
     exportSuccess: 'Instantané exporté.',
-    importSnapshot: "Aperçu d'un fichier d'instantané",
+    importSnapshot: "Aperçu d'un fichier de sauvegarde",
     clearPreview: "Effacer l'aperçu",
     mergePreview: 'Aperçu de la fusion',
     previewReady: 'Aperçu prêt',
@@ -138,5 +138,6 @@ export default {
   },
   profile: { title: 'Profil', plan: 'Plan', planLimits: 'Limites du plan', menuItems: 'Articles du menu', staff: 'Personnel', branches: 'Établissements', upgradeCta: 'Changer de plan', accountInfo: 'Informations du compte', manageSubscription: "Gérer l'abonnement", manageHint: 'Changez de plan, mettez à jour votre carte, téléchargez vos factures ou résiliez dans le portail Stripe.', ownerOnly: 'Seul le propriétaire du compte peut changer de plan.', current: 'Actuel', solo: 'Solo', team: 'Équipe', perMonth: '/mois', upgradeSolo: 'Passer en Solo', upgradeTeam: 'Passer en Équipe' },
   ui: { ok: 'OK' },
+  roles: { OWNER: 'Propriétaire', ADMIN: 'Administrateur', MANAGER: 'Gérant', CASHIER: 'Caissier', SERVER: 'Serveur' },
   common: { navigation: 'Navigation', editedBy: 'Modifiée par', tip: 'Pourboire', tax: "Taxes", netSales: "Ventes nettes", logout: 'Se déconnecter', loading: 'Chargement…', error: 'Erreur', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer', plan: 'Plan', name: 'Nom', role: 'Rôle', status: 'Statut', edit: 'Modifier', active: 'Actif', inactive: 'Inactif', order: 'Commande', items: 'Articles', server: 'Serveur', time: 'Heure', total: 'Total', table: 'Table', payment: 'Paiement', type: 'Type' },
 };

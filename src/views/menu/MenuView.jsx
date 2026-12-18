@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { money } from '../../money.js';
 import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom } from '../../api/merchantgo.js';
-import { branchKey, managesLocations } from '../../screens.js';
+import { branchKey, managesLocations, shownName } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
 import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
@@ -147,7 +147,7 @@ export default function MenuView() {
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t.menu.copyFrom}
             {/* ds-allow-native-select: same native select as the other Settings and menu fields */}
             <select value={copyFrom} onChange={e => setCopyFrom(e.target.value)} style={{ padding: '8px 10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}>
-              {otherBranches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+              {otherBranches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
             </select>
           </label>
           <button type="button" className="btn-secondary" onClick={handleCopy}>{t.menu.copy}</button>

@@ -15,3 +15,11 @@ export function managesLocations(session) {
 }
 
 export const branchKey = branch => branch.branch_id || branch.id || branch.$id;
+
+// One display name per plan, as merchantgo.store names them; the codes stay internal.
+export const PLAN_NAMES = { FREE: 'Free Solo Starter', PRO: 'MerchantGo Pro', ENTERPRISE: 'MerchantGo Overlord' };
+export const planName = code => PLAN_NAMES[code] || code || '';
+
+// Names the server stores in English until someone renames them (the express table, the first location),
+// shown in the app's language. Stored values stay as they are, so older registers and reports still match.
+export const shownName = (name, t) => ({ 'Express Counter': t.kds.counter, Main: t.branches.main }[name] || name);

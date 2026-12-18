@@ -60,7 +60,7 @@ export default {
   history: { title: 'История заказов', filterLabel: 'С даты', empty: 'За эту дату оплаченных заказов нет.', refundAction: 'Вернуть деньги', refundPrompt: 'Почему по этой продаже оформляется возврат?', reversalsTitle: 'Аннулирования и возвраты', colReason: 'Причина', colBy: 'Кто', VOID: 'Аннулирование', REFUND: 'Возврат' },
   zreports: { discounts: 'Скидки', tips: 'Чаевые', title: 'Z-отчёты', triggerCorte: 'Сформировать Z-отчёт (закрыть кассу)', confirmCorte: 'Закрыть текущую смену и сформировать Z-отчёт? Это действие нельзя отменить.', noReports: 'Отчётов пока нет.', voids: 'Аннулирования', refunds: 'Возвраты', generated: 'Z-отчёт сформирован', generatedAt: 'Сформирован', ordersClosed: 'Закрыто заказов' },
   staff: {
-    location: 'Точка',
+    location: 'Филиал',
     title: 'Персонал',
     soloNotice: 'Тариф «Один» — только для вас. Перейдите на тариф «Команда», чтобы добавить сотрудников с собственным PIN.',
     soloAction: 'Посмотреть тарифы',
@@ -87,7 +87,7 @@ export default {
     pinMissing: 'Не задан',
     empty: 'Сотрудников нет.',
   },
-  branches: { location: 'Точка', report: 'Продажи по точкам', total: 'Все точки', add: 'Добавить филиал', editTitle: 'Изменить филиал', limitWarning: 'Достигнут лимит филиалов для вашего тарифа.', name: 'Название филиала', id: 'ID филиала', empty: 'Филиалов нет.' },
+  branches: { main: 'Главный филиал', location: 'Филиал', report: 'Продажи по филиалам', total: 'Все филиалы', add: 'Добавить филиал', editTitle: 'Изменить филиал', limitWarning: 'Достигнут лимит филиалов для вашего тарифа.', name: 'Название филиала', empty: 'Филиалов нет.' },
   menu: { copyFrom: 'Скопировать меню из', copy: 'Скопировать меню', copied: 'Скопировано', skipped: 'Пропущено', addons: 'Дополнения', addonsHint: 'Платные варианты, например размер или добавки. Сервер прибавляет их цену к каждому заказу.', groupName: 'Название группы (например, Размер)', required: 'Обязательно', multiple: 'Можно выбрать несколько', removeGroup: 'Убрать группу', optionName: 'Вариант', optionPrice: 'Доплата', removeOption: 'Убрать вариант', addOption: 'Добавить вариант', addGroup: 'Добавить группу дополнений', title: 'Меню', addItem: 'Добавить позицию', editTitle: 'Изменить позицию', limitWarning: 'Достигнут лимит позиций меню для вашего тарифа. Перейдите на более высокий тариф, чтобы добавить больше.', name: 'Название позиции', category: 'Категория', price: 'Цена', notes: 'Заметки об ингредиентах (необязательно)', empty: 'В меню пока нет позиций.' },
   settings: {
     tables: 'Столы', tablesHint: 'Официанты выбирают эти столы в приложении для Android. Укажите зону, например Терраса или Бар, чтобы сгруппировать их.', tableName: 'Название стола', tableArea: 'Зона (необязательно)', addTable: 'Добавить стол', removeTable: 'Убрать стол',
@@ -110,7 +110,7 @@ export default {
     themeOcean: 'Океан (тёмная)',
     themeWarm: 'Тёплая (светлая)',
     googleDrive: 'Синхронизация с Google Drive',
-    driveFreeOnly: 'Синхронизация с Google Drive доступна только на тарифе Free.',
+    driveFreeOnly: 'Платные тарифы хранят меню и продажи на серверах MerchantGo с ежедневным резервным копированием, поэтому Google Drive не нужен.',
     connectDrive: 'Подключить Google Drive',
     pushDrive: 'Отправить в Drive',
     pullDrive: 'Загрузить из Drive',
@@ -121,7 +121,7 @@ export default {
     snapshot: 'Снимок каталога',
     exportSnapshot: 'Экспортировать снимок',
     exportSuccess: 'Снимок экспортирован.',
-    importSnapshot: 'Просмотреть файл снимка',
+    importSnapshot: 'Просмотреть файл резервной копии',
     clearPreview: 'Очистить просмотр',
     mergePreview: 'Предпросмотр объединения',
     previewReady: 'Предпросмотр готов',
@@ -138,5 +138,6 @@ export default {
   },
   profile: { title: 'Профиль', plan: 'Тариф', planLimits: 'Лимиты тарифа', menuItems: 'Позиции меню', staff: 'Персонал', branches: 'Филиалы', upgradeCta: 'Повысить тариф', accountInfo: 'Данные аккаунта', manageSubscription: 'Управлять подпиской', manageHint: 'Смените тариф, обновите карту, скачайте счета или отмените подписку на портале Stripe.', ownerOnly: 'Менять тариф может только владелец аккаунта.', current: 'Текущий', solo: 'Один', team: 'Команда', perMonth: '/мес.', upgradeSolo: 'Перейти на «Один»', upgradeTeam: 'Перейти на «Команда»' },
   ui: { ok: 'ОК' },
+  roles: { OWNER: 'Владелец', ADMIN: 'Администратор', MANAGER: 'Менеджер', CASHIER: 'Кассир', SERVER: 'Официант' },
   common: { navigation: 'Навигация', editedBy: 'Изменил', tip: 'Чаевые', tax: "Налог", netSales: "Чистые продажи", logout: 'Выйти', loading: 'Загрузка…', error: 'Ошибка', save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', plan: 'Тариф', name: 'Имя', role: 'Роль', status: 'Статус', edit: 'Изменить', active: 'Активен', inactive: 'Неактивен', order: 'Заказ', items: 'Позиции', server: 'Официант', time: 'Время', total: 'Итого', table: 'Стол', payment: 'Оплата', type: 'Тип' },
 };

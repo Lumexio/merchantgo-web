@@ -87,7 +87,7 @@ export default {
     pinMissing: '未設定',
     empty: 'スタッフがいません。',
   },
-  branches: { location: '店舗', report: '店舗別売上', total: '全店舗', add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', id: '店舗ID', empty: '店舗がありません。' },
+  branches: { main: '本店', location: '店舗', report: '店舗別売上', total: '全店舗', add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', empty: '店舗がありません。' },
   menu: { copyFrom: 'メニューのコピー元', copy: 'メニューをコピー', copied: 'コピー済み', skipped: 'スキップ', addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
   settings: {
     tables: 'テーブル', tablesHint: 'スタッフは Android アプリでこれらのテーブルを選びます。テラスやバーなどのエリアを追加するとまとめて表示されます。', tableName: 'テーブル名', tableArea: 'エリア（任意）', addTable: 'テーブルを追加', removeTable: 'テーブルを削除',
@@ -110,7 +110,7 @@ export default {
     themeOcean: 'オーシャン（ダーク）',
     themeWarm: 'ウォーム（ライト）',
     googleDrive: 'Google Drive同期',
-    driveFreeOnly: 'Google Drive同期はFreeプランでのみご利用いただけます。',
+    driveFreeOnly: '有料プランではメニューと売上を毎日バックアップされるMerchantGoのサーバーに保存するため、Google Driveは不要です。',
     connectDrive: 'Google Driveを接続',
     pushDrive: 'Driveに送信',
     pullDrive: 'Driveから取得',
@@ -121,7 +121,7 @@ export default {
     snapshot: 'カタログのスナップショット',
     exportSnapshot: 'スナップショットを書き出す',
     exportSuccess: 'スナップショットを書き出しました。',
-    importSnapshot: 'スナップショットファイルをプレビュー',
+    importSnapshot: 'バックアップファイルをプレビュー',
     clearPreview: 'プレビューを消去',
     mergePreview: '統合のプレビュー',
     previewReady: 'プレビューの準備ができました',
@@ -138,5 +138,6 @@ export default {
   },
   profile: { title: 'プロフィール', plan: 'プラン', planLimits: 'プランの上限', menuItems: 'メニュー品目', staff: 'スタッフ', branches: '店舗', upgradeCta: 'プランをアップグレード', accountInfo: 'アカウント情報', manageSubscription: 'サブスクリプションを管理', manageHint: 'プランの変更、カードの更新、請求書のダウンロード、解約はStripeのポータルで行えます。', ownerOnly: 'プランを変更できるのはアカウントのオーナーのみです。', current: '現在のプラン', solo: '個人', team: 'チーム', perMonth: '/月', upgradeSolo: '個人プランにする', upgradeTeam: 'チームプランにする' },
   ui: { ok: 'OK' },
+  roles: { OWNER: 'オーナー', ADMIN: '管理者', MANAGER: 'マネージャー', CASHIER: 'レジ係', SERVER: 'ホールスタッフ' },
   common: { navigation: 'ナビゲーション', editedBy: '変更者', tip: 'チップ', tax: "税", netSales: "純売上", logout: 'ログアウト', loading: '読み込み中…', error: 'エラー', save: '保存', cancel: 'キャンセル', close: '閉じる', plan: 'プラン', name: '名前', role: '役割', status: '状態', edit: '編集', active: '有効', inactive: '無効', order: '注文', items: '品目', server: '担当', time: '時刻', total: '合計', table: 'テーブル', payment: '支払い', type: '種類' },
 };

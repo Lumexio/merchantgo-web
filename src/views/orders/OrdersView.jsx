@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { money } from '../../money.js';
 import { merchantGoRequest, voidOrder } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
+import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import DiscountDialog from '../../components/DiscountDialog.jsx';
 import { askText } from '../../components/ui/index.jsx';
 
 export default function OrdersView() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const session = getSession();
   const canViewTotal = ['OWNER', 'ADMIN'].includes(session?.role);
   const canVoid = ['OWNER', 'ADMIN', 'MANAGER'].includes(session?.role);
@@ -73,14 +74,14 @@ export default function OrdersView() {
               {orders.map((order, i) => (
                 <tr key={order.$id || order.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
                   <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--primary)', fontSize: '0.8rem' }}>#{(order.$id || order.id || '').slice(-6)}</td>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{order.table || '—'}</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{shownName(order.table, t) || '—'}</td>
                   <td style={{ padding: '14px 20px' }}>
                     {Array.isArray(order.items) ? order.items.map(item => item.name || item).join(', ') : '—'}
                     {order.discount && <div style={{ color: 'var(--accent-success)', fontSize: '0.8rem', marginTop: '4px' }}>{t.discount.action} -{money(order.discount.amount)} ({order.discount.reason})</div>}
                     {order.edits?.length > 0 && <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }} title={order.edits.map(edit => `${edit.before.join(', ')} → ${edit.after.join(', ')}`).join('\n')}>{t.common.editedBy} {[...new Set(order.edits.map(edit => edit.by_name))].join(', ')} ({order.edits.length})</div>}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.waiter || '—'}</td>
-                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString() : '—'}</td>
+                  <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{order.created_at ? new Date(order.created_at).toLocaleTimeString(lang) : '—'}</td>
                   {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>}
                   {canVoid && (
                     <td style={{ padding: '14px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { listTenantBranches, createTenantBranch, updateTenantBranch, branchSalesReport } from '../../api/merchantgo.js';
 import { money } from '../../money.js';
-import { managesLocations } from '../../screens.js';
+import { managesLocations, shownName } from '../../screens.js';
 
 /** Sales per location and in total since a day; owners and admins on a plan with several locations. */
 function BranchReport({ t }) {
@@ -47,7 +47,7 @@ function BranchReport({ t }) {
             </tr>
           </thead>
           <tbody>
-            {report.branches.map(branch => row(branch.name, branch))}
+            {report.branches.map(branch => row(shownName(branch.name, t), branch))}
             {row(t.branches.total, report.total, true)}
           </tbody>
         </table>
@@ -170,7 +170,6 @@ export default function BranchesView() {
             <thead style={{ backgroundColor: 'var(--glass-overlay)' }}>
               <tr style={{ color: 'var(--text-muted)' }}>
                 <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.common.name}</th>
-                <th style={{ padding: '14px 20px', textAlign: 'left', fontWeight: 600 }}>{t.branches.id}</th>
                 <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.status}</th>
                 {isAdmin && <th style={{ padding: '14px 20px', textAlign: 'center', fontWeight: 600 }}>{t.common.edit}</th>}
               </tr>
@@ -178,8 +177,7 @@ export default function BranchesView() {
             <tbody>
               {branches.map((branch, i) => (
                 <tr key={branch.$id || branch.id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{branch.name}</td>
-                  <td style={{ padding: '14px 20px', fontFamily: 'monospace', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{branch.$id || branch.id || branch.branch_id}</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{shownName(branch.name, t)}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>
                     <span style={{ color: branch.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
                       {branch.active !== false ? t.common.active : t.common.inactive}

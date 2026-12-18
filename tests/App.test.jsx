@@ -27,7 +27,7 @@ describe('MerchantGo Web Client Smoke & Auth Suite', () => {
       );
     }).not.toThrow();
 
-    expect(html).toContain('MERCHANT');
+    expect(html).toContain('Merchant');
     expect(html).toContain('Admin Portal');
   });
 

@@ -8,6 +8,7 @@ import {
 } from '../../api/merchantgo.js';
 import { getSession, subscribeSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
+import { planName } from '../../screens.js';
 
 const formatCurrency = money;
 
@@ -101,7 +102,7 @@ function DriveAlert({ onConnect, t }) {
 }
 
 export default function DashboardView() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [sessionStamp, setSessionStamp] = useState(0);
   const [dashboard, setDashboard] = useState(null);
   const [drive, setDrive] = useState(null);
@@ -207,7 +208,7 @@ export default function DashboardView() {
                 <tbody>
                   {dashboard.recentReports.map((report, index) => (
                     <tr key={report.$id || `${report.generated_at || 'report'}-${index}`} style={{ borderTop: '1px solid var(--border-glass)' }}>
-                      <td style={{ padding: '10px 0' }}>{report.generated_at ? new Date(report.generated_at).toLocaleString() : '—'}</td>
+                      <td style={{ padding: '10px 0' }}>{report.generated_at ? new Date(report.generated_at).toLocaleString(lang) : '—'}</td>
                       <td style={{ padding: '10px 0', color: 'var(--primary)' }}>{report.type || 'Z'}</td>
                       <td style={{ padding: '10px 0', textAlign: 'center' }}>{report.total_orders_closed ?? '—'}</td>
                       <td style={{ padding: '10px 0', textAlign: 'right', fontWeight: 700 }}>{report.gross_revenue != null ? formatCurrency(report.gross_revenue) : '—'}</td>
@@ -221,7 +222,7 @@ export default function DashboardView() {
           {/* SaaS Capacity Limits (Ponytail mode: native progress) */}
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginTop: '24px' }}>
             <div className="glass-panel" style={{ flex: 1, minWidth: '260px' }}>
-              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', session?.plan || '')}</h2>
+              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', planName(session?.plan))}</h2>
               <progress 
                 value={dashboard?.menuItemCount || 0} 
                 max={session?.plan === 'FREE' ? 25 : session?.plan === 'PRO' ? 100 : 250} 

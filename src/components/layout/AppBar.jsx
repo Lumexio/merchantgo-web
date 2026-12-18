@@ -10,7 +10,7 @@ import {
   subscribeSession,
 } from '../../store/auth.js';
 import { listTenantBranches, logoutAppwriteSession } from '../../api/merchantgo.js';
-import { branchKey, managesLocations } from '../../screens.js';
+import { branchKey, managesLocations, planName, shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Menu } from 'lucide-react';
 
@@ -42,7 +42,8 @@ export default function AppBar({ onMenuToggle }) {
   const selectedTenant = getSelectedTenant(session);
   const tenantOptions = Array.isArray(session?.tenants) ? session.tenants : [];
   const showTenantSelect = !session?.session_temporary && tenantOptions.length > 1;
-  const tenantLabel = selectedTenant?.name || session?.tenant_name || session?.tenant_id;
+  // The business, by its name; the tenant id is internal.
+  const tenantLabel = selectedTenant?.name || session?.tenant_name || session?.settings?.business_name;
   const tenantChipStyle = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -64,9 +65,9 @@ export default function AppBar({ onMenuToggle }) {
           <Menu size={20} />
         </button>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-          {session?.name} <span style={{ color: 'var(--primary)', fontWeight: 700 }}>({session?.role})</span>
+          {session?.name} <span style={{ color: 'var(--primary)', fontWeight: 700 }}>({t.roles[session?.role] || session?.role})</span>
           {' · '}
-          <span style={{ color: 'var(--text-muted)' }}>{t.common.plan}: <strong style={{ color: 'var(--text-main)' }}>{session?.plan}</strong></span>
+          <span style={{ color: 'var(--text-muted)' }}>{t.common.plan}: <strong style={{ color: 'var(--text-main)' }}>{planName(session?.plan)}</strong></span>
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
@@ -75,12 +76,12 @@ export default function AppBar({ onMenuToggle }) {
             {t.branches.location}
             {/* ds-allow-native-select: matches the business switcher beside it */}
             <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} style={{ minWidth: '140px', padding: '7px 10px', borderRadius: '10px', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)', fontSize: '0.82rem' }}>
-              {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{branch.name}</option>)}
+              {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
             </select>
           </label>
         )}
         {!session?.session_temporary && tenantLabel && !showTenantSelect && (
-          <span style={tenantChipStyle} title={session?.tenant_id}>
+          <span style={tenantChipStyle}>
             {tenantLabel}
           </span>
         )}

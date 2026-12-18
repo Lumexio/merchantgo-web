@@ -6,7 +6,7 @@ import { useI18n } from '../../locales/index.jsx';
 import { ask } from '../../components/ui/index.jsx';
 
 export default function ZReportsView() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const session = getSession();
   const isAdmin = ['OWNER', 'ADMIN'].includes(session?.role);
   const [reports, setReports] = useState([]);
@@ -79,7 +79,7 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.tips}: </span><strong>{money(ticket.tips?.total || 0)} ({t.dashboard.cash} {money(ticket.tips?.cash || 0)}, {t.dashboard.card} {money(ticket.tips?.card || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} ({money(ticket.voids?.total || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.refunds}: </span><strong>{ticket.refunds?.count ?? 0} ({money(ticket.refunds?.total || 0)})</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.generatedAt}: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString() : '—'}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.generatedAt}: </span><strong>{ticket.generated_at ? new Date(ticket.generated_at).toLocaleString(lang) : '—'}</strong></div>
           </div>
         </div>
       )}
@@ -110,7 +110,7 @@ export default function ZReportsView() {
             <tbody>
               {reports.map((report, i) => (
                 <tr key={report.$id || i} style={{ borderTop: '1px solid var(--border-glass)' }}>
-                  <td style={{ padding: '14px 20px' }}>{report.generated_at ? new Date(report.generated_at).toLocaleString() : '—'}</td>
+                  <td style={{ padding: '14px 20px' }}>{report.generated_at ? new Date(report.generated_at).toLocaleString(lang) : '—'}</td>
                   <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 600 }}>{report.type || 'GENERAL'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>{report.total_orders_closed ?? '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-success)' }}>{report.payment_breakdown?.cash != null ? money(report.payment_breakdown.cash) : '—'}</td>
