@@ -152,6 +152,15 @@ export default function DashboardView() {
   return (
     <div>
       <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '24px' }}>{t.dashboard.title}</h1>
+      {session?.role === 'OWNER' && session?.email_verified === false && (
+        <div role="status" className="glass-panel" style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div>
+            <p style={{ fontFamily: 'Outfit', fontWeight: 700, marginBottom: '6px' }}>{t.account.unconfirmed}</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{t.account.unconfirmedBody.replace('{email}', session.email || '')}</p>
+          </div>
+          <Link to="/profile#security" className="btn-pos" style={{ textDecoration: 'none' }}>{t.account.openProfile}</Link>
+        </div>
+      )}
       {session?.plan === 'FREE' && drive?.connected === false && (
         <DriveAlert
           t={t}
