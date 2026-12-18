@@ -137,6 +137,7 @@ export default {
     incoming: '取り込み',
     collections: { menuItems: 'メニュー品目', branches: '店舗', staffProfiles: 'スタッフ情報', closedShiftOrders: '締めたシフトの注文', closedShifts: '締めたシフト', zReports: 'Zレポート' },
   },
+  account: { security: "アカウントのセキュリティ", unconfirmed: "メールアドレスを確認してください", unconfirmedBody: "{email} に確認コードを送信しました。プランのアップグレードには確認済みのメールが必要です。", code: "確認コード", confirm: "メールを確認", resend: "新しいコードを送信", resent: "新しいコードを送信しました。", confirmed: "メールアドレスを確認しました。", changePassword: "パスワードを変更", current: "現在のパスワード", new: "新しいパスワード（8文字以上）", repeat: "新しいパスワード（確認）", mismatch: "新しいパスワードが一致しません。", save: "パスワードを変更", saved: "パスワードを変更しました。", confirmFirst: "アップグレードの前にメールアドレスを確認してください。受信したコードを「アカウントのセキュリティ」に入力してください。", openProfile: "プロフィールを開く" },
   profile: { title: 'プロフィール', plan: 'プラン', planLimits: 'プランの上限', menuItems: 'メニュー品目', staff: 'スタッフ', branches: '店舗', upgradeCta: 'プランをアップグレード', accountInfo: 'アカウント情報', manageSubscription: 'サブスクリプションを管理', manageHint: 'プランの変更、カードの更新、請求書のダウンロード、解約はStripeのポータルで行えます。', ownerOnly: 'プランを変更できるのはアカウントのオーナーのみです。', current: '現在のプラン', solo: '個人', team: 'チーム', perMonth: '/月', upgradeSolo: '個人プランにする', upgradeTeam: 'チームプランにする' },
   ui: { ok: 'OK' },
   roles: { OWNER: 'オーナー', ADMIN: '管理者', MANAGER: 'マネージャー', CASHIER: 'レジ係', SERVER: 'ホールスタッフ' },

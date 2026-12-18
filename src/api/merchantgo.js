@@ -854,6 +854,19 @@ export async function importTenantSnapshot(snapshotValue, dryRun, resolutions = 
 }
 
 // The server takes the account from the session and fixes the return address.
+// The signed-in owner's account: confirm the email with the emailed code, ask for a new one, change the password.
+export function verifyEmail(code) {
+  return merchantGoRequest('/auth/verify-email', { method: 'POST', body: JSON.stringify({ code }) });
+}
+
+export function resendVerification() {
+  return merchantGoRequest('/auth/resend-verification', { method: 'POST' });
+}
+
+export function changePassword(currentPassword, newPassword) {
+  return merchantGoRequest('/auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) });
+}
+
 export function createCheckoutSession(targetPlan, targetAccountType = 'solo') {
   return merchantGoRequest('/billing/checkout-session', {
     method: 'POST',

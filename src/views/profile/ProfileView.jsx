@@ -3,6 +3,7 @@ import { getSession } from '../../store/auth.js';
 import { listTenantMenuItems, listTenantStaff, listTenantBranches, createCheckoutSession, createPortalSession, refreshPlan } from '../../api/merchantgo.js';
 import { useI18n } from '../../locales/index.jsx';
 import PlanBadge from '../../components/ui/PlanBadge.jsx';
+import AccountSecurity from '../../components/AccountSecurity.jsx';
 import { planName } from '../../screens.js';
 
 // Brand names stay in English; prices are the live Stripe prices.
@@ -67,7 +68,7 @@ export default function ProfileView() {
         window.location.href = res.checkout_url;
       }
     } catch (err) {
-      setBillingError(err.message);
+      setBillingError(err.message === 'EMAIL_NOT_VERIFIED' ? t.account.confirmFirst : err.message);
     }
   };
 
@@ -102,6 +103,8 @@ export default function ProfileView() {
           </div>
         </div>
       </div>
+
+      {isOwner && !session?.session_temporary && <AccountSecurity session={session} onChange={setSessionState} />}
 
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
