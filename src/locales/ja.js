@@ -1,5 +1,5 @@
 export default {
-  nav: { dashboard: 'ダッシュボード', orders: '注文', kds: 'キッチンディスプレイ', history: '履歴', zreports: 'Zレポート', staff: 'スタッフ', branches: '店舗', menu: 'メニュー', settings: '設定', profile: 'プロフィール' },
+  nav: { dashboard: 'ダッシュボード', orders: '注文', kds: 'キッチンディスプレイ', history: '履歴', reports: "レポート", zreports: 'Zレポート', staff: 'スタッフ', branches: '店舗', menu: 'メニュー', settings: '設定', profile: 'プロフィール' },
   auth: { agreeStart: 'アカウントを作成すると、', terms: '利用規約', agreeAnd: 'と', privacy: 'プライバシーポリシーに同意したことになります', signIn: 'ログイン', register: 'アカウント作成', email: 'メールアドレス', password: 'パスワード', businessName: '店舗名またはオーナー名', soloFoodTruck: '個人フードトラック', multiStationBar: '複数ステーションのバー', ownerAccount: 'オーナーアカウント', staffPin: 'スタッフPIN', pinPlaceholder: '4桁のPIN', submit: '続ける', loggingIn: 'ログイン中…', registering: 'アカウント作成中…', adminPortal: '管理ポータル', noAccount: 'アカウントをお持ちでない方', haveAccount: 'すでにアカウントをお持ちの方' },
   reset: { forgot: 'パスワードをお忘れの方', title: 'パスワードの再設定', intro: 'MerchantGoアカウントのメールアドレスを入力すると、再設定コードをお送りします。', codeSent: 'そのメールアドレスのアカウントがあれば、コードをお送りしました。新しいパスワードと一緒に入力してください。有効期限は30分です。', sendCode: 'コードを送信', code: '再設定コード', newPassword: '新しいパスワード（8文字以上）', save: '保存してログイン', back: 'ログインに戻る' },
   dashboard: {
@@ -58,6 +58,7 @@ export default {
   receipt: { discount: '割引', totalPaid: 'お支払い合計', title: 'レシート', show: 'レシート', order: '注文', subtotal: '小計', taxIncluded: '内税', paidBy: '支払方法', thanks: 'ありがとうございました！', print: '印刷またはPDF保存' },
   discount: { action: '割引', title: '注文の割引', amount: '金額', percent: 'パーセント', value: '割引', reason: '理由', apply: '割引を適用' },
   history: { title: '注文履歴', filterLabel: '開始日', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
+  reports: { title: "売上レポート", from: "開始日", to: "終了日", orders: "注文数", gross: "総売上", byItem: "商品別", byCategory: "カテゴリー別", byHour: "時間帯別", item: "商品", category: "カテゴリー", qty: "数量", sales: "売上", hour: "時間", export: "CSVを書き出す", empty: "この期間の売上はありません。", uncategorized: "カテゴリーなし", note: "売上は税と割引を含み、チップは含みません。時間はこの端末のタイムゾーン（{zone}）です。", range: "開始日は終了日と同じか、それより前にしてください。" },
   zreports: { discounts: '割引', tips: 'チップ', title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {
     location: '店舗',

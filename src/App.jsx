@@ -17,6 +17,7 @@ import BranchesView from './views/branches/BranchesView.jsx';
 import MenuView from './views/menu/MenuView.jsx';
 import SettingsView from './views/settings/SettingsView.jsx';
 import ProfileView from './views/profile/ProfileView.jsx';
+import ReportsView from './views/reports/ReportsView.jsx';
 import { useI18n } from './locales/index.jsx';
 
 function RequireAuth({ children }) {
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="kds" element={<KDSView />} />
         <Route path="history" element={<HistoryView />} />
         <Route path="zreports" element={<ZReportsView />} />
+        <Route path="reports" element={<ReportsView />} />
         <Route path="staff" element={<StaffView />} />
         <Route path="branches" element={<BranchesView />} />
         <Route path="menu" element={<MenuView />} />
