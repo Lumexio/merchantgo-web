@@ -61,7 +61,7 @@ function SalesBars({ title, items, emptyLabel, accent }) {
 
   return (
     <div className="glass-panel" style={{ flex: 1, minWidth: '260px' }}>
-      <h3 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{title}</h3>
+      <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{title}</h2>
       {items.length === 0 || max === 0 ? (
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{emptyLabel}</p>
       ) : (
@@ -150,7 +150,7 @@ export default function DashboardView() {
 
   return (
     <div>
-      <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '24px' }}>{t.dashboard.title}</h2>
+      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '24px' }}>{t.dashboard.title}</h1>
       {session?.plan === 'FREE' && drive?.connected === false && (
         <DriveAlert
           t={t}
@@ -172,7 +172,7 @@ export default function DashboardView() {
 
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '24px' }}>
             <div className="glass-panel" style={{ minWidth: '260px', flex: '0 0 280px' }}>
-              <h3 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.salesMix}</h3>
+              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.salesMix}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <PaymentDonut label={t.dashboard.cash} value={cash} total={paymentTotal} stroke="var(--primary)" progress={paymentTotal > 0 ? cash / paymentTotal : 0} />
                 <PaymentDonut label={t.dashboard.card} value={card} total={paymentTotal} stroke="#5aa9ff" progress={paymentTotal > 0 ? card / paymentTotal : 0} />
@@ -194,7 +194,7 @@ export default function DashboardView() {
 
           {Array.isArray(dashboard?.recentReports) && dashboard.recentReports.length > 0 && (
             <div className="glass-panel">
-              <h3 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem' }}>{t.dashboard.recentReports}</h3>
+              <h2 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem' }}>{t.dashboard.recentReports}</h2>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
@@ -221,7 +221,7 @@ export default function DashboardView() {
           {/* SaaS Capacity Limits (Ponytail mode: native progress) */}
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginTop: '24px' }}>
             <div className="glass-panel" style={{ flex: 1, minWidth: '260px' }}>
-              <h3 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', session?.plan || '')}</h3>
+              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', session?.plan || '')}</h2>
               <progress 
                 value={dashboard?.menuItemCount || 0} 
                 max={session?.plan === 'FREE' ? 25 : session?.plan === 'PRO' ? 100 : 250} 

@@ -28,6 +28,7 @@ export default {
     used: 'использовано',
   },
   kds: {
+    newOrder: 'Новый заказ: {table}, позиций: {count}',
     updated: 'Заказ изменён',
     title: 'Экран кухни',
     lockedTitle: 'Экран кухни входит в тариф Overlord',
@@ -56,7 +57,7 @@ export default {
   orders: { title: 'Открытые заказы', noOrders: 'Открытых заказов нет.', voidAction: 'Аннулировать', voidPrompt: 'Почему этот заказ аннулируется?' },
   receipt: { discount: 'Скидка', totalPaid: 'Всего оплачено', title: 'Чек', show: 'Чек', order: 'Заказ', subtotal: 'Подытог', taxIncluded: 'Включая налог', paidBy: 'Оплата', thanks: 'Спасибо!', print: 'Печать или PDF' },
   discount: { action: 'Скидка', title: 'Скидка на заказ', amount: 'Сумма', percent: 'Процент', value: 'Скидка', reason: 'Причина', apply: 'Применить скидку' },
-  history: { title: 'История заказов', filterLabel: 'Фильтр по дате', empty: 'За эту дату оплаченных заказов нет.', refundAction: 'Вернуть деньги', refundPrompt: 'Почему по этой продаже оформляется возврат?', reversalsTitle: 'Аннулирования и возвраты', colReason: 'Причина', colBy: 'Кто', VOID: 'Аннулирование', REFUND: 'Возврат' },
+  history: { title: 'История заказов', filterLabel: 'С даты', empty: 'За эту дату оплаченных заказов нет.', refundAction: 'Вернуть деньги', refundPrompt: 'Почему по этой продаже оформляется возврат?', reversalsTitle: 'Аннулирования и возвраты', colReason: 'Причина', colBy: 'Кто', VOID: 'Аннулирование', REFUND: 'Возврат' },
   zreports: { discounts: 'Скидки', tips: 'Чаевые', title: 'Z-отчёты', triggerCorte: 'Сформировать Z-отчёт (закрыть кассу)', confirmCorte: 'Закрыть текущую смену и сформировать Z-отчёт? Это действие нельзя отменить.', noReports: 'Отчётов пока нет.', voids: 'Аннулирования', refunds: 'Возвраты', generated: 'Z-отчёт сформирован', generatedAt: 'Сформирован', ordersClosed: 'Закрыто заказов' },
   staff: {
     location: 'Точка',
@@ -137,5 +138,5 @@ export default {
   },
   profile: { title: 'Профиль', plan: 'Тариф', planLimits: 'Лимиты тарифа', menuItems: 'Позиции меню', staff: 'Персонал', branches: 'Филиалы', upgradeCta: 'Повысить тариф', accountInfo: 'Данные аккаунта', manageSubscription: 'Управлять подпиской', manageHint: 'Смените тариф, обновите карту, скачайте счета или отмените подписку на портале Stripe.', ownerOnly: 'Менять тариф может только владелец аккаунта.', current: 'Текущий', solo: 'Один', team: 'Команда', perMonth: '/мес.', upgradeSolo: 'Перейти на «Один»', upgradeTeam: 'Перейти на «Команда»' },
   ui: { ok: 'ОК' },
-  common: { editedBy: 'Изменил', tip: 'Чаевые', tax: "Налог", netSales: "Чистые продажи", logout: 'Выйти', loading: 'Загрузка…', error: 'Ошибка', save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', plan: 'Тариф', name: 'Имя', role: 'Роль', status: 'Статус', edit: 'Изменить', active: 'Активен', inactive: 'Неактивен', order: 'Заказ', items: 'Позиции', server: 'Официант', time: 'Время', total: 'Итого', table: 'Стол', payment: 'Оплата', type: 'Тип' },
+  common: { navigation: 'Навигация', editedBy: 'Изменил', tip: 'Чаевые', tax: "Налог", netSales: "Чистые продажи", logout: 'Выйти', loading: 'Загрузка…', error: 'Ошибка', save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', plan: 'Тариф', name: 'Имя', role: 'Роль', status: 'Статус', edit: 'Изменить', active: 'Активен', inactive: 'Неактивен', order: 'Заказ', items: 'Позиции', server: 'Официант', time: 'Время', total: 'Итого', table: 'Стол', payment: 'Оплата', type: 'Тип' },
 };

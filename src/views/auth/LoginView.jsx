@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginAppwriteUser } from '../../api/merchantgo.js';
+import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
 export default function LoginView() {
@@ -41,16 +42,8 @@ export default function LoginView() {
         )}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <input
-            type="email" value={email} onChange={e => setEmail(e.target.value)}
-            placeholder={t.auth.email} required
-            style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '12px 16px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
-          />
-          <input
-            type="password" value={password} onChange={e => setPassword(e.target.value)}
-            placeholder={t.auth.password} required
-            style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '12px 16px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' }}
-          />
+          <Field label={t.auth.email} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
+          <Field label={t.auth.password} type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
           <button type="submit" className="btn-pos" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
             {loading ? t.auth.loggingIn : t.auth.signIn}
           </button>

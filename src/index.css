@@ -10,6 +10,9 @@
   --primary: #ff6b00;
   /* Text on primary buttons: light text on the bright primaries measured 2.57:1; this is 7.36:1 on #ff6b00, ~8:1 on #00a8ff. */
   --on-primary: #0b0b0f;
+  --on-success: #000000;
+  /* Card payments, told apart from cash by colour and by their label. */
+  --accent-card: #4db8ff;
   --primary-hover: #ff852e;
   --accent-error: #ff8585;
   --accent-success: #00ff66;
@@ -90,16 +93,20 @@ h1, h2, h3, h4, h5 {
 }
 
 [data-theme="light-default"] {
-  --primary-rgb: 255, 107, 0;
+  --primary-rgb: 168, 64, 14;
   --nav-bg: rgba(240, 242, 245, 0.97);
   --header-bg: rgba(255, 255, 255, 0.95);
   --glass-overlay: rgba(0, 0, 0, 0.05);
   --glass-overlay-hover: rgba(0, 0, 0, 0.1);
   --bg-input: rgba(255, 255, 255, 0.6);
-  --primary: #ff6b00;
-  --primary-hover: #ff852e;
-  --accent-error: #ff4d4d;
-  --accent-success: #00cc52;
+  /* Darker brand orange, green and red so they read as text on light surfaces (6.2:1, 5.4:1, 5.5:1 on white). */
+  --primary: #a8400e;
+  --on-primary: #ffffff;
+  --on-success: #ffffff;
+  --accent-card: #1565c0;
+  --primary-hover: #8a340b;
+  --accent-error: #c62828;
+  --accent-success: #047857;
   --bg-dark: #f0f2f5;
   --bg-card: rgba(255, 255, 255, 0.85);
   --border-glass: rgba(0, 0, 0, 0.08);
@@ -126,16 +133,20 @@ h1, h2, h3, h4, h5 {
 }
 
 [data-theme="light-warm"] {
-  --primary-rgb: 255, 107, 0;
+  --primary-rgb: 168, 64, 14;
   --nav-bg: rgba(255, 253, 245, 0.97);
   --header-bg: rgba(255, 255, 255, 0.95);
   --glass-overlay: rgba(0, 0, 0, 0.05);
   --glass-overlay-hover: rgba(0, 0, 0, 0.1);
   --bg-input: rgba(255, 255, 255, 0.6);
-  --primary: #ff6b00;
-  --primary-hover: #e66000;
-  --accent-error: #ff4d4d;
-  --accent-success: #00cc52;
+  /* Darker brand orange, green and red so they read as text on light surfaces (6.2:1, 5.4:1, 5.5:1 on white). */
+  --primary: #a8400e;
+  --on-primary: #ffffff;
+  --on-success: #ffffff;
+  --accent-card: #1565c0;
+  --primary-hover: #8a340b;
+  --accent-error: #c62828;
+  --accent-success: #047857;
   --bg-dark: #fffdf5;
   --bg-card: rgba(255, 252, 240, 0.85);
   --border-glass: rgba(0, 0, 0, 0.08);
@@ -200,6 +211,15 @@ body {
   --radius-ui: 14px;
   --z-dialog: 1000;
   --z-toast: 1100;
+}
+
+/* Checkboxes and radios at the 24 px minimum target (WCAG 2.5.8); the browser default is 13 px. */
+input[type="checkbox"],
+input[type="radio"] {
+  inline-size: 24px;
+  block-size: 24px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
 }
 
 /* One visible focus ring for every control; the text colour contrasts with the page in every theme. */
@@ -309,4 +329,14 @@ select:disabled {
   color: var(--text-main);
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

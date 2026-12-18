@@ -37,7 +37,7 @@ export default function NavDrawer({ isOpen, onClose }) {
           style={({ isActive }) => ({
             display: 'flex', alignItems: 'center', gap: '12px',
             padding: '12px 20px', textDecoration: 'none',
-            color: isActive ? 'var(--primary)' : 'var(--text-muted)',
+            color: isActive ? 'var(--text-main)' : 'var(--text-muted)',
             backgroundColor: isActive ? 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)' : 'transparent',
             borderLeft: isActive ? '3px solid var(--primary)' : '3px solid transparent',
             fontWeight: isActive ? 700 : 500, fontSize: '0.9rem',

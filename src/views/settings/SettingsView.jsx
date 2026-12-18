@@ -131,7 +131,7 @@ export default function SettingsView() {
 
   return (
     <div style={{ maxWidth: '780px' }}>
-      <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '32px' }}>{t.settings.title}</h2>
+      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '32px' }}>{t.settings.title}</h1>
 
       <div className="glass-panel" style={sectionStyle}>
         <p style={labelStyle}>{t.settings.language}</p>
@@ -241,7 +241,7 @@ export default function SettingsView() {
 
           {mergePreview.conflicts?.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <p style={{ color: '#ffb366', fontWeight: 700 }}>{t.settings.conflictsFound.replace('{count}', String(mergePreview.conflicts.length))}</p>
+              <p style={{ color: 'var(--primary)', fontWeight: 700 }}>{t.settings.conflictsFound.replace('{count}', String(mergePreview.conflicts.length))}</p>
               {mergePreview.conflicts.map((conflict) => (
                 <div key={conflict.key} style={{ border: '1px solid rgba(255,107,0,0.22)', borderRadius: '12px', padding: '14px 16px', backgroundColor: 'rgba(255,107,0,0.06)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '8px' }}>

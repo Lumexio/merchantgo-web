@@ -82,10 +82,10 @@ export default function ProfileView() {
 
   return (
     <div style={{ maxWidth: '640px' }}>
-      <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '32px' }}>{t.profile.title}</h2>
+      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '32px' }}>{t.profile.title}</h1>
 
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
-        <h3 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.accountInfo}</h3>
+        <h2 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.accountInfo}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--text-muted)' }}>{t.common.name}</span>
@@ -104,7 +104,7 @@ export default function ProfileView() {
 
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <h3 style={{ fontFamily: 'Outfit', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.planLimits}</h3>
+          <h2 style={{ fontFamily: 'Outfit', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.planLimits}</h2>
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {isPaid && <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{session?.entitlements?.accountType === 'solo' ? t.profile.solo : t.profile.team}</span>}
             <PlanBadge plan={session?.plan || 'FREE'} />
@@ -126,7 +126,7 @@ export default function ProfileView() {
       </div>
 
       <div className="glass-panel" style={{ marginBottom: '24px' }}>
-        <h3 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.plan}</h3>
+        <h2 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.profile.plan}</h2>
         {billingError && <p role="alert" style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{billingError}</p>}
         {!isOwner && <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '12px' }}>{t.profile.ownerOnly}</p>}
         {isOwner && isPaid && (

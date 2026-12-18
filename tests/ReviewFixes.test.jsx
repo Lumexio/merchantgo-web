@@ -53,9 +53,12 @@ describe('UI review quick fixes', () => {
 
   it('puts readable text on the primary buttons in every theme', () => {
     const css = readFileSync('src/index.css', 'utf8') // vitest runs from the repo root;
-    const onPrimary = css.match(/--on-primary:\s*#([0-9a-f]{6})/i)[1];
+    const rootOnPrimary = css.match(/--on-primary:\s*#([0-9a-f]{6})/i)[1];
     expect(css).toMatch(/\.btn-pos\s*\{[^}]*color:\s*var\(--on-primary\)/);
-    for (const [, primary] of css.matchAll(/--primary:\s*#([0-9a-f]{6})/gi)) {
+    // Each theme block pairs its --primary with its own --on-primary, or the default one.
+    for (const [block] of css.matchAll(/\{[^}]*--primary:[^}]*\}/g)) {
+      const primary = block.match(/--primary:\s*#([0-9a-f]{6})/i)[1];
+      const onPrimary = block.match(/--on-primary:\s*#([0-9a-f]{6})/i)?.[1] || rootOnPrimary;
       expect(contrast(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
     }
   });

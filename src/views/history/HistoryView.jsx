@@ -54,13 +54,14 @@ export default function HistoryView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.history.title}</h2>
+        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.history.title}</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto' }}>
-          <label style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}:</label>
-          <input
-            type="date" value={from} onChange={e => setFrom(e.target.value)}
-            style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '8px 12px', color: 'var(--text-main)', fontSize: '0.85rem' }}
-          />
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
+            <input
+              type="date" value={from} onChange={e => setFrom(e.target.value)}
+              style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '8px 12px', color: 'var(--text-main)', fontSize: '0.85rem' }}
+            />
+          </label>
         </div>
       </div>
 
@@ -106,7 +107,7 @@ export default function HistoryView() {
                     {order.edits?.length > 0 && <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '4px' }} title={order.edits.map(edit => `${edit.before.join(', ')} → ${edit.after.join(', ')}`).join('\n')}>{t.common.editedBy} {[...new Set(order.edits.map(edit => edit.by_name))].join(', ')} ({order.edits.length})</div>}
                   </td>
                   <td style={{ padding: '14px 20px' }}>
-                    <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : '#4db8ff', fontWeight: 600, fontSize: '0.8rem' }}>
+                    <span style={{ color: order.payment_method === 'CASH' ? 'var(--accent-success)' : 'var(--accent-card)', fontWeight: 600, fontSize: '0.8rem' }}>
                       {order.payments?.length
                         ? order.payments.map(part => `${part.method === 'CASH' ? t.dashboard.cash : t.dashboard.card} ${money(part.amount)}`).join(' + ')
                         : order.payment_method || '—'}
@@ -135,7 +136,7 @@ export default function HistoryView() {
 
       {reversals.length > 0 && (
         <div className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginTop: '24px' }}>
-          <h3 style={{ fontFamily: 'Outfit', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h3>
+          <h2 style={{ fontFamily: 'Outfit', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ color: 'var(--text-muted)' }}>

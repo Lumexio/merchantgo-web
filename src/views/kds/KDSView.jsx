@@ -9,6 +9,8 @@ export default function KDSView() {
   const session = getSession();
   const [orders, setOrders] = useState([]);
   const [connected, setConnected] = useState(false);
+  // The last new ticket, read out by screen readers; the beep alone reaches only those who can hear it.
+  const [arrived, setArrived] = useState(null);
 
   useEffect(() => {
     if (!session?.token || !session?.entitlements?.features?.includes('KDS')) return;
@@ -36,6 +38,7 @@ export default function KDSView() {
 
     socket.on('orderCreated', (payload) => {
       setOrders(current => [...current, { ...payload, kds_received_at: new Date() }]);
+      setArrived({ table: payload.table, count: (payload.items || []).length });
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -68,7 +71,7 @@ export default function KDSView() {
   if (!session?.entitlements?.features?.includes('KDS')) {
     return (
       <div className="glass-panel" style={{ textAlign: 'center', padding: '60px' }}>
-        <h2 style={{ fontSize: '1.8rem', marginBottom: '16px', color: '#ffc107' }}>{t.kds.lockedTitle}</h2>
+        <h1 style={{ fontSize: '1.8rem', marginBottom: '16px', color: 'var(--text-main)' }}>{t.kds.lockedTitle}</h1>
         <p style={{ color: 'var(--text-muted)' }}>{t.kds.lockedBody}</p>
       </div>
     );
@@ -76,13 +79,14 @@ export default function KDSView() {
 
   return (
     <div style={{ padding: '0', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <p role="status" className="sr-only">{arrived && t.kds.newOrder.replace('{table}', arrived.table || t.kds.counter).replace('{count}', String(arrived.count))}</p>
       {!connected && (
         <div style={{ background: '#ff4444', color: '#fff', padding: '16px', textAlign: 'center', fontWeight: 800, fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', zIndex: 100, position: 'relative' }}>
           {t.kds.disconnected}
         </div>
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', padding: '16px 24px 0 24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.kds.title}</h2>
+        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.kds.title}</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', color: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}>
           <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}></div>
           {connected ? t.kds.live : t.kds.connecting}
@@ -97,10 +101,10 @@ export default function KDSView() {
         ) : (
           orders.map((order, idx) => (
             <div key={order.id || idx} style={{ minWidth: '280px', background: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: '12px', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ padding: '16px', backgroundColor: 'rgba(255,107,0,0.15)', borderBottom: '1px solid var(--border-glass)' }}>
+              <div style={{ padding: '16px', backgroundColor: 'rgba(var(--primary-rgb), 0.15)', borderBottom: '1px solid var(--border-glass)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{order.table || t.kds.counter}</span>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{order.kds_received_at?.toLocaleTimeString()}</span>
+                  <span style={{ fontSize: '0.8rem' }}>{order.kds_received_at?.toLocaleTimeString()}</span>
                 </div>
                 <div style={{ fontSize: '0.9rem' }}>{t.common.server}: <span style={{ color: 'var(--text-main)' }}>{order.waiter || t.nav.staff}</span></div>
                 {order.edits?.length > 0 && <div style={{ marginTop: '6px', fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent-main)' }}>{t.kds.updated}</div>}
@@ -115,7 +119,7 @@ export default function KDSView() {
                 </ul>
               </div>
               <div style={{ padding: '16px', borderTop: '1px solid var(--border-glass)' }}>
-                <button onClick={() => bumpOrder(order.id)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: '#000' }}>
+                <button onClick={() => bumpOrder(order.id)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: 'var(--on-success)' }}>
                   {t.kds.bump}
                 </button>
               </div>

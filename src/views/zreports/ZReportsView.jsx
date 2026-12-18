@@ -49,7 +49,7 @@ export default function ZReportsView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.zreports.title}</h2>
+        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.zreports.title}</h1>
         {isAdmin && (
           <button onClick={handleCorte} disabled={running} className="btn-pos" style={{ marginLeft: 'auto' }}>
             {running ? t.common.loading : t.zreports.triggerCorte}
@@ -65,7 +65,7 @@ export default function ZReportsView() {
 
       {ticket && (
         <div className="glass-panel" style={{ marginBottom: '24px', border: '1px solid rgba(0,255,102,0.3)' }}>
-          <h3 style={{ fontFamily: 'Outfit', color: 'var(--accent-success)', marginBottom: '16px' }}>{t.zreports.generated}</h3>
+          <h2 style={{ fontFamily: 'Outfit', color: 'var(--accent-success)', marginBottom: '16px' }}>{t.zreports.generated}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.9rem' }}>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.type}: </span><strong>{ticket.type}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.status}: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>
@@ -74,7 +74,7 @@ export default function ZReportsView() {
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.tax}: </span><strong>{money(ticket.tax_collected || 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.netSales}: </span><strong>{money(ticket.net_sales ?? ticket.gross_revenue ?? 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.cash}: </span><strong style={{ color: 'var(--accent-success)' }}>{money(ticket.payment_breakdown?.cash || 0)}</strong></div>
-            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: '#4db8ff' }}>{money(ticket.payment_breakdown?.card || 0)}</strong></div>
+            <div><span style={{ color: 'var(--text-muted)' }}>{t.dashboard.card}: </span><strong style={{ color: 'var(--accent-card)' }}>{money(ticket.payment_breakdown?.card || 0)}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.discounts}: </span><strong>{ticket.discounts?.count ?? 0} ({money(ticket.discounts?.total || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.tips}: </span><strong>{money(ticket.tips?.total || 0)} ({t.dashboard.cash} {money(ticket.tips?.cash || 0)}, {t.dashboard.card} {money(ticket.tips?.card || 0)})</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.zreports.voids}: </span><strong>{ticket.voids?.count ?? 0} ({money(ticket.voids?.total || 0)})</strong></div>
@@ -114,7 +114,7 @@ export default function ZReportsView() {
                   <td style={{ padding: '14px 20px', color: 'var(--primary)', fontWeight: 600 }}>{report.type || 'GENERAL'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>{report.total_orders_closed ?? '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-success)' }}>{report.payment_breakdown?.cash != null ? money(report.payment_breakdown.cash) : '—'}</td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right', color: '#4db8ff' }}>{report.payment_breakdown?.card != null ? money(report.payment_breakdown.card) : '—'}</td>
+                  <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--accent-card)' }}>{report.payment_breakdown?.card != null ? money(report.payment_breakdown.card) : '—'}</td>
                   {/* Reports from before tax existed have no tax fields. */}
                   <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.tax_collected != null ? money(report.tax_collected) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right' }}>{report.net_sales != null ? money(report.net_sales) : '—'}</td>

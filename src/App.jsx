@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { getSession } from './store/auth.js';
 import AppShell from './components/layout/AppShell.jsx';
 import SetupWizard from './components/SetupWizard.jsx';
@@ -16,12 +17,27 @@ import BranchesView from './views/branches/BranchesView.jsx';
 import MenuView from './views/menu/MenuView.jsx';
 import SettingsView from './views/settings/SettingsView.jsx';
 import ProfileView from './views/profile/ProfileView.jsx';
+import { useI18n } from './locales/index.jsx';
 
 function RequireAuth({ children }) {
   return getSession() ? children : <Navigate to="/login" replace />;
 }
 
+// The browser tab and screen readers name the screen, in the app's language.
+function usePageTitle() {
+  const { t, lang } = useI18n();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const key = pathname.split('/')[1];
+    const auth = { login: t.auth.signIn, register: t.auth.register, 'forgot-password': t.reset.title };
+    const screen = auth[key] || t.nav[key];
+    document.title = screen ? `${screen} · MerchantGo` : 'MerchantGo';
+    document.documentElement.lang = lang;
+  }, [pathname, t, lang]);
+}
+
 export default function App() {
+  usePageTitle();
   return (
     <>
     <UIHost />

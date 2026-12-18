@@ -11,6 +11,8 @@ vi.mock('react-router-dom', async (importOriginal) => ({ ...(await importOrigina
 const { default: ForgotPasswordView } = await import('../src/views/auth/ForgotPasswordView.jsx');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The control a visible label names, as a person finds it.
+const labelled = (view, text) => [...view.querySelectorAll('label')].find(label => label.textContent.trim().startsWith(text))?.control;
 
 const type = (input, value) => {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
@@ -44,7 +46,7 @@ describe('forgot password', () => {
     expect(api.requestPasswordReset).toHaveBeenCalledWith('owner@example.com');
 
     await act(async () => {
-      type(view.querySelector('input[aria-label="Reset code"]'), 'abcd2345');
+      type(labelled(view, 'Reset code'), 'abcd2345');
       type(view.querySelector('input[type="password"]'), 'new-password');
     });
     await submit(view);
@@ -59,7 +61,7 @@ describe('forgot password', () => {
     await act(async () => { type(view.querySelector('input[type="email"]'), 'owner@example.com'); });
     await submit(view);
     await act(async () => {
-      type(view.querySelector('input[aria-label="Reset code"]'), 'WRONG123');
+      type(labelled(view, 'Reset code'), 'WRONG123');
       type(view.querySelector('input[type="password"]'), 'new-password');
     });
     await submit(view);

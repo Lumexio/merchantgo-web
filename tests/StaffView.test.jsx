@@ -15,6 +15,8 @@ vi.mock('../src/api/merchantgo.js', () => api);
 const { default: StaffView } = await import('../src/views/staff/StaffView.jsx');
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+// The control a visible label names, as a person finds it.
+const labelled = (view, text) => [...view.querySelectorAll('label')].find(label => label.textContent.trim().startsWith(text))?.control;
 
 function session(role) {
   return {
@@ -59,7 +61,7 @@ describe('StaffView', () => {
     const options = [...view.querySelectorAll('select option')].map(option => option.value);
     expect(options).toEqual(['ADMIN', 'MANAGER', 'CASHIER', 'SERVER']);
 
-    const name = view.querySelector('input[aria-label="Full name"]');
+    const name = labelled(view, 'Full name');
     const pin = view.querySelector('input[inputmode="numeric"]');
     const change = (input, value) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, value);
