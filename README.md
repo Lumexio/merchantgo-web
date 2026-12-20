@@ -27,7 +27,7 @@ npm run build
 ## Contributing
 
 Create a focused branch and run lint and build before opening a pull request.
-Keep Appwrite secrets out of the browser, treat client role gates as UX only,
+Keep server secrets out of the browser, treat client role gates as UX only,
 and describe backend contract, tenant/branch, responsive, deployment, and
 cross-client impact.
 

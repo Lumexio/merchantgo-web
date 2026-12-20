@@ -3,8 +3,8 @@
 ## Purpose and structure
 
 This React 19/Vite browser client serves MerchantGo administrators and
-managers. `src/App.jsx` currently contains most UI flow, `src/appwrite.js`
-owns browser Appwrite sessions, and `src/index.css` owns global styling.
+managers. `src/App.jsx` currently contains most UI flow, `src/store/auth.js`
+owns the signed-in session, and `src/index.css` owns global styling.
 
 ## Commands
 
@@ -18,7 +18,7 @@ npm run build
 ## Rules
 
 - Treat browser role and tenant checks as UX; backend authorization is final.
-- Keep Appwrite public configuration separate from server-only API keys.
+- Keep public configuration (the API URL) separate from server-only API keys.
 - Preserve responsive admin workflows and explicit loading/error states.
 - Align order, cashout, user, menu, and branch payload changes with the backend
   and relevant desktop/mobile clients.

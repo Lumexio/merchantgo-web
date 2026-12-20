@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { getSession, setSession } from '../src/store/auth.js';
 
 const api = vi.hoisted(() => ({
-  listTenantBranches: vi.fn(), logoutAppwriteSession: vi.fn(), copyMenuFrom: vi.fn(), branchSalesReport: vi.fn(),
+  listTenantBranches: vi.fn(), logoutSession: vi.fn(), copyMenuFrom: vi.fn(), branchSalesReport: vi.fn(),
   listTenantMenuItems: vi.fn(), createTenantMenuItem: vi.fn(), updateTenantMenuItem: vi.fn(),
   listTenantStaff: vi.fn(), createTenantStaff: vi.fn(), updateTenantStaff: vi.fn(), getStationCode: vi.fn(),
   createTenantBranch: vi.fn(), updateTenantBranch: vi.fn(),

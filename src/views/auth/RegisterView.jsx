@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { registerAppwriteUser } from '../../api/merchantgo.js';
+import { registerOwner } from '../../api/merchantgo.js';
 import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
@@ -18,7 +18,7 @@ export default function RegisterView() {
     e.preventDefault();
     setLoading(true); setError('');
     try {
-      await registerAppwriteUser(email, password, name, mode);
+      await registerOwner(email, password, name, mode);
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);
