@@ -22,7 +22,7 @@ function Section({ title, headers, rows, onExport, exportLabel, textColumns = 1 
   return (
     <section className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginBottom: '24px' }} aria-label={title}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px' }}>
-        <h2 style={{ fontFamily: 'Outfit', fontSize: '1.1rem', margin: 0 }}>{title}</h2>
+        <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', margin: 0 }}>{title}</h2>
         <Button variant="secondary" onClick={onExport} style={{ marginLeft: 'auto' }}>{exportLabel}</Button>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
@@ -72,7 +72,7 @@ export default function ReportsView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: '16px', marginBottom: '24px', flexWrap: 'wrap' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginRight: 'auto' }}>{r.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', marginRight: 'auto' }}>{r.title}</h1>
         <Field label={r.from} type="date" value={from} max={to} onChange={e => setFrom(e.target.value)} error={badRange ? r.range : undefined} />
         <Field label={r.to} type="date" value={to} min={from} onChange={e => setTo(e.target.value)} />
       </div>

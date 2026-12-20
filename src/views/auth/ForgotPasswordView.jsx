@@ -38,7 +38,7 @@ export default function ForgotPasswordView() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-dark)' }}>
       <div className="glass-panel" style={{ width: '100%', maxWidth: '420px', padding: '40px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', fontWeight: 800, marginBottom: '8px' }}>{t.reset.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', fontWeight: 800, marginBottom: '8px' }}>{t.reset.title}</h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '24px' }}>{codeSent ? t.reset.codeSent : t.reset.intro}</p>
 
         {error && (

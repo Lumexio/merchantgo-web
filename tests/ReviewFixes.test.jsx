@@ -53,13 +53,14 @@ describe('UI review quick fixes', () => {
 
   it('puts readable text on the primary buttons in every theme', () => {
     const css = readFileSync('src/index.css', 'utf8') // vitest runs from the repo root;
-    const rootOnPrimary = css.match(/--on-primary:\s*#([0-9a-f]{6})/i)[1];
-    expect(css).toMatch(/\.btn-pos\s*\{[^}]*color:\s*var\(--on-primary\)/);
-    // Each theme block pairs its --primary with its own --on-primary, or the default one.
+    const hex = (block, name) => block.match(new RegExp(`--${name}:\\s*#([0-9a-f]{6})`, 'i'))?.[1];
+    const root = css.match(/\{[^}]*--primary:[^}]*\}/)[0];
+    expect(css).toMatch(/\.btn-pos\s*\{[^}]*background:\s*var\(--action\);\s*color:\s*var\(--on-action\)/);
+    // Each theme's main button: its own --action/--on-action, else its --primary/--on-primary, else the defaults.
     for (const [block] of css.matchAll(/\{[^}]*--primary:[^}]*\}/g)) {
-      const primary = block.match(/--primary:\s*#([0-9a-f]{6})/i)[1];
-      const onPrimary = block.match(/--on-primary:\s*#([0-9a-f]{6})/i)?.[1] || rootOnPrimary;
-      expect(contrast(onPrimary, primary)).toBeGreaterThanOrEqual(4.5);
+      const action = hex(block, 'action') || hex(block, 'primary') || hex(root, 'primary');
+      const onAction = hex(block, 'on-action') || hex(block, 'on-primary') || hex(root, 'on-primary');
+      expect(contrast(onAction, action), block.slice(0, 40)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

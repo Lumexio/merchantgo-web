@@ -134,7 +134,7 @@ export default function MenuView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.menu.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.menu.title}</h1>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto', gap: '6px' }}>
             <Plus size={16} /> {t.menu.addItem}
@@ -164,7 +164,7 @@ export default function MenuView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-            <h2 style={{ fontFamily: 'Outfit' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h2>
+            <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h2>
             <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}

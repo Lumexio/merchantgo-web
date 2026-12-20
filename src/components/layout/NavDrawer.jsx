@@ -26,7 +26,7 @@ export default function NavDrawer({ isOpen, onClose }) {
   return (
     <nav className={`nav-drawer ${isOpen ? 'open' : ''}`} style={{ width: '220px', minHeight: '100vh', borderRight: '1px solid var(--border-glass)', backgroundColor: 'var(--nav-bg)', padding: '24px 0', display: 'flex', flexDirection: 'column' }}>
       <div style={{ padding: '0 20px 24px', borderBottom: '1px solid var(--border-glass)', marginBottom: '16px' }}>
-        <span style={{ fontSize: '1.4rem', fontWeight: 900, fontFamily: 'Outfit', color: 'var(--text-main)' }}>
+        <span style={{ fontSize: '1.4rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: 'var(--text-main)' }}>
           Merchant<span style={{ color: 'var(--primary)' }}>Go</span>
         </span>
       </div>

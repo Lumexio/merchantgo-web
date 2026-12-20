@@ -87,7 +87,7 @@ export default function KDSView() {
         </div>
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', padding: '16px 24px 0 24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.kds.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.kds.title}</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', color: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}>
           <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: connected ? 'var(--accent-success)' : 'var(--accent-error)' }}></div>
           {connected ? t.kds.live : t.kds.connecting}
@@ -96,12 +96,12 @@ export default function KDSView() {
 
       <div style={{ display: 'flex', gap: '16px', overflowX: 'auto', paddingBottom: '16px', flex: 1 }}>
         {orders.length === 0 ? (
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', border: '2px dashed var(--border-glass)', borderRadius: '16px' }}>
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', border: '2px dashed var(--border-glass)', borderRadius: 0 }}>
             <p>{t.kds.waiting}</p>
           </div>
         ) : (
           orders.map((order, idx) => (
-            <div key={order.id || idx} style={{ minWidth: '280px', background: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: '12px', display: 'flex', flexDirection: 'column' }}>
+            <div key={order.id || idx} style={{ minWidth: '280px', background: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 0, display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: '16px', backgroundColor: 'rgba(var(--primary-rgb), 0.15)', borderBottom: '1px solid var(--border-glass)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--accent-main)' }}>{shownName(order.table, t) || t.kds.counter}</span>

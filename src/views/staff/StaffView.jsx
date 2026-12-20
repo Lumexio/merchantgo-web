@@ -98,7 +98,7 @@ export default function StaffView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.staff.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.staff.title}</h1>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{staff.length} / {staffLimit}</span>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
@@ -110,7 +110,7 @@ export default function StaffView() {
       {stationCode && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.staff.stationCode}</span>
-          <div data-testid="station-code" style={{ fontFamily: 'Outfit', fontSize: '1.6rem', fontWeight: 800, letterSpacing: '0.15em', color: 'var(--primary)' }}>
+          <div data-testid="station-code" style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', fontWeight: 800, letterSpacing: '0.15em', color: 'var(--primary)' }}>
             {stationCode}
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '8px' }}>{t.staff.stationHint}</p>
@@ -131,7 +131,7 @@ export default function StaffView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h2 style={{ fontFamily: 'Outfit' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h2>
+            <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h2>
             <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '16px' }}>
