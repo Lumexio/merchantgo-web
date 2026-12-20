@@ -907,3 +907,25 @@ export async function fetchGoogleDriveSnapshot() {
   const { snapshot } = await merchantGoRequest('/cloud/google/pull', { method: 'POST' });
   return normalizeSnapshot(snapshot, currentSession());
 }
+
+// Card terminals (Mercado Pago Point): the owner connects the account; owners and admins set terminals to POS mode.
+export function mercadoPagoStatus() {
+  return merchantGoRequest('/payments/mercadopago/status');
+}
+
+export async function connectMercadoPago() {
+  const { url } = await merchantGoRequest('/payments/mercadopago/authorize');
+  window.location.assign(url);
+}
+
+export function disconnectMercadoPago() {
+  return merchantGoRequest('/payments/mercadopago/disconnect', { method: 'POST' });
+}
+
+export function listCardTerminals() {
+  return merchantGoRequest('/payments/terminals');
+}
+
+export function enableTerminalPosMode(terminalId) {
+  return merchantGoRequest(`/payments/terminals/${encodeURIComponent(terminalId)}/pos-mode`, { method: 'POST' });
+}
