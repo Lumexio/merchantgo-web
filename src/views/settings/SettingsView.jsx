@@ -131,7 +131,7 @@ export default function SettingsView() {
 
   return (
     <div style={{ maxWidth: '780px' }}>
-      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '32px' }}>{t.settings.title}</h1>
+      <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', marginBottom: '32px' }}>{t.settings.title}</h1>
 
       <div className="glass-panel" style={sectionStyle}>
         <p style={labelStyle}>{t.settings.language}</p>
@@ -219,16 +219,16 @@ export default function SettingsView() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '18px' }}>
             {Object.entries(mergePreview.counts || {}).map(([key, value]) => (
-              <div key={key} style={{ border: '1px solid var(--border-glass)', borderRadius: '12px', padding: '12px 14px' }}>
+              <div key={key} style={{ border: '1px solid var(--border-glass)', borderRadius: 0, padding: '12px 14px' }}>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{COLLECTION_LABELS[key] || key}</p>
-                <p style={{ fontFamily: 'Outfit', fontSize: '1.15rem', fontWeight: 700 }}>{value}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '1.15rem', fontWeight: 700 }}>{value}</p>
               </div>
             ))}
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '18px' }}>
             {Object.entries(mergePreview.collections || {}).map(([key, value]) => (
-              <div key={key} style={{ border: '1px solid var(--border-glass)', borderRadius: '12px', padding: '12px 14px' }}>
+              <div key={key} style={{ border: '1px solid var(--border-glass)', borderRadius: 0, padding: '12px 14px' }}>
                 <p style={{ fontWeight: 700, marginBottom: '8px' }}>{COLLECTION_LABELS[key] || key}</p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '4px 8px', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                   {Object.entries(value).map(([metric, amount]) => (
@@ -243,7 +243,7 @@ export default function SettingsView() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <p style={{ color: 'var(--primary)', fontWeight: 700 }}>{t.settings.conflictsFound.replace('{count}', String(mergePreview.conflicts.length))}</p>
               {mergePreview.conflicts.map((conflict) => (
-                <div key={conflict.key} style={{ border: '1px solid rgba(255,107,0,0.22)', borderRadius: '12px', padding: '14px 16px', backgroundColor: 'rgba(255,107,0,0.06)' }}>
+                <div key={conflict.key} style={{ border: '1px solid rgba(255,107,0,0.22)', borderRadius: 0, padding: '14px 16px', backgroundColor: 'rgba(255,107,0,0.06)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '8px' }}>
                     <div>
                       <p style={{ fontWeight: 700 }}>{conflict.label || conflict.id}</p>
@@ -252,7 +252,7 @@ export default function SettingsView() {
                     <select
                       value={resolutions[conflict.key] || ''}
                       onChange={(event) => setResolutions((current) => ({ ...current, [conflict.key]: event.target.value }))}
-                      style={{ minWidth: '180px', padding: '8px 10px', borderRadius: '10px', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}
+                      style={{ minWidth: '180px', padding: '8px 10px', borderRadius: 0, border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}
                     >
                       <option value="">{t.settings.selectResolution}</option>
                       {conflict.allowedResolutions.includes('keep_current') && <option value="keep_current">{t.settings.keepCurrent}</option>}

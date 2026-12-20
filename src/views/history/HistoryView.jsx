@@ -55,7 +55,7 @@ export default function HistoryView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.history.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.history.title}</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto' }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
             <input
@@ -137,7 +137,7 @@ export default function HistoryView() {
 
       {reversals.length > 0 && (
         <div className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginTop: '24px' }}>
-          <h2 style={{ fontFamily: 'Outfit', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h2>
+          <h2 style={{ fontFamily: 'var(--font-mono)', padding: '16px 20px 0' }}>{t.history.reversalsTitle}</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ color: 'var(--text-muted)' }}>

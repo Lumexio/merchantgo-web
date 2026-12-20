@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* Comet Pocket Machinery patterns, as on merchantgo.store: IBM Plex, black outlines, hard offset shadows,
+   square corners, buttons that sink into their shadow. Layouts are unchanged; only these tokens and classes. */
 
 :root, [data-theme="dark-default"] {
   --primary-rgb: 255, 107, 0;
@@ -21,8 +24,17 @@
   --border-glass: rgba(255, 255, 255, 0.08);
   --text-main: #f2f3f7;
   --text-muted: #9496a3;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  /* Outlines and shadows: light lines on the dark themes, black on the light ones. */
+  --outline: rgba(242, 243, 247, 0.8);
+  --shadow-ink: #000000;
+  /* Main buttons: the brand colour with readable text (the light themes keep --primary darker for text). */
+  --action: var(--primary);
+  --on-action: var(--on-primary);
+  --action-hover: var(--primary-hover);
 }
 
 * {
@@ -34,71 +46,64 @@
 body {
   background-color: var(--bg-dark);
   color: var(--text-main);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-mono);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.btn-pos {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  padding: 10px 22px;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.btn-pos:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px var(--bg-input);
-}
-
+.btn-pos,
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: var(--glass-overlay);
-  color: var(--text-main);
-  font-family: 'Outfit', sans-serif;
+  min-height: 40px;
+  padding: 8px 20px;
+  border: 2px solid var(--outline);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--shadow-ink);
+  font-family: var(--font-mono);
   font-weight: 600;
-  padding: 10px 22px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-glass);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
 }
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
+.btn-pos { background: var(--action); color: var(--on-action); font-weight: 700; }
+.btn-pos:hover { background: var(--action-hover); }
+.btn-secondary { background: var(--bg-card); color: var(--text-main); }
+.btn-secondary:hover { background: var(--glass-overlay-hover); }
+/* Pressed: the button sinks into its shadow. */
+.btn-pos:active:not(:disabled),
+.btn-secondary:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow-ink); }
 
 .glass-panel {
   background: var(--bg-card);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--outline);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--shadow-ink);
   padding: 24px;
+}
+
+/* Fields share the outline; inline styles in the screens set only spacing and colour. */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border: 2px solid var(--outline) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-sans);
 }
 
 [data-theme="light-default"] {
   --primary-rgb: 168, 64, 14;
-  --nav-bg: rgba(240, 242, 245, 0.97);
-  --header-bg: rgba(255, 255, 255, 0.95);
-  --glass-overlay: rgba(0, 0, 0, 0.05);
-  --glass-overlay-hover: rgba(0, 0, 0, 0.1);
-  --bg-input: rgba(255, 255, 255, 0.6);
+  --nav-bg: #fbf6ea;
+  --header-bg: #fbf6ea;
+  --glass-overlay: rgba(0, 0, 0, 0.04);
+  --glass-overlay-hover: rgba(0, 0, 0, 0.08);
+  --bg-input: #ffffff;
   /* Darker brand orange, green and red so they read as text on light surfaces (6.2:1, 5.4:1, 5.5:1 on white). */
   --primary: #a8400e;
   --on-primary: #ffffff;
@@ -107,11 +112,15 @@ h1, h2, h3, h4, h5 {
   --primary-hover: #8a340b;
   --accent-error: #c62828;
   --accent-success: #047857;
-  --bg-dark: #f0f2f5;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --border-glass: rgba(0, 0, 0, 0.08);
-  --text-main: #1c1e21;
-  --text-muted: #606770;
+  --bg-dark: #fbf6ea; /* paper, as on merchantgo.store */
+  --bg-card: #ffffff;
+  --border-glass: rgba(0, 0, 0, 0.16);
+  --text-main: #000000;
+  --text-muted: #4a4740;
+  --outline: #000000;
+  --action: #ff6b00;
+  --on-action: #000000;
+  --action-hover: #ff8a33;
 }
 
 [data-theme="dark-ocean"] {
@@ -130,6 +139,7 @@ h1, h2, h3, h4, h5 {
   --border-glass: rgba(255, 255, 255, 0.1);
   --text-main: #f2f3f7;
   --text-muted: #7f8fa6;
+  --on-action: #04121c;
 }
 
 [data-theme="light-warm"] {
@@ -152,11 +162,13 @@ h1, h2, h3, h4, h5 {
   --border-glass: rgba(0, 0, 0, 0.08);
   --text-main: #2d3436;
   --text-muted: #636e72;
+  --outline: #000000;
+  --action: #ff6b00;
+  --on-action: #000000;
+  --action-hover: #ff8a33;
 }
 
-body {
-  transition: background-color 0.2s, color 0.2s;
-}
+/* No colour transition on body: it made every page load flash from the default theme's colours. */
 
 @media (max-width: 768px) {
   html, body {
@@ -208,7 +220,7 @@ body {
   --space-3: 12px;
   --space-4: 16px;
   --space-6: 24px;
-  --radius-ui: 14px;
+  --radius-ui: 0;
   --z-dialog: 1000;
   --z-toast: 1100;
 }
@@ -256,9 +268,10 @@ select:disabled {
   display: grid;
   gap: var(--space-4);
   padding: var(--space-6);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-ui);
+  border: 2px solid var(--outline);
+  border-radius: 0;
   background: var(--nav-bg);
+  box-shadow: 6px 6px 0 var(--shadow-ink);
   color: var(--text-main);
 }
 
@@ -311,13 +324,13 @@ select:disabled {
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-glass);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--space-3);
+  border: 2px solid var(--outline);
+  border-left: 6px solid var(--primary);
+  border-radius: 0;
   background: var(--nav-bg);
   color: var(--text-main);
   white-space: pre-line;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 4px 4px 0 var(--shadow-ink);
 }
 .ui-toast-error { border-left-color: var(--accent-error); }
 .ui-toast-success { border-left-color: var(--accent-success); }
@@ -339,4 +352,8 @@ select:disabled {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-pos, .btn-secondary { transition: none; }
 }

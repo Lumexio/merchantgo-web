@@ -27,7 +27,7 @@ function BranchReport({ t }) {
   return (
     <section className="glass-panel" style={{ padding: 0, overflowX: 'auto', marginBottom: '24px' }} aria-labelledby="branch-report-title">
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', flexWrap: 'wrap' }}>
-        <h2 id="branch-report-title" style={{ fontFamily: 'Outfit', margin: 0 }}>{t.branches.report}</h2>
+        <h2 id="branch-report-title" style={{ fontFamily: 'var(--font-mono)', margin: 0 }}>{t.branches.report}</h2>
         <label style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
           <input type="date" value={from} onChange={e => setFrom(e.target.value)} style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '6px 10px', color: 'var(--text-main)' }} />
         </label>
@@ -121,7 +121,7 @@ export default function BranchesView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.nav.branches}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.nav.branches}</h1>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{branches.length} / {branchLimit}</span>
         {isAdmin && !atLimit && (
           <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
@@ -140,7 +140,7 @@ export default function BranchesView() {
       {showForm && (
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h2 style={{ fontFamily: 'Outfit' }}>{editId ? t.branches.editTitle : t.branches.add}</h2>
+            <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.branches.editTitle : t.branches.add}</h2>
             <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}

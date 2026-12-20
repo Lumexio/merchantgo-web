@@ -67,11 +67,11 @@ export default function AccountSecurity({ session, onChange }) {
   // ds-allow-hardcode:start -- same panel values as the other Profile sections.
   return (
     <section id="security" className="glass-panel" style={{ marginBottom: '24px', display: 'grid', gap: '24px' }} aria-labelledby="security-title">
-      <h2 id="security-title" style={{ fontFamily: 'Outfit', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{a.security}</h2>
+      <h2 id="security-title" style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{a.security}</h2>
 
       {session?.email_verified === false && (
         <form onSubmit={confirm} style={{ display: 'grid', gap: '12px' }}>
-          <h3 style={{ fontFamily: 'Outfit', fontSize: '1rem' }}>{a.unconfirmed}</h3>
+          <h3 style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem' }}>{a.unconfirmed}</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{a.unconfirmedBody.replace('{email}', session.email || '')}</p>
           <Field label={a.code} value={code} onChange={e => setCode(e.target.value.toUpperCase())} autoComplete="one-time-code" maxLength={8} required error={codeError || undefined} />
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -82,7 +82,7 @@ export default function AccountSecurity({ session, onChange }) {
       )}
 
       <form onSubmit={save} style={{ display: 'grid', gap: '12px' }}>
-        <h3 style={{ fontFamily: 'Outfit', fontSize: '1rem' }}>{a.changePassword}</h3>
+        <h3 style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem' }}>{a.changePassword}</h3>
         <input type="email" autoComplete="username" value={session?.email || ''} readOnly hidden />
         <Field label={a.current} type="password" autoComplete="current-password" value={passwords.current} onChange={setPassword('current')} required />
         <Field label={a.new} type="password" autoComplete="new-password" minLength={8} value={passwords.next} onChange={setPassword('next')} required />

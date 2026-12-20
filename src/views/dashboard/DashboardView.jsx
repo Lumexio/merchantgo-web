@@ -16,7 +16,7 @@ function MetricCard({ label, value }) {
   return (
     <div className="glass-panel" style={{ flex: 1, minWidth: '170px' }}>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</p>
-      <p style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'Outfit', color: 'var(--text-main)' }}>{value}</p>
+      <p style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: 'var(--text-main)' }}>{value}</p>
     </div>
   );
 }
@@ -62,7 +62,7 @@ function SalesBars({ title, items, emptyLabel, accent }) {
 
   return (
     <div className="glass-panel" style={{ flex: 1, minWidth: '260px' }}>
-      <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{title}</h2>
+      <h2 style={{ fontFamily: 'var(--font-mono)', marginBottom: '18px', fontSize: '1rem' }}>{title}</h2>
       {items.length === 0 || max === 0 ? (
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{emptyLabel}</p>
       ) : (
@@ -73,8 +73,8 @@ function SalesBars({ title, items, emptyLabel, accent }) {
                 <span style={{ fontWeight: 600 }}>{item.name}</span>
                 <span style={{ color: 'var(--text-muted)' }}>{item.soldQuantity}</span>
               </div>
-              <div style={{ height: '9px', borderRadius: '999px', backgroundColor: 'var(--border-glass)', overflow: 'hidden' }}>
-                <div style={{ width: `${(item.soldQuantity / max) * 100}%`, height: '100%', borderRadius: '999px', background: accent }} />
+              <div style={{ height: '9px', borderRadius: 0, backgroundColor: 'var(--border-glass)', overflow: 'hidden' }}>
+                <div style={{ width: `${(item.soldQuantity / max) * 100}%`, height: '100%', borderRadius: 0, background: accent }} />
               </div>
             </div>
           ))}
@@ -89,7 +89,7 @@ function DriveAlert({ onConnect, t }) {
     <div className="glass-panel" style={{ marginBottom: '24px', borderColor: 'rgba(255,107,0,0.3)', background: 'linear-gradient(135deg, rgba(var(--primary-rgb, 255, 107, 0), 0.15), var(--bg-card))' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
         <div>
-          <p style={{ fontFamily: 'Outfit', fontWeight: 700, marginBottom: '6px' }}>{t.dashboard.driveAlertTitle}</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, marginBottom: '6px' }}>{t.dashboard.driveAlertTitle}</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{t.dashboard.driveAlertBody}</p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -151,11 +151,11 @@ export default function DashboardView() {
 
   return (
     <div>
-      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '24px' }}>{t.dashboard.title}</h1>
+      <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', marginBottom: '24px' }}>{t.dashboard.title}</h1>
       {session?.role === 'OWNER' && session?.email_verified === false && (
         <div role="status" className="glass-panel" style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontFamily: 'Outfit', fontWeight: 700, marginBottom: '6px' }}>{t.account.unconfirmed}</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, marginBottom: '6px' }}>{t.account.unconfirmed}</p>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{t.account.unconfirmedBody.replace('{email}', session.email || '')}</p>
           </div>
           <Link to="/profile#security" className="btn-pos" style={{ textDecoration: 'none' }}>{t.account.openProfile}</Link>
@@ -182,7 +182,7 @@ export default function DashboardView() {
 
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '24px' }}>
             <div className="glass-panel" style={{ minWidth: '260px', flex: '0 0 280px' }}>
-              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.salesMix}</h2>
+              <h2 style={{ fontFamily: 'var(--font-mono)', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.salesMix}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <PaymentDonut label={t.dashboard.cash} value={cash} total={paymentTotal} stroke="var(--primary)" progress={paymentTotal > 0 ? cash / paymentTotal : 0} />
                 <PaymentDonut label={t.dashboard.card} value={card} total={paymentTotal} stroke="#5aa9ff" progress={paymentTotal > 0 ? card / paymentTotal : 0} />
@@ -204,7 +204,7 @@ export default function DashboardView() {
 
           {Array.isArray(dashboard?.recentReports) && dashboard.recentReports.length > 0 && (
             <div className="glass-panel">
-              <h2 style={{ fontFamily: 'Outfit', marginBottom: '16px', fontSize: '1rem' }}>{t.dashboard.recentReports}</h2>
+              <h2 style={{ fontFamily: 'var(--font-mono)', marginBottom: '16px', fontSize: '1rem' }}>{t.dashboard.recentReports}</h2>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
@@ -231,7 +231,7 @@ export default function DashboardView() {
           {/* SaaS Capacity Limits (Ponytail mode: native progress) */}
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginTop: '24px' }}>
             <div className="glass-panel" style={{ flex: 1, minWidth: '260px' }}>
-              <h2 style={{ fontFamily: 'Outfit', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', planName(session?.plan))}</h2>
+              <h2 style={{ fontFamily: 'var(--font-mono)', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.capacity.replace('{plan}', planName(session?.plan))}</h2>
               <progress 
                 value={dashboard?.menuItemCount || 0} 
                 max={session?.plan === 'FREE' ? 25 : session?.plan === 'PRO' ? 100 : 250} 

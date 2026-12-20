@@ -48,7 +48,7 @@ export default function OrdersView() {
 
   return (
     <div>
-      <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem', marginBottom: '24px' }}>{t.orders.title}</h1>
+      <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem', marginBottom: '24px' }}>{t.orders.title}</h1>
       {error && <p style={{ color: 'var(--accent-error)', marginBottom: '16px' }}>{error}</p>}
       {loading ? (
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>

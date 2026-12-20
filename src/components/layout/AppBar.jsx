@@ -49,7 +49,7 @@ export default function AppBar({ onMenuToggle }) {
     alignItems: 'center',
     gap: '6px',
     padding: '6px 10px',
-    borderRadius: '999px',
+    borderRadius: 0,
     border: '1px solid rgba(var(--primary-rgb), 0.28)',
     backgroundColor: 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)',
     color: 'var(--text-main)',
@@ -75,7 +75,7 @@ export default function AppBar({ onMenuToggle }) {
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             {t.branches.location}
             {/* ds-allow-native-select: matches the business switcher beside it */}
-            <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} style={{ minWidth: '140px', padding: '7px 10px', borderRadius: '10px', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)', fontSize: '0.82rem' }}>
+            <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} style={{ minWidth: '140px', padding: '7px 10px', borderRadius: 0, border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)', fontSize: '0.82rem' }}>
               {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
             </select>
           </label>
@@ -105,7 +105,7 @@ export default function AppBar({ onMenuToggle }) {
                 style={{
                   minWidth: '160px',
                   padding: '7px 10px',
-                  borderRadius: '10px',
+                  borderRadius: 0,
                   border: '1px solid var(--border-glass)',
                   backgroundColor: 'var(--glass-overlay)',
                   color: 'var(--text-main)',

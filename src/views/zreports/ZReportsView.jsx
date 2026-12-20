@@ -49,7 +49,7 @@ export default function ZReportsView() {
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
-        <h1 style={{ fontFamily: 'Outfit', fontSize: '1.6rem' }}>{t.zreports.title}</h1>
+        <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.zreports.title}</h1>
         {isAdmin && (
           <button onClick={handleCorte} disabled={running} className="btn-pos" style={{ marginLeft: 'auto' }}>
             {running ? t.common.loading : t.zreports.triggerCorte}
@@ -65,7 +65,7 @@ export default function ZReportsView() {
 
       {ticket && (
         <div className="glass-panel" style={{ marginBottom: '24px', border: '1px solid rgba(0,255,102,0.3)' }}>
-          <h2 style={{ fontFamily: 'Outfit', color: 'var(--accent-success)', marginBottom: '16px' }}>{t.zreports.generated}</h2>
+          <h2 style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-success)', marginBottom: '16px' }}>{t.zreports.generated}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.9rem' }}>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.type}: </span><strong>{ticket.type}</strong></div>
             <div><span style={{ color: 'var(--text-muted)' }}>{t.common.status}: </span><strong style={{ color: 'var(--accent-success)' }}>{ticket.status}</strong></div>

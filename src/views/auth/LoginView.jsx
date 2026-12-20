@@ -29,7 +29,7 @@ export default function LoginView() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-dark)' }}>
       <div className="glass-panel" style={{ width: '100%', maxWidth: '420px', padding: '40px' }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <h1 style={{ fontFamily: 'Outfit', fontSize: '2rem', fontWeight: 900 }}>
+          <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '2rem', fontWeight: 900 }}>
             Merchant<span style={{ color: 'var(--primary)' }}>Go</span>
           </h1>
           <p style={{ color: 'var(--text-muted)', marginTop: '8px', fontSize: '0.9rem' }}>{t.auth.adminPortal}</p>
