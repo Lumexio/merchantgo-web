@@ -9,7 +9,7 @@ import {
   setSelectedTenant,
   subscribeSession,
 } from '../../store/auth.js';
-import { listTenantBranches, logoutAppwriteSession } from '../../api/merchantgo.js';
+import { listTenantBranches, logoutSession } from '../../api/merchantgo.js';
 import { branchKey, managesLocations, planName, shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Menu } from 'lucide-react';
@@ -22,7 +22,7 @@ export default function AppBar({ onMenuToggle }) {
   useEffect(() => subscribeSession(() => setSessionState(getSession())), []);
 
   const handleLogout = async () => {
-    if (session?.isCloud) await Promise.resolve(logoutAppwriteSession()).catch(() => {});
+    if (session?.isCloud) await Promise.resolve(logoutSession()).catch(() => {});
     clearSession();
     navigate('/login');
   };

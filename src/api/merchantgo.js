@@ -27,7 +27,7 @@ function saveSession(session) {
   return setSession(session);
 }
 
-export async function registerAppwriteUser(email, password, name, mode) {
+export async function registerOwner(email, password, name, mode) {
   return saveSession(await request('/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -35,7 +35,7 @@ export async function registerAppwriteUser(email, password, name, mode) {
   }));
 }
 
-export async function loginAppwriteUser(email, password) {
+export async function loginOwner(email, password) {
   return saveSession(await request('/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -60,16 +60,16 @@ export async function resetPassword(email, code, password) {
   }));
 }
 
-export function checkAppwriteSession() {
+export function currentSession() {
   return getSession();
 }
 
-export function logoutAppwriteSession() {
+export function logoutSession() {
   clearSession();
 }
 
 export function merchantGoRequest(path, options = {}) {
-  const session = checkAppwriteSession();
+  const session = currentSession();
   const selectedTenant = getSelectedTenant(session);
   return request(path, {
     ...options,
@@ -139,7 +139,7 @@ function localCounterKey(session, kind) {
   return `${LOCAL_ID_COUNTER_PREFIX}${activeTenantId(session)}.${kind}`;
 }
 
-function getLocalDeviceId(session = checkAppwriteSession()) {
+function getLocalDeviceId(session = currentSession()) {
   if (!session) throw new Error('Authentication required');
   const key = localDeviceKey(session);
   const existing = localStorage.getItem(key);
@@ -149,7 +149,7 @@ function getLocalDeviceId(session = checkAppwriteSession()) {
   return next;
 }
 
-function nextLocalId(kind, session = checkAppwriteSession()) {
+function nextLocalId(kind, session = currentSession()) {
   if (!session) throw new Error('Authentication required');
   const key = localCounterKey(session, kind);
   const next = Number(localStorage.getItem(key) || '0') + 1;
@@ -276,7 +276,7 @@ function normalizeZReport(report) {
   };
 }
 
-function normalizeSnapshot(snapshot, session = checkAppwriteSession()) {
+function normalizeSnapshot(snapshot, session = currentSession()) {
   if (!snapshot || typeof snapshot !== 'object') throw new Error('Unsupported MerchantGo snapshot');
   if (snapshot.schema !== SNAPSHOT_SCHEMA) throw new Error('Unsupported MerchantGo snapshot');
   if (snapshot.version === LEGACY_SNAPSHOT_VERSION) {
@@ -342,7 +342,7 @@ function normalizeSnapshot(snapshot, session = checkAppwriteSession()) {
   }, session);
 }
 
-function validateLocalSnapshotLimits(snapshot, session = checkAppwriteSession()) {
+function validateLocalSnapshotLimits(snapshot, session = currentSession()) {
   if (!session) throw new Error('Authentication required');
   const limits = session.entitlements?.limits || { menuItems: 25, branches: 1, staff: 1 };
   if (snapshot.data.menuItems.length > limits.menuItems) throw new Error('Snapshot exceeds the current plan limits');
@@ -357,7 +357,7 @@ function assertBranchReferences(records, field, label, branchIds) {
   }
 }
 
-function touchRecord(kind, record, session = checkAppwriteSession()) {
+function touchRecord(kind, record, session = currentSession()) {
   const deviceId = getLocalDeviceId(session);
   const updatedAt = new Date().toISOString();
   const payload = { ...record };
@@ -372,7 +372,7 @@ function touchRecord(kind, record, session = checkAppwriteSession()) {
   };
 }
 
-function defaultLocalCatalog(session = checkAppwriteSession()) {
+function defaultLocalCatalog(session = currentSession()) {
   if (!session) throw new Error('Authentication required');
   const branchId = activeBranchId(session);
   const base = {
@@ -399,7 +399,7 @@ function defaultLocalCatalog(session = checkAppwriteSession()) {
 }
 
 function readLocalCatalog() {
-  const session = checkAppwriteSession();
+  const session = currentSession();
   if (!session) throw new Error('Authentication required');
   try {
     const stored = JSON.parse(localStorage.getItem(localCatalogKey(session)));
@@ -410,7 +410,7 @@ function readLocalCatalog() {
 }
 
 function saveLocalCatalog(snapshot) {
-  const session = checkAppwriteSession();
+  const session = currentSession();
   if (!session) throw new Error('Authentication required');
   const normalized = validateLocalSnapshotLimits(normalizeSnapshot(snapshot, session), session);
   localStorage.setItem(localCatalogKey(session), JSON.stringify(normalized));
@@ -418,7 +418,7 @@ function saveLocalCatalog(snapshot) {
 }
 
 function usesLocalCatalog() {
-  return checkAppwriteSession()?.plan === 'FREE';
+  return currentSession()?.plan === 'FREE';
 }
 
 function mergeBranches(localBranches, remoteBranches) {
@@ -619,7 +619,7 @@ export function listTenantMenuItems() {
 
 export function createTenantMenuItem(payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const limit = session?.entitlements?.limits?.menuItems || 25;
     if (snapshot.data.menuItems.length >= limit) return Promise.reject(new Error('Menu item limit reached for Free plan'));
@@ -644,7 +644,7 @@ export function createTenantMenuItem(payload) {
 
 export function updateTenantMenuItem(id, payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const index = snapshot.data.menuItems.findIndex(item => item.id === id);
     if (index < 0) return Promise.reject(new Error('Menu item not found'));
@@ -668,7 +668,7 @@ export function listTenantStaff() {
 
 export function createTenantStaff(payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const limit = session?.entitlements?.limits?.staff || 1;
     if (snapshot.data.staffProfiles.length >= limit) return Promise.reject(new Error('Staff limit reached for your plan'));
@@ -691,7 +691,7 @@ export function createTenantStaff(payload) {
 
 export function updateTenantStaff(id, payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const index = snapshot.data.staffProfiles.findIndex(staff => staff.id === id);
     if (index < 0) return Promise.reject(new Error('Staff member not found'));
@@ -755,7 +755,7 @@ export function listTenantBranches() {
 
 export function createTenantBranch(payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const limit = session?.entitlements?.limits?.branches || 1;
     if (snapshot.data.branches.length >= limit) return Promise.reject(new Error('Branch limit reached for your plan'));
@@ -776,7 +776,7 @@ export function createTenantBranch(payload) {
 
 export function updateTenantBranch(id, payload) {
   if (usesLocalCatalog()) {
-    const session = checkAppwriteSession();
+    const session = currentSession();
     const snapshot = readLocalCatalog();
     const index = snapshot.data.branches.findIndex(branch => branch.id === id);
     if (index < 0) return Promise.reject(new Error('Branch not found'));
@@ -805,7 +805,7 @@ export async function exportTenantSnapshot() {
   if (usesLocalCatalog()) {
     const localSnapshot = readLocalCatalog();
     const { snapshot: serverSnapshot } = await merchantGoRequest('/tenant/snapshot?serverOnly=true');
-    const normalizedServer = normalizeSnapshot(serverSnapshot, checkAppwriteSession());
+    const normalizedServer = normalizeSnapshot(serverSnapshot, currentSession());
     return {
       snapshot: {
         ...localSnapshot,
@@ -824,7 +824,7 @@ export async function exportTenantSnapshot() {
 }
 
 export async function importTenantSnapshot(snapshotValue, dryRun, resolutions = {}) {
-  const snapshot = normalizeSnapshot(snapshotValue, checkAppwriteSession());
+  const snapshot = normalizeSnapshot(snapshotValue, currentSession());
   if (usesLocalCatalog()) {
     const localPreview = previewLocalSnapshotMerge(snapshot, resolutions);
     const backendPreview = mapBackendPreview(await merchantGoRequest('/tenant/snapshot/import', {
@@ -905,5 +905,5 @@ export async function pushCatalogToGoogleDrive() {
 
 export async function fetchGoogleDriveSnapshot() {
   const { snapshot } = await merchantGoRequest('/cloud/google/pull', { method: 'POST' });
-  return normalizeSnapshot(snapshot, checkAppwriteSession());
+  return normalizeSnapshot(snapshot, currentSession());
 }

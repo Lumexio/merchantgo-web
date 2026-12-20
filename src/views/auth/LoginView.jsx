@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { loginAppwriteUser } from '../../api/merchantgo.js';
+import { loginOwner } from '../../api/merchantgo.js';
 import { Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
@@ -16,7 +16,7 @@ export default function LoginView() {
     e.preventDefault();
     setLoading(true); setError('');
     try {
-      await loginAppwriteUser(email, password);
+      await loginOwner(email, password);
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);

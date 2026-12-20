@@ -7,7 +7,7 @@ import { setSession } from '../src/store/auth.js';
 import { planName, shownName } from '../src/screens.js';
 import es from '../src/locales/es.js';
 
-const api = vi.hoisted(() => ({ listTenantBranches: vi.fn(), logoutAppwriteSession: vi.fn(), branchSalesReport: vi.fn(), createTenantBranch: vi.fn(), updateTenantBranch: vi.fn() }));
+const api = vi.hoisted(() => ({ listTenantBranches: vi.fn(), logoutSession: vi.fn(), branchSalesReport: vi.fn(), createTenantBranch: vi.fn(), updateTenantBranch: vi.fn() }));
 vi.mock('../src/api/merchantgo.js', () => api);
 const { default: AppBar } = await import('../src/components/layout/AppBar.jsx');
 const { default: BranchesView } = await import('../src/views/branches/BranchesView.jsx');
