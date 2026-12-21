@@ -4,6 +4,7 @@
    square corners, buttons that sink into their shadow. Layouts are unchanged; only these tokens and classes. */
 
 :root, [data-theme="dark-default"] {
+  --on-error: #0b0b0f;
   --primary-rgb: 255, 107, 0;
   --nav-bg: rgba(12, 13, 18, 0.97);
   --header-bg: rgba(12, 13, 18, 0.95);
@@ -98,6 +99,7 @@ textarea {
 }
 
 [data-theme="light-default"] {
+  --on-error: #ffffff;
   --primary-rgb: 168, 64, 14;
   --nav-bg: #fbf6ea;
   --header-bg: #fbf6ea;
@@ -124,6 +126,7 @@ textarea {
 }
 
 [data-theme="dark-ocean"] {
+  --on-error: #04121c;
   --primary-rgb: 0, 168, 255;
   --nav-bg: rgba(9, 20, 40, 0.97);
   --header-bg: rgba(9, 20, 40, 0.95);
@@ -143,6 +146,7 @@ textarea {
 }
 
 [data-theme="light-warm"] {
+  --on-error: #ffffff;
   --primary-rgb: 168, 64, 14;
   --nav-bg: rgba(255, 253, 245, 0.97);
   --header-bg: rgba(255, 255, 255, 0.95);

@@ -35,6 +35,9 @@ export default {
     lockedTitle: 'La pantalla de cocina es parte de Overlord',
     lockedBody: 'Mejora a Overlord para enviar cada pedido directo a una pantalla en la cocina.',
     disconnected: 'Sin conexión: los pedidos nuevos no llegan a la cocina. Revisa la red.',
+    soundOff: "El sonido está apagado: el navegador silencia los avisos de pedidos nuevos hasta que alguien haga clic en esta pantalla.",
+    soundOn: "Activar sonido",
+    bumpFailed: "No se pudo marcar la comanda como lista, así que volvió a la pantalla.",
     live: 'En vivo',
     connecting: 'Conectando…',
     waiting: 'Esperando pedidos…',
@@ -58,7 +61,7 @@ export default {
   orders: { title: 'Pedidos activos', noOrders: 'Sin pedidos activos.', voidAction: 'Anular', voidPrompt: '¿Por qué se anula este pedido?' },
   receipt: { discount: 'Descuento', totalPaid: 'Total pagado', title: 'Recibo', show: 'Recibo', order: 'Orden', subtotal: 'Subtotal', taxIncluded: 'Incluye impuesto', paidBy: 'Pagado con', thanks: '¡Gracias!', print: 'Imprimir o guardar PDF' },
   discount: { action: 'Descuento', title: 'Descuento a la orden', amount: 'Monto', percent: 'Porcentaje', value: 'Descuento', reason: 'Motivo', apply: 'Aplicar descuento' },
-  history: { title: 'Historial de pedidos', filterLabel: 'Desde la fecha', empty: 'No hay pedidos cobrados en esta fecha.', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
+  history: { refundCardNote: "Esto solo registra el reembolso: devuelve el pago con tarjeta al cliente en la terminal o en Mercado Pago.", title: 'Historial de pedidos', filterLabel: 'Desde la fecha', empty: 'No hay pedidos cobrados en esta fecha.', refundAction: 'Reembolsar', refundPrompt: '¿Por qué se reembolsa esta venta?', reversalsTitle: 'Anulaciones y reembolsos', colReason: 'Motivo', colBy: 'Por', VOID: 'Anulación', REFUND: 'Reembolso' },
   reports: { title: "Reportes de ventas", from: "Desde", to: "Hasta", orders: "Pedidos", gross: "Ventas brutas", byItem: "Por artículo", byCategory: "Por categoría", byHour: "Por hora", item: "Artículo", category: "Categoría", qty: "Cantidad", sales: "Ventas", hour: "Hora", export: "Exportar CSV", empty: "No hay ventas entre estas fechas.", uncategorized: "Sin categoría", note: "Las ventas incluyen impuestos y descuentos; las propinas no son ventas. Las horas siguen la zona horaria de este dispositivo ({zone}).", range: "Elige una fecha de inicio igual o anterior a la final." },
   zreports: { discounts: 'Descuentos', tips: 'Propinas', title: 'Cortes Z', triggerCorte: 'Ejecutar corte de caja', confirmCorte: '¿Cerrar el turno actual y generar un corte Z? Esta acción no se puede deshacer.', noReports: 'Sin reportes aún.', voids: 'Anulaciones', refunds: 'Reembolsos', generated: 'Corte Z generado', generatedAt: 'Generado', ordersClosed: 'Pedidos cerrados' },
   staff: {
@@ -90,7 +93,7 @@ export default {
     empty: 'No hay personal.',
   },
   branches: { main: 'Sucursal principal', location: 'Sucursal', report: 'Ventas por sucursal', total: 'Todas las sucursales', add: 'Agregar sucursal', editTitle: 'Editar sucursal', limitWarning: 'Límite de sucursales alcanzado para tu plan.', name: 'Nombre de la sucursal', empty: 'No hay sucursales.' },
-  menu: { copyFrom: 'Copiar el menú de', copy: 'Copiar menú', copied: 'Copiados', skipped: 'Omitidos', addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
+  menu: { priceRange: "Escribe un precio de 0 a 10000.", copyFrom: 'Copiar el menú de', copy: 'Copiar menú', copied: 'Copiados', skipped: 'Omitidos', addons: 'Extras', addonsHint: 'Opciones con precio, como tamaño o extras. El servidor suma sus precios a cada orden.', groupName: 'Nombre del grupo (p. ej. Tamaño)', required: 'Obligatorio', multiple: 'El cliente puede elegir varios', removeGroup: 'Quitar grupo', optionName: 'Opción', optionPrice: 'Precio extra', removeOption: 'Quitar opción', addOption: 'Agregar opción', addGroup: 'Agregar grupo de extras', title: 'Menú', addItem: 'Agregar artículo', editTitle: 'Editar artículo', limitWarning: 'Límite de artículos alcanzado. Mejora tu plan para agregar más.', name: 'Nombre del artículo', category: 'Categoría', price: 'Precio', notes: 'Notas de ingredientes (opcional)', empty: 'Todavía no hay artículos en el menú.' },
   settings: {
     tables: 'Mesas', tablesHint: 'Los meseros eligen estas mesas en la app de Android. Agrega un área, como Terraza o Barra, para agruparlas.', tableName: 'Nombre de la mesa', tableArea: 'Área (opcional)', addTable: 'Agregar mesa', removeTable: 'Quitar mesa',
     business: 'Negocio',

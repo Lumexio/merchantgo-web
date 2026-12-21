@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { getSession } from '../../store/auth.js';
 import { kitchenDone, merchantGoRequest } from '../../api/merchantgo.js';
+import { notify } from '../../components/ui/index.jsx';
 
 export default function KDSView() {
   const { t, lang } = useI18n();
@@ -12,6 +13,30 @@ export default function KDSView() {
   const [connected, setConnected] = useState(false);
   // The last new ticket, read out by screen readers; the beep alone reaches only those who can hear it.
   const [arrived, setArrived] = useState(null);
+  // One sound player for the screen. Browsers keep it muted until someone clicks the page (after a reload, say),
+  // and a kitchen screen is rarely clicked, so the screen says when beeps are off and offers a button.
+  const audio = useRef(null);
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    const Player = window.AudioContext || window.webkitAudioContext;
+    if (!Player) return undefined;
+    const player = new Player();
+    audio.current = player;
+    const sync = () => setMuted(player.state !== 'running');
+    sync();
+    player.addEventListener?.('statechange', sync);
+    return () => { player.close?.(); audio.current = null; };
+  }, []);
+  const turnOnSound = () => audio.current?.resume().catch(() => null);
+  const beep = () => {
+    const player = audio.current;
+    if (!player || player.state !== 'running') return;
+    const tone = player.createOscillator();
+    tone.connect(player.destination);
+    tone.frequency.value = 880;
+    tone.start();
+    tone.stop(player.currentTime + 0.1);
+  };
 
   useEffect(() => {
     if (!session?.token || !session?.entitlements?.features?.includes('KDS')) return;
@@ -38,20 +63,18 @@ export default function KDSView() {
     socket.on('disconnect', () => setConnected(false));
 
     socket.on('orderCreated', (payload) => {
-      setOrders(current => [...current, { ...payload, kds_received_at: new Date() }]);
+      // A reconnect can deliver a ticket the open-orders load already brought in.
+      setOrders(current => (current.some(o => o.id === payload.id) ? current : [...current, { ...payload, kds_received_at: new Date() }]));
       setArrived({ table: payload.table, count: (payload.items || []).length });
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.connect(ctx.destination);
-        osc.frequency.value = 880;
-        osc.start();
-        osc.stop(ctx.currentTime + 0.1);
-      } catch (e) {}
+      beep();
     });
 
-    // An edit replaces the ticket (or brings back a finished one when items were added).
+    // An edit replaces the ticket (or brings back a finished one when items were added); a void takes it off.
     socket.on('orderUpdated', (payload) => {
+      if (payload.reversal) {
+        setOrders(current => current.filter(o => o.id !== payload.id));
+        return;
+      }
       setOrders(current => current.some(o => o.id === payload.id)
         ? current.map(o => (o.id === payload.id ? { ...payload, kds_received_at: o.kds_received_at } : o))
         : [...current, { ...payload, kds_received_at: new Date() }]);
@@ -63,9 +86,13 @@ export default function KDSView() {
   }, [session?.token]);
 
   // Saved on the server so the ticket stays done on every screen; it leaves this screen either way.
-  const bumpOrder = (orderId) => {
-    setOrders(c => c.filter(o => o.id !== orderId));
-    kitchenDone(orderId).catch(() => null);
+  // If the server does not save it, the ticket comes back so the kitchen does not lose it.
+  const bumpOrder = (order) => {
+    setOrders(c => c.filter(o => o.id !== order.id));
+    kitchenDone(order.id).catch(error => {
+      setOrders(c => (c.some(o => o.id === order.id) ? c : [order, ...c]));
+      notify(`${t.kds.bumpFailed} ${error.message}`, 'error');
+    });
   };
 
   // Same rule as the server: only plans and roles with the kitchen display entitlement can connect.
@@ -82,8 +109,14 @@ export default function KDSView() {
     <div style={{ padding: '0', display: 'flex', flexDirection: 'column', height: '100%' }}>
       <p role="status" className="sr-only">{arrived && t.kds.newOrder.replace('{table}', arrived.table || t.kds.counter).replace('{count}', String(arrived.count))}</p>
       {!connected && (
-        <div style={{ background: '#ff4444', color: '#fff', padding: '16px', textAlign: 'center', fontWeight: 800, fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', zIndex: 100, position: 'relative' }}>
+        <div style={{ background: 'var(--accent-error)', color: 'var(--on-error)', padding: '16px', textAlign: 'center', fontWeight: 800, fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', zIndex: 100, position: 'relative' }}>
           {t.kds.disconnected}
+        </div>
+      )}
+      {muted && (
+        <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', padding: '12px 16px', border: '2px solid var(--outline)', background: 'var(--glass-overlay)', color: 'var(--text-main)', fontWeight: 700 }}>
+          {t.kds.soundOff}
+          <button type="button" className="btn-pos" onClick={turnOnSound}>{t.kds.soundOn}</button>
         </div>
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', padding: '16px 24px 0 24px' }}>
@@ -120,7 +153,7 @@ export default function KDSView() {
                 </ul>
               </div>
               <div style={{ padding: '16px', borderTop: '1px solid var(--border-glass)' }}>
-                <button onClick={() => bumpOrder(order.id)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: 'var(--on-success)' }}>
+                <button onClick={() => bumpOrder(order)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: 'var(--on-success)' }}>
                   {t.kds.bump}
                 </button>
               </div>

@@ -47,6 +47,15 @@ describe('accessibility (coherence step 17)', () => {
     }
   });
 
+  it('puts readable text on error fills (the kitchen disconnected banner) in every theme', () => {
+    const css = readFileSync('src/index.css', 'utf8');
+    for (const theme of ['dark-default', 'light-default', 'dark-ocean', 'light-warm']) {
+      const block = css.match(new RegExp(`\\[data-theme="${theme}"\\]\\s*\\{([^}]*)\\}`))[1];
+      const token = name => block.match(new RegExp(`--${name}:\\s*#([0-9a-f]{6})`, 'i'))[1];
+      expect(contrast(token('on-error'), token('accent-error')), `${theme} on-error`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('names the screen and language for the browser and screen readers, with labelled sign-in fields', async () => {
     localStorage.setItem('merchantgo.lang', 'es');
     const view = await render(<MemoryRouter initialEntries={['/login']}><I18nProvider><App /></I18nProvider></MemoryRouter>);

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { money } from '../../money.js';
 import { merchantGoRequest, refundOrder } from '../../api/merchantgo.js';
+import { localDay, timeZone } from '../../dates.js';
 import { getSession } from '../../store/auth.js';
 import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
@@ -9,8 +10,7 @@ import { askText } from '../../components/ui/index.jsx';
 
 export default function HistoryView() {
   const { t, lang } = useI18n();
-  const today = new Date().toISOString().split('T')[0];
-  const [from, setFrom] = useState(today);
+  const [from, setFrom] = useState(() => localDay());
   const [orders, setOrders] = useState([]);
   const [reversals, setReversals] = useState([]);
   const canRefund = ['OWNER', 'ADMIN', 'MANAGER'].includes(getSession()?.role);
@@ -21,7 +21,8 @@ export default function HistoryView() {
   const fetchHistory = useCallback(async () => {
     setLoading(true); setError('');
     try {
-      const data = await merchantGoRequest(`/orders/history?from=${from}`);
+      // Days in this browser's zone, which the server uses to read `from`.
+      const data = await merchantGoRequest(`/orders/history?from=${from}&tz=${encodeURIComponent(timeZone())}`);
       setOrders(Array.isArray(data) ? data : (data?.orders || []));
       setReversals(data?.reversals || []);
     } catch (err) {
@@ -36,7 +37,9 @@ export default function HistoryView() {
   useEffect(() => { fetchHistory(); }, [fetchHistory]);
 
   const handleRefund = async (order) => {
-    const reason = await askText(t.history.refundPrompt, { confirmLabel: t.history.refundAction });
+    // Recording a refund does not move money: a card sale must also be returned on the terminal or in Mercado Pago.
+    const card = order.payment_method === 'CARD' || order.payments?.some(part => part.method === 'CARD');
+    const reason = await askText(card ? `${t.history.refundPrompt} ${t.history.refundCardNote}` : t.history.refundPrompt, { confirmLabel: t.history.refundAction });
     if (!reason) return;
     try {
       await refundOrder(order.id, reason);
@@ -66,7 +69,7 @@ export default function HistoryView() {
         </div>
       </div>
 
-      {error && <div style={{ backgroundColor: 'rgba(var(--accent-error-rgb, 255, 77, 77),0.15)', border: '1px solid rgba(var(--accent-error-rgb, 255, 77, 77),0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--accent-error)', marginBottom: '16px', fontSize: '0.85rem' }}>{error}</div>}
+      {error && <div role="alert" style={{ backgroundColor: 'rgba(var(--accent-error-rgb, 255, 77, 77),0.15)', border: '1px solid rgba(var(--accent-error-rgb, 255, 77, 77),0.4)', borderRadius: 'var(--radius-md)', padding: '12px 20px', color: 'var(--accent-error)', marginBottom: '16px', fontSize: '0.85rem' }}>{error}</div>}
 
       {loading ? (
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>

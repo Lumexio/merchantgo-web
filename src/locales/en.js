@@ -35,6 +35,9 @@ export default {
     lockedTitle: 'The kitchen display is part of Overlord',
     lockedBody: 'Upgrade to Overlord to send every order straight to a kitchen screen.',
     disconnected: 'Disconnected: new orders are not reaching the kitchen. Check the network.',
+    soundOff: "Sound is off: the browser mutes new-order beeps until someone clicks this screen.",
+    soundOn: "Turn on sound",
+    bumpFailed: "The ticket could not be marked done, so it is back on the screen.",
     live: 'Live',
     connecting: 'Connecting…',
     waiting: 'Waiting for orders…',
@@ -58,7 +61,7 @@ export default {
   orders: { title: 'Active Orders', noOrders: 'No active orders.', voidAction: 'Void', voidPrompt: 'Why is this order being voided?' },
   receipt: { discount: 'Discount', totalPaid: 'Total paid', title: 'Receipt', show: 'Receipt', order: 'Order', subtotal: 'Subtotal', taxIncluded: 'Includes tax', paidBy: 'Paid by', thanks: 'Thank you!', print: 'Print or save PDF' },
   discount: { action: 'Discount', title: 'Discount order', amount: 'Amount', percent: 'Percent', value: 'Discount', reason: 'Reason', apply: 'Apply discount' },
-  history: { title: 'Order History', filterLabel: 'From date', empty: 'No settled orders found for this date.', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
+  history: { refundCardNote: "This only records the refund: return the card payment to the customer on the card terminal or in Mercado Pago.", title: 'Order History', filterLabel: 'From date', empty: 'No settled orders found for this date.', refundAction: 'Refund', refundPrompt: 'Why is this sale being refunded?', reversalsTitle: 'Voids and refunds', colReason: 'Reason', colBy: 'By', VOID: 'Void', REFUND: 'Refund' },
   reports: { title: "Sales reports", from: "From", to: "To", orders: "Orders", gross: "Gross sales", byItem: "By item", byCategory: "By category", byHour: "By hour", item: "Item", category: "Category", qty: "Quantity", sales: "Sales", hour: "Hour", export: "Export CSV", empty: "No sales between these dates.", uncategorized: "No category", note: "Sales include tax and discounts; tips are not sales. Hours follow this device's time zone ({zone}).", range: "Choose a start date on or before the end date." },
   zreports: { discounts: 'Discounts', tips: 'Tips', title: 'Z-Reports', triggerCorte: 'Run Z-Report (Corte de Caja)', confirmCorte: 'Close the current shift and generate a Z-Report? This cannot be undone.', noReports: 'No reports yet.', voids: 'Voids', refunds: 'Refunds', generated: 'Z-Report generated', generatedAt: 'Generated', ordersClosed: 'Orders closed' },
   staff: {
@@ -90,7 +93,7 @@ export default {
     empty: 'No staff found.',
   },
   branches: { main: 'Main location', location: 'Location', report: 'Sales by location', total: 'All locations', add: 'Add Location', editTitle: 'Edit Location', limitWarning: 'Location limit reached for your plan.', name: 'Location name', empty: 'No locations yet.' },
-  menu: { copyFrom: 'Copy the menu from', copy: 'Copy menu', copied: 'Copied', skipped: 'Skipped', addons: 'Add-ons', addonsHint: 'Priced choices such as size or extras. The server adds their prices to each order.', groupName: 'Group name (e.g. Size)', required: 'Required', multiple: 'Customer can pick several', removeGroup: 'Remove group', optionName: 'Option', optionPrice: 'Extra price', removeOption: 'Remove option', addOption: 'Add option', addGroup: 'Add add-on group', title: 'Menu', addItem: 'Add Item', editTitle: 'Edit Item', limitWarning: 'Menu item limit reached for your plan. Upgrade to add more.', name: 'Item name', category: 'Category', price: 'Price', notes: 'Ingredient notes (optional)', empty: 'No menu items yet.' },
+  menu: { priceRange: "Enter a price from 0 to 10000.", copyFrom: 'Copy the menu from', copy: 'Copy menu', copied: 'Copied', skipped: 'Skipped', addons: 'Add-ons', addonsHint: 'Priced choices such as size or extras. The server adds their prices to each order.', groupName: 'Group name (e.g. Size)', required: 'Required', multiple: 'Customer can pick several', removeGroup: 'Remove group', optionName: 'Option', optionPrice: 'Extra price', removeOption: 'Remove option', addOption: 'Add option', addGroup: 'Add add-on group', title: 'Menu', addItem: 'Add Item', editTitle: 'Edit Item', limitWarning: 'Menu item limit reached for your plan. Upgrade to add more.', name: 'Item name', category: 'Category', price: 'Price', notes: 'Ingredient notes (optional)', empty: 'No menu items yet.' },
   settings: {
     tables: 'Tables', tablesHint: 'Waiters pick these tables on the Android app. Add an area, such as Patio or Bar, to group them.', tableName: 'Table name', tableArea: 'Area (optional)', addTable: 'Add table', removeTable: 'Remove table',
     business: 'Business',

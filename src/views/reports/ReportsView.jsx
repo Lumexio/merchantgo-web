@@ -4,13 +4,7 @@ import { salesReport } from '../../api/merchantgo.js';
 import { downloadCsv } from '../../csv.js';
 import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
-
-// A date in this browser's zone as YYYY-MM-DD, `days` before today.
-const localDay = (days = 0) => {
-  const date = new Date();
-  date.setDate(date.getDate() - days);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-};
+import { localDay } from '../../dates.js';
 const clockHour = hour => `${String(hour).padStart(2, '0')}:00`;
 
 // ds-allow-hardcode:start -- same inline table values as History and Z-Reports; no table component yet.
