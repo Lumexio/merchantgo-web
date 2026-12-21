@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginOwner } from '../../api/merchantgo.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
 export default function LoginView() {
@@ -44,9 +44,9 @@ export default function LoginView() {
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <Field label={t.auth.email} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
           <Field label={t.auth.password} type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
-          <button type="submit" className="btn-pos" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
+          <Button block type="submit" disabled={loading}>
             {loading ? t.auth.loggingIn : t.auth.signIn}
-          </button>
+          </Button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '0.85rem' }}>

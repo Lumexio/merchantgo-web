@@ -3,13 +3,12 @@ import { money } from '../../money.js';
 import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom } from '../../api/merchantgo.js';
 import { branchKey, managesLocations, shownName } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
 const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true, option_groups: [] };
 // ds-allow-hardcode:start -- same inline field values as the rest of this form; no spacing tokens yet.
-const field = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none', minWidth: 0 };
 
 /** Priced add-on groups for one menu item, such as Size (required, one) or Extras (several). The server prices them. */
 function OptionGroupsEditor({ groups, onChange, t }) {
@@ -22,22 +21,22 @@ function OptionGroupsEditor({ groups, onChange, t }) {
       {groups.map((group, gi) => (
         <div key={gi} style={{ display: 'grid', gap: '8px', paddingBottom: '12px', borderBottom: '1px solid var(--border-glass)' }}>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <input aria-label={`${t.menu.groupName} ${gi + 1}`} placeholder={t.menu.groupName} value={group.name} maxLength={40} onChange={e => setGroup(gi, { name: e.target.value })} style={{ ...field, flex: 1 }} />
+            <input aria-label={`${t.menu.groupName} ${gi + 1}`} placeholder={t.menu.groupName} value={group.name} maxLength={40} onChange={e => setGroup(gi, { name: e.target.value })} className="ui-input" style={{ flex: 1 }} />
             <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}><input type="checkbox" checked={group.required} onChange={e => setGroup(gi, { required: e.target.checked })} />{t.menu.required}</label>
             <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}><input type="checkbox" checked={group.multiple} onChange={e => setGroup(gi, { multiple: e.target.checked })} />{t.menu.multiple}</label>
-            <button type="button" className="btn-secondary" onClick={() => onChange(groups.filter((_, i) => i !== gi))}>{t.menu.removeGroup}</button>
+            <Button variant="secondary" onClick={() => onChange(groups.filter((_, i) => i !== gi))}>{t.menu.removeGroup}</Button>
           </div>
           {group.options.map((option, oi) => (
             <div key={oi} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr auto', gap: '8px' }}>
-              <input aria-label={`${t.menu.optionName} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionName} value={option.name} maxLength={40} onChange={e => setOption(gi, oi, { name: e.target.value })} style={field} />
-              <input aria-label={`${t.menu.optionPrice} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionPrice} type="number" min="0" step="any" value={option.price} onChange={e => setOption(gi, oi, { price: e.target.value })} style={field} />
-              <button type="button" aria-label={`${t.menu.removeOption} ${gi + 1}.${oi + 1}`} className="btn-secondary" onClick={() => setGroup(gi, { options: group.options.filter((_, i) => i !== oi) })}>×</button>
+              <input aria-label={`${t.menu.optionName} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionName} value={option.name} maxLength={40} onChange={e => setOption(gi, oi, { name: e.target.value })} className="ui-input" />
+              <input aria-label={`${t.menu.optionPrice} ${gi + 1}.${oi + 1}`} placeholder={t.menu.optionPrice} type="number" min="0" step="any" value={option.price} onChange={e => setOption(gi, oi, { price: e.target.value })} className="ui-input" />
+              <Button variant="secondary" aria-label={`${t.menu.removeOption} ${gi + 1}.${oi + 1}`} onClick={() => setGroup(gi, { options: group.options.filter((_, i) => i !== oi) })}>×</Button>
             </div>
           ))}
-          <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => setGroup(gi, { options: [...group.options, { name: '', price: '' }] })}>{t.menu.addOption}</button>
+          <Button variant="secondary" style={{ justifySelf: 'start' }} onClick={() => setGroup(gi, { options: [...group.options, { name: '', price: '' }] })}>{t.menu.addOption}</Button>
         </div>
       ))}
-      <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => onChange([...groups, { name: '', required: false, multiple: false, options: [{ name: '', price: '' }] }])}>{t.menu.addGroup}</button>
+      <Button variant="secondary" style={{ justifySelf: 'start' }} onClick={() => onChange([...groups, { name: '', required: false, multiple: false, options: [{ name: '', price: '' }] }])}>{t.menu.addGroup}</Button>
     </fieldset>
   );
 }
@@ -142,9 +141,9 @@ export default function MenuView() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
         <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.menu.title}</h1>
         {isAdmin && !atLimit && (
-          <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto', gap: '6px' }}>
+          <Button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} style={{ marginLeft: 'auto', gap: '6px' }}>
             <Plus size={16} /> {t.menu.addItem}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -152,11 +151,11 @@ export default function MenuView() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t.menu.copyFrom}
             {/* ds-allow-native-select: same native select as the other Settings and menu fields */}
-            <select value={copyFrom} onChange={e => setCopyFrom(e.target.value)} style={{ padding: '8px 10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}>
+            <select value={copyFrom} onChange={e => setCopyFrom(e.target.value)} className="ui-input ui-sm">
               {otherBranches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
             </select>
           </label>
-          <button type="button" className="btn-secondary" onClick={handleCopy}>{t.menu.copy}</button>
+          <Button variant="secondary" onClick={handleCopy}>{t.menu.copy}</Button>
           {copyStatus && <span role="status" style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{copyStatus}</span>}
         </div>
       )}
@@ -171,7 +170,7 @@ export default function MenuView() {
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h2>
-            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
+            <button type="button" onClick={() => setShowForm(false)} aria-label={t.common.close} className="ui-icon"><X size={20} /></button>
           </div>
           {error && <p role="alert" style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit}>
@@ -193,13 +192,14 @@ export default function MenuView() {
                 value={form.notes}
                 onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                 rows={3}
-                style={{ width: '100%', backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', resize: 'vertical' }}
+                className="ui-input"
+                style={{ resize: 'vertical' }}
               />
             </label>
             <OptionGroupsEditor groups={form.option_groups} onChange={option_groups => setForm(f => ({ ...f, option_groups }))} t={t} />
             <div style={{ display: 'flex', gap: '12px' }}>
-              <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
-              <button type="button" className="btn-secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</button>
+              <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.common.save}</Button>
+              <Button variant="secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</Button>
             </div>
           </form>
         </div>
@@ -240,7 +240,7 @@ export default function MenuView() {
                   </td>
                   {isAdmin && (
                     <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                      <button onClick={() => openEdit(item)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.common.edit}</button>
+                      <Button variant="secondary" size="sm" onClick={() => openEdit(item)}>{t.common.edit}</Button>
                     </td>
                   )}
                 </tr>

@@ -30,7 +30,7 @@ function BranchReport({ t }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', flexWrap: 'wrap' }}>
         <h2 id="branch-report-title" style={{ fontFamily: 'var(--font-mono)', margin: 0 }}>{t.branches.report}</h2>
         <label style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
-          <input type="date" value={from} onChange={e => setFrom(e.target.value)} style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '6px 10px', color: 'var(--text-main)' }} />
+          <input type="date" value={from} onChange={e => setFrom(e.target.value)} className="ui-input ui-sm" />
         </label>
       </div>
       {error && <p role="alert" style={{ padding: '0 16px', color: 'var(--accent-error)' }}>{error}</p>}
@@ -57,7 +57,7 @@ function BranchReport({ t }) {
   );
 }
 import { getSession } from '../../store/auth.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
@@ -125,9 +125,9 @@ export default function BranchesView() {
         <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.nav.branches}</h1>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{branches.length} / {branchLimit}</span>
         {isAdmin && !atLimit && (
-          <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
+          <Button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} style={{ marginLeft: 'auto' }}>
             <Plus size={16} /> {t.branches.add}
-          </button>
+          </Button>
         )}
       </div>
       {managesLocations(session) && <BranchReport t={t} />}
@@ -142,7 +142,7 @@ export default function BranchesView() {
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.branches.editTitle : t.branches.add}</h2>
-            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
+            <button type="button" onClick={() => setShowForm(false)} aria-label={t.common.close} className="ui-icon"><X size={20} /></button>
           </div>
           {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -152,8 +152,8 @@ export default function BranchesView() {
               {t.common.active}
             </label>
             <div style={{ display: 'flex', gap: '12px' }}>
-              <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
-              <button type="button" className="btn-secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</button>
+              <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.common.save}</Button>
+              <Button variant="secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</Button>
             </div>
           </form>
         </div>
@@ -186,7 +186,7 @@ export default function BranchesView() {
                   </td>
                   {isAdmin && (
                     <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                      <button onClick={() => openEdit(branch)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.common.edit}</button>
+                      <Button variant="secondary" size="sm" onClick={() => openEdit(branch)}>{t.common.edit}</Button>
                     </td>
                   )}
                 </tr>

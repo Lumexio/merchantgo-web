@@ -13,6 +13,7 @@ import { listTenantBranches, logoutSession } from '../../api/merchantgo.js';
 import { branchKey, managesLocations, planName, shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { Menu } from 'lucide-react';
+import { Button } from '../ui/index.jsx';
 
 export default function AppBar({ onMenuToggle }) {
   const { t } = useI18n();
@@ -61,7 +62,7 @@ export default function AppBar({ onMenuToggle }) {
   return (
     <header style={{ borderBottom: '1px solid var(--border-glass)', padding: '12px 24px', backgroundColor: 'var(--header-bg)', backdropFilter: 'blur(16px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <button onClick={onMenuToggle} className="menu-toggle-btn" aria-label={t.common.navigation}>
+        <button type="button" onClick={onMenuToggle} className="menu-toggle-btn" aria-label={t.common.navigation}>
           <Menu size={20} />
         </button>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
@@ -75,7 +76,7 @@ export default function AppBar({ onMenuToggle }) {
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             {t.branches.location}
             {/* ds-allow-native-select: matches the business switcher beside it */}
-            <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} style={{ minWidth: '140px', padding: '7px 10px', borderRadius: 0, border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)', fontSize: '0.82rem' }}>
+            <select value={session?.selected_branch || session?.branch_id || ''} onChange={event => switchBranch(event.target.value)} className="ui-input ui-sm" style={{ minWidth: '140px' }}>
               {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
             </select>
           </label>
@@ -102,15 +103,8 @@ export default function AppBar({ onMenuToggle }) {
                 disabled={session?.consolidated === true}
                 value={selectedTenant?.tenant_id || session?.tenant_id || ''}
                 onChange={(event) => setSelectedTenant(event.target.value)}
-                style={{
-                  minWidth: '160px',
-                  padding: '7px 10px',
-                  borderRadius: 0,
-                  border: '1px solid var(--border-glass)',
-                  backgroundColor: 'var(--glass-overlay)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.82rem',
-                }}
+                className="ui-input ui-sm"
+                style={{ minWidth: '160px' }}
               >
                 {tenantOptions.map((tenant) => (
                   <option key={tenant.tenant_id} value={tenant.tenant_id}>
@@ -121,9 +115,9 @@ export default function AppBar({ onMenuToggle }) {
             </label>
           </div>
         )}
-        <button onClick={handleLogout} className="btn-secondary" style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '6px', borderColor: 'rgba(var(--accent-error-rgb, 255, 77, 77),0.4)', color: 'var(--accent-error)' }}>
+        <Button variant="danger" size="sm" onClick={handleLogout}>
           <LogOut size={15} /> {t.common.logout}
-        </button>
+        </Button>
       </div>
     </header>
   );

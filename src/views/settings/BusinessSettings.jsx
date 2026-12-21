@@ -4,10 +4,10 @@ import { getSession, setSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { COMMON_CURRENCIES } from '../../money.js';
 import SetupWizard from '../../components/SetupWizard.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 
 
 // ds-allow-hardcode:start -- same inline field values as the other Settings sections; no spacing tokens yet.
-const fieldStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem' };
 
 /** Business name, address, currency, tax and business type; owners and admins only (the server enforces it too). */
 export default function BusinessSettings() {
@@ -48,26 +48,20 @@ export default function BusinessSettings() {
   return (
     <>
     <form onSubmit={save} style={{ display: 'grid', gap: '12px', maxWidth: '520px' }}>
-      <label style={{ display: 'grid', gap: '6px' }}>{t.settings.businessName}
-        <input value={form.business_name || ''} onChange={e => set('business_name', e.target.value)} maxLength={120} style={fieldStyle} />
-      </label>
-      <label style={{ display: 'grid', gap: '6px' }}>{t.settings.address}
-        <input value={form.address || ''} onChange={e => set('address', e.target.value)} maxLength={240} style={fieldStyle} />
-      </label>
+      <Field label={t.settings.businessName} value={form.business_name || ''} onChange={e => set('business_name', e.target.value)} maxLength={120} />
+      <Field label={t.settings.address} value={form.address || ''} onChange={e => set('address', e.target.value)} maxLength={240} />
       <label style={{ display: 'grid', gap: '6px' }}>{t.settings.currency}
-        <select value={form.currency || 'USD'} onChange={e => set('currency', e.target.value)} style={fieldStyle}>
+        <select value={form.currency || 'USD'} onChange={e => set('currency', e.target.value)} className="ui-input">
           {currencies.map(code => <option key={code} value={code}>{code} · {names.of(code)}</option>)}
         </select>
       </label>
-      <label style={{ display: 'grid', gap: '6px' }}>{t.settings.taxRate}
-        <input type="number" min="0" max="50" step="0.01" value={form.tax_rate ?? 0} onChange={e => set('tax_rate', e.target.value)} style={fieldStyle} />
-      </label>
+      <Field label={t.settings.taxRate} type="number" min="0" max="50" step="0.01" value={form.tax_rate ?? 0} onChange={e => set('tax_rate', e.target.value)} />
       <label style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <input type="checkbox" checked={form.prices_include_tax !== false} onChange={e => set('prices_include_tax', e.target.checked)} />
         {t.settings.pricesIncludeTax}
       </label>
       <label style={{ display: 'grid', gap: '6px' }}>{t.settings.businessType}
-        <select value={form.business_type || 'solo'} onChange={e => set('business_type', e.target.value)} style={fieldStyle}>
+        <select value={form.business_type || 'solo'} onChange={e => set('business_type', e.target.value)} className="ui-input">
           <option value="solo">{t.settings.typeSolo}</option>
           <option value="staff">{t.settings.typeStaff}</option>
           <option value="multi">{t.settings.typeMulti}</option>
@@ -80,17 +74,17 @@ export default function BusinessSettings() {
           <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.settings.tablesHint}</p>
           {tables.map((table, index) => (
             <div key={index} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '8px' }}>
-              <input aria-label={`${t.settings.tableName} ${index + 1}`} placeholder={t.settings.tableName} value={table.name || ''} maxLength={40} onChange={e => setTable(index, 'name', e.target.value)} style={fieldStyle} />
-              <input aria-label={`${t.settings.tableArea} ${index + 1}`} placeholder={t.settings.tableArea} value={table.area || ''} maxLength={40} onChange={e => setTable(index, 'area', e.target.value)} style={fieldStyle} />
-              <button type="button" aria-label={`${t.settings.removeTable} ${index + 1}`} className="btn-secondary" onClick={() => set('tables', tables.filter((_, i) => i !== index))}>×</button>
+              <input aria-label={`${t.settings.tableName} ${index + 1}`} placeholder={t.settings.tableName} value={table.name || ''} maxLength={40} onChange={e => setTable(index, 'name', e.target.value)} className="ui-input" />
+              <input aria-label={`${t.settings.tableArea} ${index + 1}`} placeholder={t.settings.tableArea} value={table.area || ''} maxLength={40} onChange={e => setTable(index, 'area', e.target.value)} className="ui-input" />
+              <Button variant="secondary" aria-label={`${t.settings.removeTable} ${index + 1}`} onClick={() => set('tables', tables.filter((_, i) => i !== index))}>×</Button>
             </div>
           ))}
-          <button type="button" className="btn-secondary" style={{ justifySelf: 'start' }} onClick={() => set('tables', [...tables, { name: '', area: tables.at(-1)?.area || '' }])}>{t.settings.addTable}</button>
+          <Button variant="secondary" style={{ justifySelf: 'start' }} onClick={() => set('tables', [...tables, { name: '', area: tables.at(-1)?.area || '' }])}>{t.settings.addTable}</Button>
         </fieldset>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
-        <button type="button" className="btn-secondary" onClick={() => setWizard(true)}>{t.setup.rerun}</button>
+        <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.common.save}</Button>
+        <Button variant="secondary" onClick={() => setWizard(true)}>{t.setup.rerun}</Button>
         {status && <span role="status" style={{ fontSize: '0.85rem', color: status.startsWith(t.common.error) ? 'var(--accent-error)' : 'var(--accent-success)' }}>{status}</span>}
       </div>
     </form>

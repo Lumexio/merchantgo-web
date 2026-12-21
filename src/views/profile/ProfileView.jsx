@@ -5,6 +5,7 @@ import { useI18n } from '../../locales/index.jsx';
 import PlanBadge from '../../components/ui/PlanBadge.jsx';
 import AccountSecurity from '../../components/AccountSecurity.jsx';
 import { planName } from '../../screens.js';
+import { Button } from '../../components/ui/index.jsx';
 
 // Brand names stay in English; prices are the live Stripe prices.
 const PLANS = [
@@ -136,7 +137,7 @@ export default function ProfileView() {
         {isOwner && isPaid && (
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.profile.manageHint}</p>
-            <button onClick={handleManage} className="btn-pos">{t.profile.manageSubscription}</button>
+            <Button onClick={handleManage}>{t.profile.manageSubscription}</Button>
           </div>
         )}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -163,13 +164,13 @@ export default function ProfileView() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
                           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t.profile.solo} <strong style={{ color: 'var(--text-main)' }}>{plan.prices.solo}{t.profile.perMonth}</strong></span>
                           {isOwner && !isPaid && (
-                            <button onClick={() => handleUpgrade(plan.code, 'solo')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 0, padding: '4px 10px' }}>{t.profile.upgradeSolo}</button>
+                            <Button variant="secondary" size="sm" onClick={() => handleUpgrade(plan.code, 'solo')}>{t.profile.upgradeSolo}</Button>
                           )}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
                           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t.profile.team} <strong style={{ color: 'var(--text-main)' }}>{plan.prices.team}{t.profile.perMonth}</strong></span>
                           {isOwner && !isPaid && (
-                            <button onClick={() => handleUpgrade(plan.code, 'team')} style={{ fontSize: '0.75rem', color: 'var(--primary)', background: 'transparent', cursor: 'pointer', border: '1px solid rgba(var(--primary-rgb, 255, 107, 0), 0.4)', borderRadius: 0, padding: '4px 10px' }}>{t.profile.upgradeTeam}</button>
+                            <Button variant="secondary" size="sm" onClick={() => handleUpgrade(plan.code, 'team')}>{t.profile.upgradeTeam}</Button>
                           )}
                         </div>
                       </>
