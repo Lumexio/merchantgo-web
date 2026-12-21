@@ -278,7 +278,7 @@ export default function SettingsView() {
 
           {mergeStatus && <p style={{ marginTop: '16px', fontSize: '0.85rem', color: statusColor(mergeStatus) }}>{mergeStatus}</p>}
           {pendingSnapshot && unresolvedConflicts > 0 && (
-            <p style={{ marginTop: '8px', color: '#ffb366', fontSize: '0.82rem' }}>{t.settings.resolveBeforeCommit}</p>
+            <p role="alert" style={{ marginTop: '8px', color: 'var(--accent-error)', fontSize: '0.82rem' }}>{t.settings.resolveBeforeCommit}</p>
           )}
         </div>
       )}

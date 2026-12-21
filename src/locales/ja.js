@@ -35,6 +35,9 @@ export default {
     lockedTitle: 'キッチンディスプレイはOverlordプランの機能です',
     lockedBody: 'Overlordにアップグレードすると、すべての注文をキッチンの画面に直接送れます。',
     disconnected: '接続が切れています。新しい注文がキッチンに届いていません。ネットワークを確認してください。',
+    soundOff: "音がオフです。この画面がクリックされるまで、ブラウザーが新しい注文の通知音を止めています。",
+    soundOn: "音をオンにする",
+    bumpFailed: "チケットを完了にできなかったため、画面に戻しました。",
     live: '接続中',
     connecting: '接続しています…',
     waiting: '注文を待っています…',
@@ -58,7 +61,7 @@ export default {
   orders: { title: '進行中の注文', noOrders: '進行中の注文はありません。', voidAction: '取消', voidPrompt: 'この注文を取り消す理由を入力してください。' },
   receipt: { discount: '割引', totalPaid: 'お支払い合計', title: 'レシート', show: 'レシート', order: '注文', subtotal: '小計', taxIncluded: '内税', paidBy: '支払方法', thanks: 'ありがとうございました！', print: '印刷またはPDF保存' },
   discount: { action: '割引', title: '注文の割引', amount: '金額', percent: 'パーセント', value: '割引', reason: '理由', apply: '割引を適用' },
-  history: { title: '注文履歴', filterLabel: '開始日', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
+  history: { refundCardNote: "これは返金を記録するだけです。カード決済の返金は、カード端末またはMercado Pagoでお客様に行ってください。", title: '注文履歴', filterLabel: '開始日', empty: 'この日付の会計済み注文はありません。', refundAction: '返金', refundPrompt: 'この売上を返金する理由を入力してください。', reversalsTitle: '取消と返金', colReason: '理由', colBy: '担当', VOID: '取消', REFUND: '返金' },
   reports: { title: "売上レポート", from: "開始日", to: "終了日", orders: "注文数", gross: "総売上", byItem: "商品別", byCategory: "カテゴリー別", byHour: "時間帯別", item: "商品", category: "カテゴリー", qty: "数量", sales: "売上", hour: "時間", export: "CSVを書き出す", empty: "この期間の売上はありません。", uncategorized: "カテゴリーなし", note: "売上は税と割引を含み、チップは含みません。時間はこの端末のタイムゾーン（{zone}）です。", range: "開始日は終了日と同じか、それより前にしてください。" },
   zreports: { discounts: '割引', tips: 'チップ', title: 'Zレポート', triggerCorte: 'Zレポートを作成（レジ締め）', confirmCorte: '現在のシフトを締めてZレポートを作成しますか？この操作は元に戻せません。', noReports: 'レポートはまだありません。', voids: '取消', refunds: '返金', generated: 'Zレポートを作成しました', generatedAt: '作成日時', ordersClosed: '締めた注文' },
   staff: {
@@ -90,7 +93,7 @@ export default {
     empty: 'スタッフがいません。',
   },
   branches: { main: '本店', location: '店舗', report: '店舗別売上', total: '全店舗', add: '店舗を追加', editTitle: '店舗を編集', limitWarning: 'ご利用のプランの店舗数の上限に達しました。', name: '店舗名', empty: '店舗がありません。' },
-  menu: { copyFrom: 'メニューのコピー元', copy: 'メニューをコピー', copied: 'コピー済み', skipped: 'スキップ', addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
+  menu: { priceRange: "0から10000までの価格を入力してください。", copyFrom: 'メニューのコピー元', copy: 'メニューをコピー', copied: 'コピー済み', skipped: 'スキップ', addons: 'オプション', addonsHint: 'サイズやトッピングなどの有料オプション。価格はサーバーが各注文に加算します。', groupName: 'グループ名（例: サイズ）', required: '必須', multiple: '複数選択可', removeGroup: 'グループを削除', optionName: 'オプション', optionPrice: '追加料金', removeOption: 'オプションを削除', addOption: 'オプションを追加', addGroup: 'オプショングループを追加', title: 'メニュー', addItem: '品目を追加', editTitle: '品目を編集', limitWarning: 'ご利用のプランのメニュー品目数の上限に達しました。追加するにはプランをアップグレードしてください。', name: '品目名', category: 'カテゴリ', price: '価格', notes: '材料メモ（任意）', empty: 'メニュー品目はまだありません。' },
   settings: {
     tables: 'テーブル', tablesHint: 'スタッフは Android アプリでこれらのテーブルを選びます。テラスやバーなどのエリアを追加するとまとめて表示されます。', tableName: 'テーブル名', tableArea: 'エリア（任意）', addTable: 'テーブルを追加', removeTable: 'テーブルを削除',
     business: '店舗情報',

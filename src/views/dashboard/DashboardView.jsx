@@ -170,7 +170,7 @@ export default function DashboardView() {
       {loading ? (
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : error ? (
-        <p style={{ color: 'var(--accent-error)' }}>{error}</p>
+        <p role="alert" style={{ color: 'var(--accent-error)' }}>{error}</p>
       ) : (
         <>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', marginBottom: '24px' }}>
@@ -185,20 +185,20 @@ export default function DashboardView() {
               <h2 style={{ fontFamily: 'var(--font-mono)', marginBottom: '18px', fontSize: '1rem' }}>{t.dashboard.salesMix}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <PaymentDonut label={t.dashboard.cash} value={cash} total={paymentTotal} stroke="var(--primary)" progress={paymentTotal > 0 ? cash / paymentTotal : 0} />
-                <PaymentDonut label={t.dashboard.card} value={card} total={paymentTotal} stroke="#5aa9ff" progress={paymentTotal > 0 ? card / paymentTotal : 0} />
+                <PaymentDonut label={t.dashboard.card} value={card} total={paymentTotal} stroke="var(--accent-card)" progress={paymentTotal > 0 ? card / paymentTotal : 0} />
               </div>
             </div>
             <SalesBars
               title={t.dashboard.mostSold}
               items={dashboard?.mostSoldItems || []}
               emptyLabel={t.dashboard.noSalesYet}
-              accent="linear-gradient(90deg, var(--primary), #ff9d57)"
+              accent="var(--primary)"
             />
             <SalesBars
               title={t.dashboard.leastSold}
               items={dashboard?.leastSoldItems || []}
               emptyLabel={t.dashboard.noSalesYet}
-              accent="linear-gradient(90deg, #5aa9ff, #8bd3ff)"
+              accent="var(--accent-card)"
             />
           </div>
 

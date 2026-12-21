@@ -137,7 +137,7 @@ export default function StaffView() {
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '16px' }}>
             {usesPins ? t.staff.pinHint : t.staff.profileHint}
           </p>
-          {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
+          {error && <p role="alert" style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <Field label={t.staff.name} value={form.name} required onChange={e => setForm(current => ({ ...current, name: e.target.value }))} />
             <label className="ui-field">{t.staff.colRole}
@@ -224,7 +224,7 @@ export default function StaffView() {
         </div>
       ) : null}
       {error && !loading && staff.length === 0 && (
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--accent-error)' }}>
+        <div role="alert" className="glass-panel" style={{ textAlign: 'center', padding: '48px', color: 'var(--accent-error)' }}>
           {error}
         </div>
       )}

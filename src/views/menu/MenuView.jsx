@@ -105,9 +105,15 @@ export default function MenuView() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // A typo must not save a free (or negative) item; the server applies the same 0 to 10000 rule.
+    const price = Number(form.price);
+    if (String(form.price).trim() === '' || !Number.isFinite(price) || price < 0 || price > 10000) {
+      setError(t.menu.priceRange);
+      return;
+    }
     setSaving(true); setError('');
     try {
-      const payload = { ...form, price: parseFloat(form.price) || 0, option_groups: cleanGroups(form.option_groups) };
+      const payload = { ...form, price, option_groups: cleanGroups(form.option_groups) };
       if (editId) {
         await updateTenantMenuItem(editId, payload);
       } else {
@@ -167,15 +173,15 @@ export default function MenuView() {
             <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.menu.editTitle : t.menu.addItem}</h2>
             <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
           </div>
-          {error && <p style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
+          {error && <p role="alert" style={{ color: 'var(--accent-error)', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
           <form onSubmit={handleSubmit}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
               {[
                 { key: 'name', label: t.menu.name, type: 'text', required: true },
                 { key: 'category', label: t.menu.category, type: 'text' },
-                { key: 'price', label: t.menu.price, type: 'number' },
-              ].map(({ key, label, type, required }) => (
-                <Field key={key} label={label} type={type} value={form[key]} required={required} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))} />
+                { key: 'price', label: t.menu.price, type: 'number', required: true, min: 0, max: 10000, step: 'any' },
+              ].map(({ key, label, type, required, ...limits }) => (
+                <Field key={key} label={label} type={type} value={form[key]} required={required} {...limits} onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))} />
               ))}
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                 <input type="checkbox" checked={form.active} onChange={e => setForm(f => ({ ...f, active: e.target.checked }))} />

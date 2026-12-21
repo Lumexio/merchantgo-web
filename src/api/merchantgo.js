@@ -1,4 +1,5 @@
 import { clearSession, getSelectedTenant, getSession, setSession } from '../store/auth.js';
+import { timeZone } from '../dates.js';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ||
   (window.location.hostname === 'localhost' ? 'http://localhost:3001' : 'https://api.merchantgo.store');
@@ -740,12 +741,11 @@ export function copyMenuFrom(fromBranch) {
 
 // Sales by item, category and hour; days and hours are read in this browser's time zone.
 export function salesReport(from, to) {
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return merchantGoRequest(`/tenant/reports/sales?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&tz=${encodeURIComponent(tz)}`);
+  return merchantGoRequest(`/tenant/reports/sales?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&tz=${encodeURIComponent(timeZone())}`);
 }
 
 export function branchSalesReport(from) {
-  return merchantGoRequest(`/tenant/reports/branches?from=${encodeURIComponent(from)}`);
+  return merchantGoRequest(`/tenant/reports/branches?from=${encodeURIComponent(from)}&tz=${encodeURIComponent(timeZone())}`);
 }
 
 export function listTenantBranches() {

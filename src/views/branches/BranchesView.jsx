@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { listTenantBranches, createTenantBranch, updateTenantBranch, branchSalesReport } from '../../api/merchantgo.js';
 import { money } from '../../money.js';
 import { managesLocations, shownName } from '../../screens.js';
+import { localDay } from '../../dates.js';
 
 /** Sales per location and in total since a day; owners and admins on a plan with several locations. */
 function BranchReport({ t }) {
-  const [from, setFrom] = useState(() => new Date().toISOString().slice(0, 10));
+  const [from, setFrom] = useState(() => localDay());
   const [report, setReport] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
