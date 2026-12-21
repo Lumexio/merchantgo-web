@@ -3,13 +3,12 @@ import { createTenantMenuItem, saveTenantSettings } from '../api/merchantgo.js';
 import { getSession, setSession, subscribeSession } from '../store/auth.js';
 import { useI18n } from '../locales/index.jsx';
 import { COMMON_CURRENCIES } from '../money.js';
-import { Dialog } from './ui/index.jsx';
+import { Button, Dialog, Field } from './ui/index.jsx';
 
 const TYPES = [['solo', 'typeSolo', 'hintSolo'], ['staff', 'typeStaff', 'hintStaff'], ['multi', 'typeMulti', 'hintMulti']];
 const EMPTY_ITEMS = [{ name: '', price: '' }, { name: '', price: '' }, { name: '', price: '' }];
 
 // ds-allow-hardcode:start -- same inline field values as the Settings sections; no spacing tokens yet.
-const fieldStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', minHeight: '44px' };
 
 /**
  * First-run setup for owners and admins: business type, currency and tax, first menu items.
@@ -82,13 +81,11 @@ export default function SetupWizard({ open = false, onClose }) {
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px' }}>
           <label style={{ display: 'grid', gap: '6px' }}>{t.settings.currency}
             {/* ds-allow-native-select: the app has no custom select; Business settings uses the native one too */}
-            <select value={form.currency} onChange={e => setForm(f => ({ ...f, currency: e.target.value }))} style={fieldStyle}>
+            <select value={form.currency} onChange={e => setForm(f => ({ ...f, currency: e.target.value }))} className="ui-input">
               {currencies.map(code => <option key={code} value={code}>{code} · {names.of(code)}</option>)}
             </select>
           </label>
-          <label style={{ display: 'grid', gap: '6px' }}>{t.settings.taxRate}
-            <input type="number" min="0" max="50" step="any" value={form.tax_rate} onChange={e => setForm(f => ({ ...f, tax_rate: e.target.value }))} style={fieldStyle} />
-          </label>
+          <Field label={t.settings.taxRate} type="number" min="0" max="50" step="any" value={form.tax_rate} onChange={e => setForm(f => ({ ...f, tax_rate: e.target.value }))} />
         </div>
         <p style={{ margin: '-8px 0 0', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{t.setup.taxHint}</p>
 
@@ -96,8 +93,8 @@ export default function SetupWizard({ open = false, onClose }) {
           <legend style={{ fontWeight: 700, marginBottom: '8px' }}>{t.setup.items}</legend>
           {items.map((item, index) => (
             <div key={index} style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px' }}>
-              <input aria-label={`${t.menu.name} ${index + 1}`} placeholder={t.menu.name} value={item.name} maxLength={120} onChange={e => setItem(index, 'name', e.target.value)} style={fieldStyle} />
-              <input aria-label={`${t.menu.price} ${index + 1}`} placeholder={t.menu.price} type="number" min="0" step="any" value={item.price} onChange={e => setItem(index, 'price', e.target.value)} style={fieldStyle} />
+              <input aria-label={`${t.menu.name} ${index + 1}`} placeholder={t.menu.name} value={item.name} maxLength={120} onChange={e => setItem(index, 'name', e.target.value)} className="ui-input" />
+              <input aria-label={`${t.menu.price} ${index + 1}`} placeholder={t.menu.price} type="number" min="0" step="any" value={item.price} onChange={e => setItem(index, 'price', e.target.value)} className="ui-input" />
             </div>
           ))}
         </fieldset>
@@ -105,10 +102,10 @@ export default function SetupWizard({ open = false, onClose }) {
         {error && <p role="alert" style={{ margin: 0, color: 'var(--accent-error)' }}>{error}</p>}
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', flexWrap: 'wrap' }}>
-          <button type="button" className="btn-secondary" disabled={saving} onClick={() => (open ? onClose?.() : save({}, []))}>
+          <Button variant="secondary" disabled={saving} onClick={() => (open ? onClose?.() : save({}, []))}>
             {open ? t.common.cancel : t.setup.skip}
-          </button>
-          <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.setup.finish}</button>
+          </Button>
+          <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.setup.finish}</Button>
         </div>
     </Dialog>
   );

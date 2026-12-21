@@ -4,7 +4,7 @@ import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import { getSession } from '../../store/auth.js';
 import { kitchenDone, merchantGoRequest } from '../../api/merchantgo.js';
-import { notify } from '../../components/ui/index.jsx';
+import { Button, notify } from '../../components/ui/index.jsx';
 
 export default function KDSView() {
   const { t, lang } = useI18n();
@@ -116,7 +116,7 @@ export default function KDSView() {
       {muted && (
         <div role="status" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap', padding: '12px 16px', border: '2px solid var(--outline)', background: 'var(--glass-overlay)', color: 'var(--text-main)', fontWeight: 700 }}>
           {t.kds.soundOff}
-          <button type="button" className="btn-pos" onClick={turnOnSound}>{t.kds.soundOn}</button>
+          <Button onClick={turnOnSound}>{t.kds.soundOn}</Button>
         </div>
       )}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', padding: '16px 24px 0 24px' }}>
@@ -153,9 +153,9 @@ export default function KDSView() {
                 </ul>
               </div>
               <div style={{ padding: '16px', borderTop: '1px solid var(--border-glass)' }}>
-                <button onClick={() => bumpOrder(order)} className="btn-pos" style={{ width: '100%', padding: '14px', fontSize: '1.1rem', backgroundColor: 'var(--accent-success)', color: 'var(--on-success)' }}>
+                <Button variant="success" size="lg" block onClick={() => bumpOrder(order)}>
                   {t.kds.bump}
-                </button>
+                </Button>
               </div>
             </div>
           ))
