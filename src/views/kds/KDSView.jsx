@@ -16,6 +16,8 @@ export default function KDSView() {
   // One sound player for the screen. Browsers keep it muted until someone clicks the page (after a reload, say),
   // and a kitchen screen is rarely clicked, so the screen says when beeps are off and offers a button.
   const audio = useRef(null);
+  // Tickets whose "done" is still being saved; a void or shift close in the meantime means they must not come back.
+  const pending = useRef(new Set());
   const [muted, setMuted] = useState(false);
   useEffect(() => {
     const Player = window.AudioContext || window.webkitAudioContext;
@@ -72,6 +74,7 @@ export default function KDSView() {
     // An edit replaces the ticket (or brings back a finished one when items were added); a void takes it off.
     socket.on('orderUpdated', (payload) => {
       if (payload.reversal) {
+        pending.current.delete(payload.id);
         setOrders(current => current.filter(o => o.id !== payload.id));
         return;
       }
@@ -80,7 +83,7 @@ export default function KDSView() {
         : [...current, { ...payload, kds_received_at: new Date() }]);
     });
 
-    socket.on('shiftClosed', () => setOrders([]));
+    socket.on('shiftClosed', () => { pending.current.clear(); setOrders([]); });
 
     return () => socket.disconnect();
   }, [session?.token]);
@@ -88,8 +91,10 @@ export default function KDSView() {
   // Saved on the server so the ticket stays done on every screen; it leaves this screen either way.
   // If the server does not save it, the ticket comes back so the kitchen does not lose it.
   const bumpOrder = (order) => {
+    pending.current.add(order.id);
     setOrders(c => c.filter(o => o.id !== order.id));
-    kitchenDone(order.id).catch(error => {
+    kitchenDone(order.id).then(() => pending.current.delete(order.id), error => {
+      if (!pending.current.delete(order.id)) return; // voided or shift closed meanwhile: it stays off the screen
       setOrders(c => (c.some(o => o.id === order.id) ? c : [order, ...c]));
       notify(`${t.kds.bumpFailed} ${error.message}`, 'error');
     });
