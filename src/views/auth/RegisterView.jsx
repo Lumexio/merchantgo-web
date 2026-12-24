@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerOwner } from '../../api/merchantgo.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
 export default function RegisterView() {
@@ -44,11 +44,11 @@ export default function RegisterView() {
         )}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div className="ui-tabs">
             {['SOLO_FOOD_TRUCK', 'MULTI_STATION_BAR'].map(m => (
               <button
                 key={m} type="button" onClick={() => setMode(m)}
-                style={{ flex: 1, padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-glass)', backgroundColor: mode === m ? 'rgba(var(--primary-rgb, 255, 107, 0), 0.15)' : 'transparent', color: mode === m ? 'var(--primary)' : 'var(--text-muted)', cursor: 'pointer', fontWeight: 600, fontSize: '0.8rem' }}
+                className="ui-tab" aria-pressed={mode === m} style={{ flex: 1 }}
               >
                 {m === 'SOLO_FOOD_TRUCK' ? t.auth.soloFoodTruck : t.auth.multiStationBar}
               </button>
@@ -57,9 +57,9 @@ export default function RegisterView() {
           <Field label={t.auth.businessName} autoComplete="organization" value={name} onChange={e => setName(e.target.value)} required />
           <Field label={t.auth.email} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
           <Field label={t.auth.password} type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} />
-          <button type="submit" className="btn-pos" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
+          <Button block type="submit" disabled={loading}>
             {loading ? t.auth.registering : t.auth.register}
-          </button>
+          </Button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '16px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>

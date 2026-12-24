@@ -5,7 +5,7 @@ import { getSession } from '../../store/auth.js';
 import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import DiscountDialog from '../../components/DiscountDialog.jsx';
-import { askText } from '../../components/ui/index.jsx';
+import { Button, askText } from '../../components/ui/index.jsx';
 
 export default function OrdersView() {
   const { t, lang } = useI18n();
@@ -85,8 +85,8 @@ export default function OrdersView() {
                   {canViewTotal && <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>}
                   {canVoid && (
                     <td style={{ padding: '14px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      <button onClick={() => setDiscounting(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', marginRight: '8px' }}>{t.discount.action}</button>
-                      <button onClick={() => handleVoid(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)' }}>{t.orders.voidAction}</button>
+                      <Button variant="secondary" size="sm" onClick={() => setDiscounting(order)} style={{ marginRight: '8px' }}>{t.discount.action}</Button>
+                      <Button variant="danger" size="sm" onClick={() => handleVoid(order)}>{t.orders.voidAction}</Button>
                     </td>
                   )}
                 </tr>

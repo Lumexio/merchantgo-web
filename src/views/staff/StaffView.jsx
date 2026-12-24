@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { listTenantStaff, createTenantStaff, updateTenantStaff, getStationCode, listTenantBranches } from '../../api/merchantgo.js';
 import { branchKey, managesLocations, shownName } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Link } from 'react-router-dom';
 import { Plus, X } from 'lucide-react';
@@ -91,7 +91,6 @@ export default function StaffView() {
     setShowForm(true);
   };
 
-  const inputStyle = { backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '10px 14px', color: 'var(--text-main)', fontSize: '0.9rem', outline: 'none' };
   const cell = { padding: '14px 20px' };
   const head = { ...cell, textAlign: 'left', fontWeight: 600 };
 
@@ -101,9 +100,9 @@ export default function StaffView() {
         <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.staff.title}</h1>
         <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{staff.length} / {staffLimit}</span>
         {isAdmin && !atLimit && (
-          <button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} className="btn-pos" style={{ marginLeft: 'auto' }}>
+          <Button onClick={() => { setForm(EMPTY_FORM); setEditId(null); setShowForm(true); }} style={{ marginLeft: 'auto' }}>
             <Plus size={16} /> {t.staff.add}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -132,7 +131,7 @@ export default function StaffView() {
         <div className="glass-panel" style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontFamily: 'var(--font-mono)' }}>{editId ? t.staff.editTitle : t.staff.addTitle}</h2>
-            <button onClick={() => setShowForm(false)} aria-label={t.common.close} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', minWidth: '44px', minHeight: '44px', display: 'grid', placeItems: 'center' }}><X size={20} /></button>
+            <button type="button" onClick={() => setShowForm(false)} aria-label={t.common.close} className="ui-icon"><X size={20} /></button>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '16px' }}>
             {usesPins ? t.staff.pinHint : t.staff.profileHint}
@@ -142,7 +141,7 @@ export default function StaffView() {
             <Field label={t.staff.name} value={form.name} required onChange={e => setForm(current => ({ ...current, name: e.target.value }))} />
             <label className="ui-field">{t.staff.colRole}
               <select value={form.role} onChange={e => setForm(current => ({ ...current, role: e.target.value }))}
-                style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
+                className="ui-input">
                 {assignableRoles.map(role => <option key={role} value={role}>{t.roles[role] || role}</option>)}
               </select>
             </label>
@@ -150,7 +149,7 @@ export default function StaffView() {
               <label className="ui-field">{t.staff.location}
                 {/* ds-allow-native-select: same native select as the role field above */}
                 <select value={form.branchId || session?.selected_branch || session?.branch_id || ''} onChange={e => setForm(current => ({ ...current, branchId: e.target.value }))}
-                  style={{ ...inputStyle, backgroundColor: 'var(--bg-dark)' }}>
+                  className="ui-input">
                   {branches.map(branch => <option key={branchKey(branch)} value={branchKey(branch)}>{shownName(branch.name, t)}</option>)}
                 </select>
               </label>
@@ -168,8 +167,8 @@ export default function StaffView() {
               {t.staff.active}
             </label>
             <div style={{ display: 'flex', gap: '12px' }}>
-              <button type="submit" className="btn-pos" disabled={saving}>{saving ? t.common.loading : t.common.save}</button>
-              <button type="button" className="btn-secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</button>
+              <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.common.save}</Button>
+              <Button variant="secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</Button>
             </div>
           </form>
         </div>
@@ -213,7 +212,7 @@ export default function StaffView() {
                   {isAdmin && (
                     <td style={{ ...cell, textAlign: 'center' }}>
                       {canEdit(member) && (
-                        <button onClick={() => openEdit(member)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.staff.edit}</button>
+                        <Button variant="secondary" size="sm" onClick={() => openEdit(member)}>{t.staff.edit}</Button>
                       )}
                     </td>
                   )}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { requestPasswordReset, resetPassword } from '../../api/merchantgo.js';
-import { Field } from '../../components/ui/index.jsx';
+import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 
 // ds-allow-hardcode:start -- same inline layout values as LoginView and RegisterView; this app has no spacing or size tokens yet.
@@ -55,9 +55,9 @@ export default function ForgotPasswordView() {
               <Field label={t.reset.newPassword} type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" />
             </>
           )}
-          <button type="submit" className="btn-pos" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
+          <Button block type="submit" disabled={loading}>
             {loading ? t.common.loading : codeSent ? t.reset.save : t.reset.sendCode}
-          </button>
+          </Button>
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.85rem' }}>

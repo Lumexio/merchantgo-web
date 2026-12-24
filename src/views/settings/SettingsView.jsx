@@ -11,6 +11,7 @@ import { LANGUAGES, useI18n } from '../../locales/index.jsx';
 import { useTheme } from '../../store/theme.jsx';
 import BusinessSettings from './BusinessSettings.jsx';
 import CardTerminals from './CardTerminals.jsx';
+import { Button } from '../../components/ui/index.jsx';
 
 
 export default function SettingsView() {
@@ -136,9 +137,9 @@ export default function SettingsView() {
 
       <div className="glass-panel" style={sectionStyle}>
         <p style={labelStyle}>{t.settings.language}</p>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div className="ui-tabs" style={{ width: 'fit-content', maxWidth: '100%' }}>
           {LANGUAGES.map(([code, label]) => (
-            <button key={code} onClick={() => setLang(code)} className={lang === code ? 'btn-pos' : 'btn-secondary'} style={{ padding: '8px 20px' }}>
+            <button key={code} type="button" onClick={() => setLang(code)} className="ui-tab" aria-pressed={lang === code}>
               {label}
             </button>
           ))}
@@ -162,14 +163,14 @@ export default function SettingsView() {
       {canChangeTheme && (
         <div className="glass-panel" style={sectionStyle}>
           <p style={labelStyle}>{t.settings.theme}</p>
-          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <div className="ui-tabs" style={{ width: 'fit-content', maxWidth: '100%' }}>
             {[
               ['dark-default', t.settings.themeDark], 
               ['light-default', t.settings.themeLight],
               ['dark-ocean', t.settings.themeOcean],
               ['light-warm', t.settings.themeWarm]
             ].map(([val, label]) => (
-              <button key={val} onClick={() => setTheme(val)} className={theme === val ? 'btn-pos' : 'btn-secondary'} style={{ padding: '8px 20px' }}>
+              <button key={val} type="button" onClick={() => setTheme(val)} className="ui-tab" aria-pressed={theme === val}>
                 {label}
               </button>
             ))}
@@ -181,9 +182,9 @@ export default function SettingsView() {
         <p style={labelStyle}>{t.settings.googleDrive}</p>
         {isFree ? (
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <button onClick={() => connectGoogleDrive()} className="btn-secondary">{t.settings.connectDrive}</button>
-            <button onClick={handlePushDrive} className="btn-secondary">{t.settings.pushDrive}</button>
-            <button onClick={handlePreviewDrive} className="btn-secondary">{t.settings.previewDrive}</button>
+            <Button variant="secondary" onClick={() => connectGoogleDrive()}>{t.settings.connectDrive}</Button>
+            <Button variant="secondary" onClick={handlePushDrive}>{t.settings.pushDrive}</Button>
+            <Button variant="secondary" onClick={handlePreviewDrive}>{t.settings.previewDrive}</Button>
           </div>
         ) : (
           <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.settings.driveFreeOnly}</p>
@@ -194,13 +195,13 @@ export default function SettingsView() {
       <div className="glass-panel" style={sectionStyle}>
         <p style={labelStyle}>{t.settings.snapshot}</p>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button onClick={handleExportSnapshot} className="btn-secondary">{t.settings.exportSnapshot}</button>
+          <Button variant="secondary" onClick={handleExportSnapshot}>{t.settings.exportSnapshot}</Button>
           <label className="btn-secondary" style={{ cursor: 'pointer' }}>
             {t.settings.importSnapshot}
             <input type="file" accept="application/json" onChange={handleImportSnapshot} style={{ display: 'none' }} />
           </label>
           {mergePreview && (
-            <button onClick={handleResetPreview} className="btn-secondary">{t.settings.clearPreview}</button>
+            <Button variant="secondary" onClick={handleResetPreview}>{t.settings.clearPreview}</Button>
           )}
         </div>
         {snapshotStatus && <p style={{ marginTop: '12px', fontSize: '0.85rem', color: statusColor(snapshotStatus) }}>{snapshotStatus}</p>}
@@ -214,14 +215,14 @@ export default function SettingsView() {
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{pendingSource || t.settings.previewReady}</p>
             </div>
             {pendingSnapshot && (
-              <button
+              <Button
                 onClick={handleCommitMerge}
-                className="btn-pos"
+                
                 disabled={unresolvedConflicts > 0}
-                style={{ justifyContent: 'center', opacity: unresolvedConflicts > 0 ? 0.65 : 1 }}
+                
               >
                 {t.settings.commitMerge}
-              </button>
+              </Button>
             )}
           </div>
 
@@ -260,7 +261,8 @@ export default function SettingsView() {
                     <select
                       value={resolutions[conflict.key] || ''}
                       onChange={(event) => setResolutions((current) => ({ ...current, [conflict.key]: event.target.value }))}
-                      style={{ minWidth: '180px', padding: '8px 10px', borderRadius: 0, border: '1px solid var(--border-glass)', backgroundColor: 'var(--glass-overlay)', color: 'var(--text-main)' }}
+                      className="ui-input ui-sm"
+                      style={{ minWidth: '180px' }}
                     >
                       <option value="">{t.settings.selectResolution}</option>
                       {conflict.allowedResolutions.includes('keep_current') && <option value="keep_current">{t.settings.keepCurrent}</option>}
