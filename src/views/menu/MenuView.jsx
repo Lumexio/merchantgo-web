@@ -130,7 +130,7 @@ export default function MenuView() {
 
   const openEdit = (item) => {
     setForm({
-      name: item.name || '', category: item.category || '', price: String(item.price || ''), notes: item.notes || '', active: item.active !== false,
+      name: item.name || '', category: item.category || '', price: String(item.price ?? ''), notes: item.notes || '', active: item.active !== false,
       option_groups: (item.option_groups || []).map(group => ({ ...group, options: group.options.map(option => ({ name: option.name, price: String(option.price || '') })) })),
     });
     setEditId(item.$id || item.id);

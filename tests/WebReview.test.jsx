@@ -82,6 +82,18 @@ describe('kitchen display after review', () => {
     expect(document.body.textContent).toContain('The ticket could not be marked done, so it is back on the screen. Network down.');
   });
 
+  it('keeps a ticket voided while its "done" was being saved off the screen when that save fails', async () => {
+    let failDone;
+    api.kitchenDone.mockImplementation(() => new Promise((_resolve, reject) => { failDone = reject; }));
+    const view = await render(KDSView);
+    await serverSends('connect');
+    await serverSends('orderCreated', { id: 'o4', table: 'Patio', items: ['Taco x1'] });
+    await act(async () => { button(view, 'Done').click(); });
+    await serverSends('orderUpdated', { id: 'o4', table: 'Patio', items: ['Taco x1'], reversal: 'VOID' });
+    await act(async () => { failDone(new Error('Network down.')); });
+    expect(tickets(view)).toBe(0);
+  });
+
   it('says when the browser mutes the beep and turns it on with one click', async () => {
     let player;
     window.AudioContext = class extends MutedPlayer { constructor() { super(); player = this; } };
@@ -122,6 +134,18 @@ describe('order history after review', () => {
 });
 
 describe('menu prices after review', () => {
+  it('saves a free item without making the owner type its 0 price again', async () => {
+    setSession({ id: 'o', role: 'OWNER', plan: 'PRO', token: 't', settings: { currency: 'USD' }, entitlements: { limits: { menuItems: 50 } } });
+    api.listTenantMenuItems.mockResolvedValue({ items: [{ $id: 'w1', name: 'Water', category: 'Drinks', price: 0 }] });
+    api.updateTenantMenuItem.mockResolvedValue({});
+    const view = await render(MenuView);
+    await act(async () => { [...view.querySelectorAll('button')].find(b => b.getAttribute('aria-label')?.includes('Water') || b.textContent.trim() === 'Edit').click(); });
+    const price = [...view.querySelectorAll('label')].find(l => l.textContent.trim().startsWith('Price')).control;
+    expect(price.value).toBe('0');
+    await act(async () => { price.form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+    expect(api.updateTenantMenuItem.mock.calls[0][1].price).toBe(0);
+  });
+
   it('refuses a negative price instead of saving the item', async () => {
     setSession({ id: 'o', role: 'OWNER', plan: 'PRO', token: 't', settings: { currency: 'USD' }, entitlements: { limits: { menuItems: 50 } } });
     api.listTenantMenuItems.mockResolvedValue({ items: [] });
