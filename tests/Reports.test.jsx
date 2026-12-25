@@ -79,4 +79,9 @@ describe('sales reports', () => {
     expect(showsScreen('reports', { role: 'MANAGER' })).toBe(true);
     expect(showsScreen('reports', { role: 'CASHIER' })).toBe(false);
   });
+
+  it('keeps menu names that look like formulas as text, and numbers as numbers', () => {
+    const csv = toCsv([['=HYPERLINK("https://evil.example","Latte")', '+1', '@SUM(A1)', '-x', '-3.00', '12.50']]).slice(1);
+    expect(csv).toBe(`"'=HYPERLINK(""https://evil.example"",""Latte"")",'+1,'@SUM(A1),'-x,-3.00,12.50`);
+  });
 });
