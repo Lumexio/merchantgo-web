@@ -9,6 +9,7 @@ import {
 import { getSession, subscribeSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
 import { planName } from '../../screens.js';
+import { Button } from '../../components/ui/index.jsx';
 
 const formatCurrency = money;
 
@@ -94,7 +95,7 @@ function DriveAlert({ onConnect, t }) {
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <Link to="/settings" className="btn-secondary" style={{ textDecoration: 'none' }}>{t.dashboard.openSettings}</Link>
-          <button onClick={onConnect} className="btn-pos">{t.settings.connectDrive}</button>
+          <Button onClick={onConnect}>{t.settings.connectDrive}</Button>
         </div>
       </div>
     </div>
