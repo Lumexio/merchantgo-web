@@ -6,7 +6,7 @@ import { getSession } from '../../store/auth.js';
 import { shownName } from '../../screens.js';
 import { useI18n } from '../../locales/index.jsx';
 import Receipt from '../../components/Receipt.jsx';
-import { askText } from '../../components/ui/index.jsx';
+import { Button, askText } from '../../components/ui/index.jsx';
 
 export default function HistoryView() {
   const { t, lang } = useI18n();
@@ -63,7 +63,7 @@ export default function HistoryView() {
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.history.filterLabel}
             <input
               type="date" value={from} onChange={e => setFrom(e.target.value)}
-              style={{ backgroundColor: 'var(--glass-overlay)', border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '8px 12px', color: 'var(--text-main)', fontSize: '0.85rem' }}
+              className="ui-input ui-sm"
             />
           </label>
         </div>
@@ -123,10 +123,10 @@ export default function HistoryView() {
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700 }}>{order.total != null ? money(order.total) : '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', color: 'var(--text-muted)' }}>{order.tip ? money(order.tip) : '—'}</td>
                   <td style={{ ...cell, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                    <button onClick={() => setReceipt(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>{t.receipt.show}</button>
+                    <Button variant="secondary" size="sm" onClick={() => setReceipt(order)}>{t.receipt.show}</Button>
                     {/* Cashed-out sales are closed in a Z-report and cannot be refunded. */}
                     {canRefund && !order.cashed_out_at && (
-                      <button onClick={() => handleRefund(order)} className="btn-secondary" style={{ padding: '6px 12px', fontSize: '0.8rem', color: 'var(--accent-error)', marginLeft: '8px' }}>{t.history.refundAction}</button>
+                      <Button variant="danger" size="sm" onClick={() => handleRefund(order)} style={{ marginLeft: '8px' }}>{t.history.refundAction}</Button>
                     )}
                   </td>
                 </tr>

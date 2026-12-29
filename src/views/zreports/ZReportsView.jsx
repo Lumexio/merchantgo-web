@@ -3,7 +3,7 @@ import { money } from '../../money.js';
 import { listTenantReports, merchantGoRequest } from '../../api/merchantgo.js';
 import { getSession } from '../../store/auth.js';
 import { useI18n } from '../../locales/index.jsx';
-import { ask } from '../../components/ui/index.jsx';
+import { Button, ask } from '../../components/ui/index.jsx';
 
 export default function ZReportsView() {
   const { t, lang } = useI18n();
@@ -51,9 +51,9 @@ export default function ZReportsView() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
         <h1 style={{ fontFamily: 'var(--font-mono)', fontSize: '1.6rem' }}>{t.zreports.title}</h1>
         {isAdmin && (
-          <button onClick={handleCorte} disabled={running} className="btn-pos" style={{ marginLeft: 'auto' }}>
+          <Button onClick={handleCorte} disabled={running} style={{ marginLeft: 'auto' }}>
             {running ? t.common.loading : t.zreports.triggerCorte}
-          </button>
+          </Button>
         )}
       </div>
 
