@@ -11,6 +11,7 @@ import { LANGUAGES, useI18n } from '../../locales/index.jsx';
 import { useTheme } from '../../store/theme.jsx';
 import BusinessSettings from './BusinessSettings.jsx';
 import CardTerminals from './CardTerminals.jsx';
+import StockMachineSync from './StockMachineSync.jsx';
 import { Button } from '../../components/ui/index.jsx';
 
 
@@ -157,6 +158,13 @@ export default function SettingsView() {
         <section className="glass-panel" style={sectionStyle} aria-label={t.terminals.title}>
           <p style={labelStyle}>{t.terminals.title}</p>
           <CardTerminals />
+        </section>
+      )}
+
+      {['OWNER', 'ADMIN'].includes(getSession()?.role) && !isFree && (
+        <section className="glass-panel" style={sectionStyle} aria-label={t.stockSync.title}>
+          <p style={labelStyle}>{t.stockSync.title}</p>
+          <StockMachineSync />
         </section>
       )}
 

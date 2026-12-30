@@ -3,7 +3,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { setSession } from '../src/store/auth.js';
 
-const api = vi.hoisted(() => ({ listTenantMenuItems: vi.fn(), createTenantMenuItem: vi.fn(), updateTenantMenuItem: vi.fn() }));
+const api = vi.hoisted(() => ({ listTenantMenuItems: vi.fn(), createTenantMenuItem: vi.fn(), updateTenantMenuItem: vi.fn(), stockConnectionStatus: vi.fn(), listStockProducts: vi.fn() }));
 vi.mock('../src/api/merchantgo.js', () => api);
 const { default: MenuView } = await import('../src/views/menu/MenuView.jsx');
 

@@ -1,14 +1,44 @@
 import { useEffect, useState } from 'react';
 import { money } from '../../money.js';
-import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom } from '../../api/merchantgo.js';
+import { listTenantMenuItems, createTenantMenuItem, updateTenantMenuItem, listTenantBranches, copyMenuFrom, stockConnectionStatus, listStockProducts } from '../../api/merchantgo.js';
 import { branchKey, managesLocations, shownName } from '../../screens.js';
 import { getSession } from '../../store/auth.js';
 import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
-const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true, option_groups: [] };
+const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true, option_groups: [], stock_components: [] };
 // ds-allow-hardcode:start -- same inline field values as the rest of this form; no spacing tokens yet.
+
+/**
+ * What one unit of this item takes from StockMachine when an order is paid, in each product's own unit
+ * (0.15 for 150 g of a product counted in kg). Items with nothing here never touch stock.
+ */
+function StockComponentsEditor({ rows, products, onChange, t }) {
+  const setRow = (i, patch) => onChange(rows.map((row, index) => (index === i ? { ...row, ...patch } : row)));
+  return (
+    <fieldset style={{ border: '1px solid var(--border-glass)', borderRadius: 'var(--radius-md)', padding: '16px', marginBottom: '16px', display: 'grid', gap: '12px' }}>
+      <legend style={{ padding: '0 6px' }}>{t.recipes.title}</legend>
+      <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t.recipes.hint}</p>
+      {rows.map((row, i) => (
+        <div key={i} className="recipe-row">
+          <select aria-label={`${t.recipes.product} ${i + 1}`} value={row.product_id} onChange={e => setRow(i, { product_id: e.target.value })} className="ui-input">
+            <option value="">{t.recipes.choose}</option>
+            {products.map(product => <option key={product.id} value={product.id}>{product.name} · {product.location}</option>)}
+          </select>
+          <input aria-label={`${t.recipes.amount} ${i + 1}`} placeholder={t.recipes.amount} type="number" min="0" step="any" value={row.quantity} onChange={e => setRow(i, { quantity: e.target.value })} className="ui-input" />
+          <Button variant="secondary" aria-label={`${t.recipes.remove} ${i + 1}`} onClick={() => onChange(rows.filter((_, index) => index !== i))}>×</Button>
+        </div>
+      ))}
+      <Button variant="secondary" style={{ justifySelf: 'start' }} onClick={() => onChange([...rows, { product_id: '', quantity: '1' }])}>{t.recipes.add}</Button>
+    </fieldset>
+  );
+}
+
+/** Rows with a product and an amount above 0, as the server expects them. */
+const cleanComponents = rows => rows
+  .filter(row => row.product_id && Number(row.quantity) > 0)
+  .map(row => ({ product_id: Number(row.product_id), quantity: Number(row.quantity) }));
 
 /** Priced add-on groups for one menu item, such as Size (required, one) or Extras (several). The server prices them. */
 function OptionGroupsEditor({ groups, onChange, t }) {
@@ -61,6 +91,21 @@ export default function MenuView() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
+  // StockMachine products, once the owner has connected it; null hides recipes. Owners and admins edit them,
+  // managers only see them (the server enforces both).
+  const paid = session?.plan !== 'FREE';
+  const canEditRecipes = paid && ['OWNER', 'ADMIN'].includes(session?.role);
+  const [stockProducts, setStockProducts] = useState(null);
+  useEffect(() => {
+    if (!paid || !isAdmin) return;
+    // A failing lookup only hides recipes; the menu itself keeps working.
+    Promise.resolve()
+      .then(stockConnectionStatus)
+      .then(status => (status?.connected ? listStockProducts().then(data => setStockProducts(data.products || [])) : null))
+      .catch(() => setStockProducts(null));
+  }, [paid, isAdmin]);
+  const productName = id => stockProducts?.find(product => product.id === id)?.name ?? `#${id}`;
+
   const fetchItems = async () => {
     setLoading(true);
     try {
@@ -112,7 +157,9 @@ export default function MenuView() {
     }
     setSaving(true); setError('');
     try {
-      const payload = { ...form, price, option_groups: cleanGroups(form.option_groups) };
+      const payload = { ...form, price, option_groups: cleanGroups(form.option_groups), stock_components: cleanComponents(form.stock_components) };
+      // Only an owner or admin with StockMachine connected changes recipes; others keep what is saved.
+      if (!(canEditRecipes && stockProducts)) delete payload.stock_components;
       if (editId) {
         await updateTenantMenuItem(editId, payload);
       } else {
@@ -131,6 +178,7 @@ export default function MenuView() {
     setForm({
       name: item.name || '', category: item.category || '', price: String(item.price ?? ''), notes: item.notes || '', active: item.active !== false,
       option_groups: (item.option_groups || []).map(group => ({ ...group, options: group.options.map(option => ({ name: option.name, price: String(option.price || '') })) })),
+      stock_components: (item.stock_components || []).map(component => ({ product_id: String(component.product_id), quantity: String(component.quantity) })),
     });
     setEditId(item.$id || item.id);
     setShowForm(true);
@@ -197,6 +245,9 @@ export default function MenuView() {
               />
             </label>
             <OptionGroupsEditor groups={form.option_groups} onChange={option_groups => setForm(f => ({ ...f, option_groups }))} t={t} />
+            {canEditRecipes && stockProducts && (
+              <StockComponentsEditor rows={form.stock_components} products={stockProducts} onChange={stock_components => setForm(f => ({ ...f, stock_components }))} t={t} />
+            )}
             <div style={{ display: 'flex', gap: '12px' }}>
               <Button type="submit" disabled={saving}>{saving ? t.common.loading : t.common.save}</Button>
               <Button variant="secondary" onClick={() => setShowForm(false)}>{t.common.cancel}</Button>
@@ -230,6 +281,11 @@ export default function MenuView() {
                     {item.name}
                     {item.notes && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{item.notes}</span>}
                     {item.option_groups?.length > 0 && <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{t.menu.addons}: {item.option_groups.map(group => group.name).join(', ')}</span>}
+                    {stockProducts && item.stock_components?.length > 0 && (
+                      <span data-test="stock-uses" style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                        {t.recipes.uses}: {item.stock_components.map(component => `${productName(component.product_id)} × ${component.quantity}`).join(', ')}
+                      </span>
+                    )}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{item.category || '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{money(item.price || 0)}</td>

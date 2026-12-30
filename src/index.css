@@ -401,3 +401,15 @@ select:disabled {
 @media (prefers-reduced-motion: reduce) {
   .btn-pos, .btn-secondary { transition: none; }
 }
+
+/* Menu recipe rows: product, amount, remove; one column on phones. */
+.recipe-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 8px;
+}
+@media (max-width: 768px) {
+  .recipe-row {
+    grid-template-columns: 1fr !important;
+  }
+}
