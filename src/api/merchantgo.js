@@ -929,3 +929,21 @@ export function listCardTerminals() {
 export function enableTerminalPosMode(terminalId) {
   return merchantGoRequest(`/payments/terminals/${encodeURIComponent(terminalId)}/pos-mode`, { method: 'POST' });
 }
+
+// ── StockMachine: menu recipes take stock when an order is paid (the key stays on the server) ──
+
+export function stockConnectionStatus() {
+  return merchantGoRequest('/stock/connection');
+}
+
+export function connectStockMachine(key) {
+  return merchantGoRequest('/stock/connection', { method: 'POST', body: JSON.stringify({ key }) });
+}
+
+export function disconnectStockMachine() {
+  return merchantGoRequest('/stock/connection', { method: 'DELETE' });
+}
+
+export function listStockProducts() {
+  return merchantGoRequest('/stock/products');
+}

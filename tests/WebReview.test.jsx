@@ -13,6 +13,7 @@ vi.mock('socket.io-client', () => ({ io }));
 const api = vi.hoisted(() => ({
   merchantGoRequest: vi.fn(), refundOrder: vi.fn(), kitchenDone: vi.fn(),
   listTenantMenuItems: vi.fn(), createTenantMenuItem: vi.fn(), updateTenantMenuItem: vi.fn(),
+  stockConnectionStatus: vi.fn(), listStockProducts: vi.fn(),
 }));
 vi.mock('../src/api/merchantgo.js', () => api);
 
