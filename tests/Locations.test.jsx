@@ -8,7 +8,7 @@ const api = vi.hoisted(() => ({
   listTenantBranches: vi.fn(), logoutSession: vi.fn(), copyMenuFrom: vi.fn(), branchSalesReport: vi.fn(),
   listTenantMenuItems: vi.fn(), createTenantMenuItem: vi.fn(), updateTenantMenuItem: vi.fn(),
   listTenantStaff: vi.fn(), createTenantStaff: vi.fn(), updateTenantStaff: vi.fn(), getStationCode: vi.fn(),
-  createTenantBranch: vi.fn(), updateTenantBranch: vi.fn(),
+  createTenantBranch: vi.fn(), updateTenantBranch: vi.fn(), stockConnectionStatus: vi.fn(), listStockProducts: vi.fn(),
 }));
 vi.mock('../src/api/merchantgo.js', () => api);
 const { default: AppBar } = await import('../src/components/layout/AppBar.jsx');
