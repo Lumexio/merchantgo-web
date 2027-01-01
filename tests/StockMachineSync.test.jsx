@@ -98,6 +98,29 @@ describe('StockMachine sync', () => {
     expect(banner.querySelector('a').getAttribute('href')).toBe('https://app.stockmachine.online');
   });
 
+  it('shows owners what a serving costs and its margin, from StockMachine cost prices', async () => {
+    setSession({ id: 'o', role: 'OWNER', plan: 'PRO', token: 't' });
+    api.stockConnectionStatus.mockResolvedValue({ connected: true });
+    api.listStockProducts.mockResolvedValue({ products: [{ id: 10, name: 'Bun', location: 'Main', costPrice: 5 }, { id: 11, name: 'Beef kg', location: 'Main', costPrice: 0 }] });
+    api.listTenantMenuItems.mockResolvedValue({ items: [
+      { $id: 'm1', name: 'Burger', category: 'Food', price: 100, active: true, stock_components: [{ product_id: 10, quantity: 2 }] },
+      { $id: 'm2', name: 'Steak', category: 'Food', price: 200, active: true, stock_components: [{ product_id: 10, quantity: 1 }, { product_id: 11, quantity: 0.3 }] },
+    ] });
+    const view = await render(<MenuView />);
+    const costs = [...view.querySelectorAll('[data-test="stock-cost"]')].map(line => line.textContent);
+    expect(costs[0]).toMatch(/^Cost .*10.* · margin 90%$/);
+    expect(costs[1]).toBe('Cost not set: add cost prices in StockMachine to see the margin'); // beef has no cost there
+  });
+
+  it('keeps costs from managers', async () => {
+    setSession({ id: 'm', role: 'MANAGER', plan: 'PRO', token: 't' });
+    api.stockConnectionStatus.mockResolvedValue({ connected: true });
+    api.listStockProducts.mockResolvedValue({ products: [{ id: 10, name: 'Bun', location: 'Main', costPrice: 5 }] });
+    const view = await render(<MenuView />);
+    expect(view.querySelector('[data-test="stock-uses"]')).not.toBeNull();
+    expect(view.querySelector('[data-test="stock-cost"]')).toBeNull();
+  });
+
   it('shows no sold-out banner when StockMachine tracks nothing', async () => {
     setSession({ id: 'm', role: 'MANAGER', plan: 'PRO', token: 't' });
     api.stockConnectionStatus.mockResolvedValue({ connected: false });
