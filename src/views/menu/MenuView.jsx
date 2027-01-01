@@ -107,6 +107,22 @@ export default function MenuView() {
   }, [paid, isAdmin]);
   // Sold out only for items still on sale; stock_servings is null when StockMachine tracks nothing for the item.
   const soldOut = items.filter(item => item.active !== false && item.stock_servings === 0).length;
+  // Cost of one serving from StockMachine's cost prices; null when any product it uses has no cost set there.
+  const servingCost = item => {
+    let cost = 0;
+    for (const component of item.stock_components) {
+      const price = stockProducts?.find(product => product.id === component.product_id)?.costPrice;
+      if (!(price > 0)) return null;
+      cost += price * component.quantity;
+    }
+    return cost;
+  };
+  const costLine = item => {
+    const cost = servingCost(item);
+    if (cost === null) return t.recipes.costMissing;
+    const margin = item.price > 0 ? Math.round(((item.price - cost) / item.price) * 100) : null;
+    return margin === null ? t.recipes.cost.replace('{cost}', money(cost)) : t.recipes.costMargin.replace('{cost}', money(cost)).replace('{margin}', margin);
+  };
   const productName = id => stockProducts?.find(product => product.id === id)?.name ?? `#${id}`;
 
   const fetchItems = async () => {
@@ -295,6 +311,9 @@ export default function MenuView() {
                       <span data-test="stock-uses" style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         {t.recipes.uses}: {item.stock_components.map(component => `${productName(component.product_id)} × ${component.quantity}`).join(', ')}
                       </span>
+                    )}
+                    {canEditRecipes && stockProducts && item.stock_components?.length > 0 && (
+                      <span data-test="stock-cost" style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{costLine(item)}</span>
                     )}
                   </td>
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{item.category || '—'}</td>
