@@ -7,6 +7,7 @@ import { Button, Field } from '../../components/ui/index.jsx';
 import { useI18n } from '../../locales/index.jsx';
 import { Plus, X } from 'lucide-react';
 
+const STOCKMACHINE_APP = import.meta.env.VITE_STOCKMACHINE_APP_URL || 'https://app.stockmachine.online';
 const EMPTY_FORM = { name: '', category: '', price: '', notes: '', active: true, option_groups: [], stock_components: [] };
 // ds-allow-hardcode:start -- same inline field values as the rest of this form; no spacing tokens yet.
 
@@ -104,6 +105,8 @@ export default function MenuView() {
       .then(status => (status?.connected ? listStockProducts().then(data => setStockProducts(data.products || [])) : null))
       .catch(() => setStockProducts(null));
   }, [paid, isAdmin]);
+  // Sold out only for items still on sale; stock_servings is null when StockMachine tracks nothing for the item.
+  const soldOut = items.filter(item => item.active !== false && item.stock_servings === 0).length;
   const productName = id => stockProducts?.find(product => product.id === id)?.name ?? `#${id}`;
 
   const fetchItems = async () => {
@@ -256,6 +259,13 @@ export default function MenuView() {
         </div>
       )}
 
+      {soldOut > 0 && (
+        <div role="status" data-test="sold-out-banner" className="glass-panel" style={{ padding: '14px 20px', marginBottom: '16px', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', borderColor: 'var(--accent-error)' }}>
+          <span style={{ flex: 1 }}>{t.recipes.soldOutBanner.replace('{count}', soldOut)}</span>
+          <a href={STOCKMACHINE_APP} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600 }}>{t.recipes.restock}</a>
+        </div>
+      )}
+
       {loading ? (
         <p style={{ color: 'var(--text-muted)' }}>{t.common.loading}</p>
       ) : items.length === 0 ? (
@@ -290,9 +300,16 @@ export default function MenuView() {
                   <td style={{ padding: '14px 20px', color: 'var(--text-muted)' }}>{item.category || '—'}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'right', fontWeight: 700, color: 'var(--primary)' }}>{money(item.price || 0)}</td>
                   <td style={{ padding: '14px 20px', textAlign: 'center' }}>
-                    <span style={{ color: item.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
-                      {item.active !== false ? t.common.active : t.common.inactive}
-                    </span>
+                    {item.active !== false && item.stock_servings === 0 ? (
+                      <span data-test="sold-out" style={{ color: 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>{t.recipes.soldOut}</span>
+                    ) : (
+                      <span style={{ color: item.active !== false ? 'var(--accent-success)' : 'var(--accent-error)', fontWeight: 600, fontSize: '0.8rem' }}>
+                        {item.active !== false ? t.common.active : t.common.inactive}
+                      </span>
+                    )}
+                    {item.active !== false && item.stock_servings > 0 && (
+                      <span data-test="servings-left" style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>{t.recipes.left.replace('{count}', item.stock_servings)}</span>
+                    )}
                   </td>
                   {isAdmin && (
                     <td style={{ padding: '14px 20px', textAlign: 'center' }}>

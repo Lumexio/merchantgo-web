@@ -81,6 +81,31 @@ describe('StockMachine sync', () => {
     }));
   });
 
+  it('flags sold-out items, shows what the stock still covers, and links to StockMachine', async () => {
+    setSession({ id: 'm', role: 'MANAGER', plan: 'PRO', token: 't' });
+    api.stockConnectionStatus.mockResolvedValue({ connected: true });
+    api.listTenantMenuItems.mockResolvedValue({ items: [
+      { $id: 'm1', name: 'Burger', category: 'Food', price: 100, active: true, stock_components: [{ product_id: 10, quantity: 1 }], stock_servings: 0 },
+      { $id: 'm2', name: 'Fries', category: 'Food', price: 40, active: true, stock_components: [{ product_id: 11, quantity: 0.2 }], stock_servings: 7 },
+      { $id: 'm3', name: 'Old special', category: 'Food', price: 90, active: false, stock_components: [{ product_id: 10, quantity: 1 }], stock_servings: 0 },
+      { $id: 'm4', name: 'Water', category: 'Drinks', price: 20, active: true, stock_servings: null },
+    ] });
+    const view = await render(<MenuView />);
+    expect(view.querySelectorAll('[data-test="sold-out"]')).toHaveLength(1); // the inactive item stays "Inactive"
+    expect(view.querySelector('[data-test="servings-left"]').textContent).toBe('7 left');
+    const banner = view.querySelector('[data-test="sold-out-banner"]');
+    expect(banner.textContent).toContain('too little stock for one more: 1');
+    expect(banner.querySelector('a').getAttribute('href')).toBe('https://app.stockmachine.online');
+  });
+
+  it('shows no sold-out banner when StockMachine tracks nothing', async () => {
+    setSession({ id: 'm', role: 'MANAGER', plan: 'PRO', token: 't' });
+    api.stockConnectionStatus.mockResolvedValue({ connected: false });
+    const view = await render(<MenuView />);
+    expect(view.querySelector('[data-test="sold-out-banner"]')).toBeNull();
+    expect(view.querySelector('[data-test="servings-left"]')).toBeNull();
+  });
+
   it('shows managers what an item uses, but leaves its recipe alone when they save', async () => {
     setSession({ id: 'm', role: 'MANAGER', plan: 'PRO', token: 't' });
     api.stockConnectionStatus.mockResolvedValue({ connected: true });
