@@ -7,6 +7,8 @@ import { Button, ask, notify } from '../../components/ui/index.jsx';
  * StockMachine: the owner pastes the key StockMachine showed, then each menu item lists what it uses from stock.
  * The key stays on the server; paid orders take stock as they are settled, and refunds give it back.
  */
+const STOCKMACHINE_SIGNUP = `${import.meta.env.VITE_STOCKMACHINE_APP_URL || 'https://app.stockmachine.online'}/register`;
+
 export default function StockMachineSync() {
   const { t, lang } = useI18n();
   const s = t.stockSync;
@@ -60,6 +62,9 @@ export default function StockMachineSync() {
             style={{ flex: 1, minWidth: '240px', fontFamily: 'var(--font-mono)' }}
           />
           <Button onClick={connect} disabled={busy || !key.trim()}>{s.connect}</Button>
+          <p data-test="stock-signup" style={{ ...muted, flexBasis: '100%', margin: 0 }}>
+            {s.noAccount} <a href={STOCKMACHINE_SIGNUP} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)' }}>{s.tryFree}</a>
+          </p>
         </div>
       )}
     </div>
