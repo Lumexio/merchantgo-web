@@ -50,6 +50,14 @@ describe('StockMachine sync', () => {
 
     expect(api.connectStockMachine).toHaveBeenCalledWith('smk_abc123');
     expect(view.querySelector('[data-test="stock-connected"]')).not.toBeNull();
+    expect(view.querySelector('[data-test="stock-signup"]')).toBeNull();
+  });
+
+  it('links to StockMachine sign-up until connected', async () => {
+    setSession({ id: 'o', role: 'OWNER', plan: 'PRO', token: 't' });
+    api.stockConnectionStatus.mockResolvedValue({ connected: false, pending: 0, last_error: null });
+    const view = await render(<StockMachineSync />);
+    expect(view.querySelector('[data-test="stock-signup"] a').getAttribute('href')).toBe('https://app.stockmachine.online/register');
   });
 
   it('shows sales waiting and the last failure', async () => {
